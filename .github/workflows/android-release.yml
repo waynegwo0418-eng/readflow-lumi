@@ -44,12 +44,17 @@ jobs:
 
       - name: Run Unit Tests
         run: |
-          ./gradlew :app:testDebugUnitTest \
+          chmod +x gradlew
+          ./gradlew :core-model:test :core-engine:test :app:testDebugUnitTest \
             --tests "com.huangder.lumibooks.ui.reader.ReaderDexArgumentBudgetTest" \
             --tests "com.huangder.lumibooks.util.UpdateCheckerTest" \
             --tests "com.huangder.lumibooks.ui.welcome.LumiDawnRenderTest" \
             --tests "com.huangder.lumibooks.ui.reader.reflow.*" \
             --tests "com.huangder.lumibooks.util.OnlineFontCatalogTest" \
+            --tests "com.huangder.lumibooks.ui.excerpt.ExcerptRendererTest" \
+            --tests "com.huangder.lumibooks.ui.statistics.ReadingInsightsScreenTest" \
+            --tests "com.huangder.lumibooks.ui.settings.SettingsSearchTest" \
+            --tests "com.huangder.lumibooks.ui.settings.SettingsNavigationTest" \
             --tests "com.huangder.lumibooks.ui.reader.EpubReaderFontResolverTest" \
             --tests "com.huangder.lumibooks.ui.reader.engine.ReaderCustomFontTest" \
             --tests "com.huangder.lumibooks.ui.reader.HighlightRuleFontImportTest" \
@@ -95,6 +100,7 @@ jobs:
 
       - name: Build Signed Release APKs
         run: |
+          chmod +x gradlew
           ./gradlew :app:assembleRelease \
             -Preadflow.versionName="${{ steps.prep.outputs.ver_name }}" \
             -Preadflow.versionCode="${{ steps.prep.outputs.ver_code }}" \
