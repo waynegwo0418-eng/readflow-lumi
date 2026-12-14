@@ -2508,17 +2508,6 @@ fun AboutDetail(viewModel: SettingsViewModel) {
                 Toast.makeText(context, R.string.network_error, Toast.LENGTH_LONG).show()
             }
         }
-        SettingsDivider()
-        ActionRow(label = stringResource(R.string.readflow_upstream_attribution)) {
-            val opened = runCatching {
-                context.startActivity(
-                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/huangder/Lumi_Books"))
-                )
-            }.isSuccess
-            if (!opened) {
-                Toast.makeText(context, R.string.network_error, Toast.LENGTH_LONG).show()
-            }
-        }
     }
 
     Spacer(Modifier.height(AppSpace.lg))

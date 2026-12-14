@@ -89,23 +89,11 @@ object ChineseProsodyEngine {
     fun stripInvisibleChars(str: String): String = INVISIBLE_CHARS_RE.replace(str, "")
 
     private fun segmentWords(clause: String): List<WordSegment> {
-        val icu = runCatching {
-            android.icu.text.BreakIterator.getWordInstance(Locale.SIMPLIFIED_CHINESE)
-        }.getOrNull()
-        if (icu != null) {
-            val out = mutableListOf<WordSegment>()
-            icu.setText(clause)
-            var start = icu.first()
-            var end = icu.next()
-            while (end != android.icu.text.BreakIterator.DONE) {
-                if (end > start) {
-                    out.add(WordSegment(clause.substring(start, end), start, end))
-                }
-                start = end
-                end = icu.next()
-            }
-            if (out.isNotEmpty()) return out
-        }
+        SenseGroupEngine.segmentWithAndroidIcu(
+            factoryMethod = "getWordInstance",
+            locale = Locale.SIMPLIFIED_CHINESE,
+            text = clause
+        ) { s, e -> WordSegment(clause.substring(s, e), s, e) }?.let { return it }
 
         val jvm = runCatching { BreakIterator.getWordInstance(Locale.SIMPLIFIED_CHINESE) }.getOrNull()
         if (jvm != null) {
@@ -235,7 +223,7 @@ object ChineseProsodyEngine {
         return out
     }
 
-    internal fun visualLength(s: String): Double {
+    fun visualLength(s: String): Double {
         var len = 0.0
         for (ch in s) {
             val code = ch.code

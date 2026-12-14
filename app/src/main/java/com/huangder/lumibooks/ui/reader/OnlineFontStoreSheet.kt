@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,19 +40,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.huangder.lumibooks.R
 import com.huangder.lumibooks.domain.model.CustomFontPreset
 import com.huangder.lumibooks.domain.model.FontDownloadState
 import com.huangder.lumibooks.domain.model.OnlineFontCategory
 import com.huangder.lumibooks.domain.model.OnlineFontItem
+import com.huangder.lumibooks.domain.model.OnlineFontSource
 import com.huangder.lumibooks.ui.components.AppBottomSheet
+import com.huangder.lumibooks.ui.components.LiquidGlassSegmentedControl
 import com.huangder.lumibooks.ui.components.appSheetMaxHeight
 import com.huangder.lumibooks.ui.components.appSheetPadding
 import com.huangder.lumibooks.ui.icons.AppIcons
@@ -60,10 +66,22 @@ import com.huangder.lumibooks.ui.theme.AppRoundedCornerShape
 import com.huangder.lumibooks.ui.theme.AppSpace
 import com.huangder.lumibooks.ui.theme.AppType
 import com.huangder.lumibooks.util.FontDownloadManager
+import kotlinx.coroutines.delay
 import java.io.File
 import java.util.Locale
 
-private enum class FontStoreFilter {
+private enum class MoonStoreFilter(val apiKey: String) {
+    ALL(""),
+    INSTALLED("_installed"),
+    SONG("song"),
+    HEI("hei"),
+    KAI("kai"),
+    YUAN("yuan"),
+    VERTICAL("vertical"),
+    OTHER("other")
+}
+
+private enum class CuratedFontFilter {
     ALL,
     SERIF,
     KAI,
@@ -75,11 +93,18 @@ private enum class FontStoreFilter {
 @Composable
 internal fun OnlineFontStoreSheet(
     fonts: List<OnlineFontItem>,
+    moonStoreFonts: List<OnlineFontItem>,
+    moonStoreTotalCount: Int,
+    moonStoreHasMore: Boolean,
+    moonStoreLoading: Boolean,
+    moonStoreError: String?,
     downloadStates: Map<String, FontDownloadState>,
     customFonts: List<CustomFontPreset>,
     currentFontType: String,
     isLoading: Boolean,
-    onRefresh: () -> Unit,
+    onRefreshCurated: () -> Unit,
+    onLoadMoonStore: (query: String, category: String, reset: Boolean) -> Unit,
+    onLoadMoreMoonStore: () -> Unit,
     onDownload: (OnlineFontItem) -> Unit,
     onCancelDownload: (String) -> Unit,
     onApplyFont: (String) -> Unit,
@@ -87,7 +112,9 @@ internal fun OnlineFontStoreSheet(
     onDownloadCustomUrl: (String, String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var selectedFilter by remember { mutableStateOf(FontStoreFilter.ALL) }
+    var selectedSource by remember { mutableStateOf(OnlineFontSource.MOON_STORE) }
+    var curatedFilter by remember { mutableStateOf(CuratedFontFilter.ALL) }
+    var moonFilter by remember { mutableStateOf(MoonStoreFilter.ALL) }
     var searchQuery by remember { mutableStateOf("") }
     var showCustomUrlBox by remember { mutableStateOf(false) }
     var customUrlInput by remember { mutableStateOf("") }
@@ -98,17 +125,25 @@ internal fun OnlineFontStoreSheet(
     }
     val customUrlState = downloadStates[FontDownloadManager.CUSTOM_URL_STATE_KEY] ?: FontDownloadState.Idle
 
-    val filteredFonts = remember(fonts, selectedFilter, searchQuery, customById) {
+    // Debounced live search & category filter for Moon-Store
+    LaunchedEffect(selectedSource, searchQuery, moonFilter) {
+        if (selectedSource == OnlineFontSource.MOON_STORE && moonFilter != MoonStoreFilter.INSTALLED) {
+            delay(280)
+            onLoadMoonStore(searchQuery, moonFilter.apiKey, true)
+        }
+    }
+
+    val filteredCuratedFonts = remember(fonts, curatedFilter, searchQuery, customById) {
         val q = searchQuery.trim().lowercase(Locale.ROOT)
         fonts.filter { item ->
             val installed = customById[item.presetId]?.let { File(it.path).isFile } == true
-            val categoryOk = when (selectedFilter) {
-                FontStoreFilter.ALL -> true
-                FontStoreFilter.SERIF -> item.category == OnlineFontCategory.SERIF
-                FontStoreFilter.KAI -> item.category == OnlineFontCategory.KAI
-                FontStoreFilter.SANS -> item.category == OnlineFontCategory.SANS
-                FontStoreFilter.LATIN -> item.category == OnlineFontCategory.LATIN
-                FontStoreFilter.INSTALLED -> installed
+            val categoryOk = when (curatedFilter) {
+                CuratedFontFilter.ALL -> true
+                CuratedFontFilter.SERIF -> item.category == OnlineFontCategory.SERIF
+                CuratedFontFilter.KAI -> item.category == OnlineFontCategory.KAI
+                CuratedFontFilter.SANS -> item.category == OnlineFontCategory.SANS
+                CuratedFontFilter.LATIN -> item.category == OnlineFontCategory.LATIN
+                CuratedFontFilter.INSTALLED -> installed
             }
             if (!categoryOk) return@filter false
             if (q.isEmpty()) return@filter true
@@ -119,20 +154,46 @@ internal fun OnlineFontStoreSheet(
         }
     }
 
-    val downloadedOnlineExtras = remember(customFonts, fonts, selectedFilter, searchQuery) {
-        if (selectedFilter != FontStoreFilter.ALL && selectedFilter != FontStoreFilter.INSTALLED) {
+    val displayedMoonFonts = remember(moonStoreFonts, moonFilter, customById, searchQuery) {
+        if (moonFilter == MoonStoreFilter.INSTALLED) {
+            val q = searchQuery.trim().lowercase(Locale.ROOT)
+            moonStoreFonts.filter { item ->
+                val installed = customById[item.presetId]?.let { File(it.path).isFile } == true
+                installed && (q.isEmpty() || item.name.lowercase(Locale.ROOT).contains(q))
+            }
+        } else {
+            moonStoreFonts
+        }
+    }
+
+    val downloadedOnlineExtras = remember(customFonts, fonts, moonStoreFonts, selectedSource, curatedFilter, moonFilter, searchQuery) {
+        val showInstalled = when (selectedSource) {
+            OnlineFontSource.MOON_STORE -> moonFilter == MoonStoreFilter.ALL || moonFilter == MoonStoreFilter.INSTALLED
+            OnlineFontSource.CURATED -> curatedFilter == CuratedFontFilter.ALL || curatedFilter == CuratedFontFilter.INSTALLED
+        }
+        if (!showInstalled) {
             emptyList()
         } else {
-            val catalogPresetIds = fonts.mapTo(HashSet()) { it.presetId }
+            val loadedPresetIds = buildSet {
+                fonts.forEach { add(it.presetId) }
+                moonStoreFonts.forEach { add(it.presetId) }
+            }
             val q = searchQuery.trim().lowercase(Locale.ROOT)
             customFonts.filter { preset ->
-                preset.id.startsWith("online_custom_") &&
-                    preset.id !in catalogPresetIds &&
+                val isOnline = preset.id.startsWith("online_")
+                val hiddenInLoaded = preset.id !in loadedPresetIds
+                val matchesMode = when (selectedSource) {
+                    OnlineFontSource.MOON_STORE -> isOnline && (moonFilter == MoonStoreFilter.INSTALLED || preset.id.startsWith("online_custom_")) && hiddenInLoaded
+                    OnlineFontSource.CURATED -> isOnline && preset.id.startsWith("online_custom_") && hiddenInLoaded
+                }
+                matchesMode &&
                     File(preset.path).isFile &&
                     (q.isEmpty() || preset.name.lowercase(Locale.ROOT).contains(q))
             }
         }
     }
+
+    val activeLoading = if (selectedSource == OnlineFontSource.MOON_STORE) moonStoreLoading else isLoading
 
     AppBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -152,10 +213,16 @@ internal fun OnlineFontStoreSheet(
                         fontWeight = FontWeight.SemiBold,
                         color = AppColors.TextPrimary
                     )
-                    if (isLoading) {
+                    val subtitle = when {
+                        activeLoading && displayedMoonFonts.isEmpty() -> stringResource(R.string.online_fonts_loading)
+                        selectedSource == OnlineFontSource.MOON_STORE && moonStoreTotalCount > 0 ->
+                            stringResource(R.string.online_fonts_moon_count, moonStoreTotalCount)
+                        else -> null
+                    }
+                    if (subtitle != null) {
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            text = stringResource(R.string.online_fonts_loading),
+                            text = subtitle,
                             fontSize = AppType.Caption,
                             color = AppColors.TextSecondary
                         )
@@ -184,10 +251,17 @@ internal fun OnlineFontStoreSheet(
                         .size(34.dp)
                         .clip(AppRoundedCornerShape(10.dp))
                         .background(AppColors.BgGray)
-                        .clickable(enabled = !isLoading, onClick = onRefresh),
+                        .clickable(enabled = !activeLoading) {
+                            if (selectedSource == OnlineFontSource.MOON_STORE) {
+                                val cat = if (moonFilter == MoonStoreFilter.INSTALLED) "" else moonFilter.apiKey
+                                onLoadMoonStore(searchQuery, cat, true)
+                            } else {
+                                onRefreshCurated()
+                            }
+                        },
                     contentAlignment = Alignment.Center
                 ) {
-                    if (isLoading) {
+                    if (activeLoading) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(15.dp),
                             strokeWidth = 2.dp,
@@ -215,7 +289,31 @@ internal fun OnlineFontStoreSheet(
                 }
             }
 
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(10.dp))
+
+            val sources = OnlineFontSource.entries
+            LiquidGlassSegmentedControl(
+                itemCount = sources.size,
+                selectedIndex = selectedSource.ordinal,
+                onSelected = { idx -> selectedSource = sources[idx] },
+                modifier = Modifier.fillMaxWidth()
+            ) { index, selected ->
+                val label = when (sources[index]) {
+                    OnlineFontSource.MOON_STORE -> stringResource(R.string.online_fonts_source_moon_store)
+                    OnlineFontSource.CURATED -> stringResource(R.string.online_fonts_source_curated)
+                }
+                Text(
+                    text = label,
+                    fontSize = AppType.Footnote,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                    color = if (selected) AppColors.TextPrimary else AppColors.TextSecondary,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Spacer(Modifier.height(10.dp))
 
             Row(
                 modifier = Modifier
@@ -359,31 +457,40 @@ internal fun OnlineFontStoreSheet(
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                FontStoreFilter.entries.forEach { filter ->
-                    val selected = selectedFilter == filter
-                    val labelRes = when (filter) {
-                        FontStoreFilter.ALL -> R.string.online_fonts_category_all
-                        FontStoreFilter.SERIF -> R.string.online_fonts_category_serif
-                        FontStoreFilter.KAI -> R.string.online_fonts_category_kai
-                        FontStoreFilter.SANS -> R.string.online_fonts_category_sans
-                        FontStoreFilter.LATIN -> R.string.online_fonts_category_latin
-                        FontStoreFilter.INSTALLED -> R.string.online_fonts_category_installed
+                if (selectedSource == OnlineFontSource.MOON_STORE) {
+                    MoonStoreFilter.entries.forEach { filter ->
+                        val selected = moonFilter == filter
+                        val labelRes = when (filter) {
+                            MoonStoreFilter.ALL -> R.string.online_fonts_category_all
+                            MoonStoreFilter.INSTALLED -> R.string.online_fonts_category_installed
+                            MoonStoreFilter.SONG -> R.string.online_fonts_category_serif
+                            MoonStoreFilter.HEI -> R.string.online_fonts_category_sans
+                            MoonStoreFilter.KAI -> R.string.online_fonts_category_kai
+                            MoonStoreFilter.YUAN -> R.string.online_fonts_category_round
+                            MoonStoreFilter.VERTICAL -> R.string.online_fonts_category_vertical
+                            MoonStoreFilter.OTHER -> R.string.online_fonts_category_other
+                        }
+                        FilterChipPill(
+                            label = stringResource(labelRes),
+                            selected = selected,
+                            onClick = { moonFilter = filter }
+                        )
                     }
-                    Box(
-                        modifier = Modifier
-                            .clip(AppRoundedCornerShape(AppSpace.md))
-                            .background(if (selected) AppColors.Accent else AppColors.BgGray)
-                            .clickable(
-                                indication = null,
-                                interactionSource = remember { MutableInteractionSource() }
-                            ) { selectedFilter = filter }
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(labelRes),
-                            fontSize = AppType.Caption,
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                            color = if (selected) AppColors.OnAccent else AppColors.TextPrimary
+                } else {
+                    CuratedFontFilter.entries.forEach { filter ->
+                        val selected = curatedFilter == filter
+                        val labelRes = when (filter) {
+                            CuratedFontFilter.ALL -> R.string.online_fonts_category_all
+                            CuratedFontFilter.SERIF -> R.string.online_fonts_category_serif
+                            CuratedFontFilter.KAI -> R.string.online_fonts_category_kai
+                            CuratedFontFilter.SANS -> R.string.online_fonts_category_sans
+                            CuratedFontFilter.LATIN -> R.string.online_fonts_category_latin
+                            CuratedFontFilter.INSTALLED -> R.string.online_fonts_category_installed
+                        }
+                        FilterChipPill(
+                            label = stringResource(labelRes),
+                            selected = selected,
+                            onClick = { curatedFilter = filter }
                         )
                     }
                 }
@@ -391,23 +498,42 @@ internal fun OnlineFontStoreSheet(
 
             Spacer(Modifier.height(12.dp))
 
-            if (filteredFonts.isEmpty() && downloadedOnlineExtras.isEmpty()) {
-                Box(
+            val activeList = if (selectedSource == OnlineFontSource.MOON_STORE) displayedMoonFonts else filteredCuratedFonts
+            val emptyError = if (selectedSource == OnlineFontSource.MOON_STORE) moonStoreError else null
+
+            if (activeList.isEmpty() && downloadedOnlineExtras.isEmpty()) {
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 40.dp),
-                    contentAlignment = Alignment.Center
+                        .padding(vertical = 36.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.online_fonts_empty),
+                        text = when {
+                            activeLoading -> stringResource(R.string.online_fonts_loading)
+                            !emptyError.isNullOrBlank() -> emptyError
+                            else -> stringResource(R.string.online_fonts_empty)
+                        },
                         fontSize = AppType.BodySmall,
-                        color = AppColors.TextSecondary
+                        color = if (!emptyError.isNullOrBlank()) AppColors.Destructive else AppColors.TextSecondary
                     )
+                    if (!emptyError.isNullOrBlank() && selectedSource == OnlineFontSource.MOON_STORE) {
+                        ActionPill(
+                            text = stringResource(R.string.online_fonts_retry),
+                            background = AppColors.Accent,
+                            contentColor = AppColors.OnAccent,
+                            onClick = {
+                                val cat = if (moonFilter == MoonStoreFilter.INSTALLED) "" else moonFilter.apiKey
+                                onLoadMoonStore(searchQuery, cat, true)
+                            }
+                        )
+                    }
                 }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(bottom = 12.dp),
+                    contentPadding = PaddingValues(bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(downloadedOnlineExtras, key = { "extra:${it.id}" }) { preset ->
@@ -418,7 +544,7 @@ internal fun OnlineFontStoreSheet(
                             onDelete = { onDeleteFont(preset.id) }
                         )
                     }
-                    items(filteredFonts, key = { it.id }) { item ->
+                    items(activeList, key = { it.id }) { item ->
                         val installedPreset = customById[item.presetId]?.takeIf { File(it.path).isFile }
                         val state = downloadStates[item.id] ?: FontDownloadState.Idle
                         OnlineFontCard(
@@ -432,9 +558,79 @@ internal fun OnlineFontStoreSheet(
                             onDelete = { onDeleteFont(item.presetId) }
                         )
                     }
+                    if (selectedSource == OnlineFontSource.MOON_STORE &&
+                        moonFilter != MoonStoreFilter.INSTALLED &&
+                        moonStoreHasMore
+                    ) {
+                        item("moon-store-load-more") {
+                            LaunchedEffect(moonStoreFonts.size) {
+                                if (!moonStoreLoading) onLoadMoreMoonStore()
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(AppRoundedCornerShape(12.dp))
+                                    .background(AppColors.BgGray)
+                                    .clickable(enabled = !moonStoreLoading, onClick = onLoadMoreMoonStore)
+                                    .padding(vertical = 12.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (moonStoreLoading) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(15.dp),
+                                            strokeWidth = 2.dp,
+                                            color = AppColors.Accent
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.online_fonts_loading_more),
+                                            fontSize = AppType.Caption,
+                                            color = AppColors.TextSecondary
+                                        )
+                                    }
+                                } else {
+                                    Text(
+                                        text = stringResource(R.string.online_fonts_load_more),
+                                        fontSize = AppType.BodySmall,
+                                        fontWeight = FontWeight.Medium,
+                                        color = AppColors.Accent
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun FilterChipPill(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .clip(AppRoundedCornerShape(AppSpace.md))
+            .background(if (selected) AppColors.Accent else AppColors.BgGray)
+            .clickable(
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() },
+                onClick = onClick
+            )
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+    ) {
+        Text(
+            text = label,
+            fontSize = AppType.Caption,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            color = if (selected) AppColors.OnAccent else AppColors.TextPrimary
+        )
     }
 }
 
@@ -488,7 +684,9 @@ private fun OnlineFontCard(
             runCatching { FontFamily(Typeface.createFromFile(path)) }.getOrNull()
         } ?: FontFamily.Default
     }
-    val sizeText = remember(item.sizeBytes) { formatByteSize(item.sizeBytes) }
+    val sizeText = remember(item.sizeBytes, item.sizeLabel) {
+        item.sizeLabel?.takeIf { it.isNotBlank() } ?: formatByteSize(item.sizeBytes)
+    }
 
     Column(
         modifier = Modifier
@@ -515,10 +713,17 @@ private fun OnlineFontCard(
                     fontSize = AppType.Body,
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = previewFamily,
-                    color = AppColors.TextPrimary
+                    color = AppColors.TextPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
+                val metaText = if (item.source == OnlineFontSource.MOON_STORE) {
+                    listOfNotNull(item.categoryLabel ?: item.license, item.format, sizeText).joinToString(" · ")
+                } else {
+                    "${item.englishName} · ${item.format} · $sizeText · ${item.license}"
+                }
                 Text(
-                    text = "${item.englishName} · ${item.format} · $sizeText · ${item.license}",
+                    text = metaText,
                     fontSize = AppType.Caption,
                     color = AppColors.TextSecondary,
                     maxLines = 1,
@@ -584,7 +789,24 @@ private fun OnlineFontCard(
             )
         }
 
-        if (item.sampleText.isNotEmpty()) {
+        if (!item.previewUrl.isNullOrBlank()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(82.dp)
+                    .clip(AppRoundedCornerShape(10.dp))
+                    .background(Color(0xFFF6F6F8))
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                AsyncImage(
+                    model = item.previewUrl,
+                    contentDescription = item.name,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        } else if (item.sampleText.isNotEmpty()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -709,8 +931,8 @@ private fun CustomDownloadedFontRow(
 @Composable
 private fun ActionPill(
     text: String,
-    background: androidx.compose.ui.graphics.Color,
-    contentColor: androidx.compose.ui.graphics.Color,
+    background: Color,
+    contentColor: Color,
     onClick: () -> Unit
 ) {
     Box(

@@ -185,27 +185,27 @@ private fun JSONObject.nullableString(key: String): String? =
         ?.optString(key)
         ?.takeIf { it.isNotBlank() }
 
-internal fun shouldApplyRemoteMetadata(
+fun shouldApplyRemoteMetadata(
     localMetadataUpdatedAt: Long?,
     remoteMetadata: SyncBookMetadata?
 ): Boolean = localMetadataUpdatedAt == null ||
     (remoteMetadata != null && remoteMetadata.updatedAt > localMetadataUpdatedAt)
 
-internal fun shouldDownloadWebdavCover(
+fun shouldDownloadWebdavCover(
     hasLocalCover: Boolean,
     localMetadataUpdatedAt: Long?,
     remoteMetadata: SyncBookMetadata?
 ): Boolean = !hasLocalCover || shouldApplyRemoteMetadata(localMetadataUpdatedAt, remoteMetadata)
 
-internal fun shouldPublishWebdavCover(localMetadataUpdatedAt: Long, remoteBook: SyncFileEntry?): Boolean {
+fun shouldPublishWebdavCover(localMetadataUpdatedAt: Long, remoteBook: SyncFileEntry?): Boolean {
     val remoteMetadata = remoteBook?.metadata
     return remoteBook?.cover == null || remoteMetadata == null || localMetadataUpdatedAt > remoteMetadata.updatedAt
 }
 
-internal fun SyncFileEntry.matchesCoverContent(size: Long, digest: () -> String): Boolean =
+fun SyncFileEntry.matchesCoverContent(size: Long, digest: () -> String): Boolean =
     sizeBytes == size && sha256.isNotBlank() && sha256.equals(digest(), ignoreCase = true)
 
-internal data class SyncMetadataResolution(
+data class SyncMetadataResolution(
     val metadata: SyncBookMetadata?,
     val localWins: Boolean
 )
@@ -215,7 +215,7 @@ internal data class SyncMetadataResolution(
  * metadata. Never publish that title back to the manifest. Conversely, a local book with an
  * actual body is authoritative enough to repair a manifest polluted by an older client.
  */
-internal fun resolveMetadataForSync(
+fun resolveMetadataForSync(
     localMetadata: SyncBookMetadata,
     localIsCloudOnly: Boolean,
     generatedCloudTitle: String,
@@ -235,7 +235,7 @@ internal fun resolveMetadataForSync(
     )
 }
 
-internal fun isGeneratedCloudTitle(
+fun isGeneratedCloudTitle(
     title: String,
     generatedCloudTitle: String,
     legacyCloudFileTitle: String? = null
@@ -246,10 +246,10 @@ internal fun isGeneratedCloudTitle(
             ?.let { normalized.equals(it, ignoreCase = true) } == true
 }
 
-internal fun syncMetadataFromReadingData(root: JSONObject): SyncBookMetadata? =
+fun syncMetadataFromReadingData(root: JSONObject): SyncBookMetadata? =
     root.optJSONObject("metadata")?.let(SyncBookMetadata::fromJson)
 
-internal fun shouldApplyReadingDataMetadata(
+fun shouldApplyReadingDataMetadata(
     localIsCloudOnly: Boolean,
     localIsPlaceholder: Boolean,
     localUpdatedAt: Long,
@@ -257,10 +257,10 @@ internal fun shouldApplyReadingDataMetadata(
 ): Boolean = remoteMetadata != null && localIsCloudOnly &&
     (localIsPlaceholder || remoteMetadata.updatedAt > localUpdatedAt)
 
-internal fun SyncManifest.activeRemoteBooks(): Map<String, SyncFileEntry> =
+fun SyncManifest.activeRemoteBooks(): Map<String, SyncFileEntry> =
     books.filterKeys { it !in deletedBooks }
 
-internal fun SyncManifest.resolveBookDeletionIds(
+fun SyncManifest.resolveBookDeletionIds(
     fileNames: Map<String, String>,
     aliases: Map<String, String>
 ): Map<String, String> = fileNames.mapValues { (localId, fileName) ->
@@ -272,7 +272,7 @@ internal fun SyncManifest.resolveBookDeletionIds(
         ?: localId
 }
 
-internal fun SyncManifest.withBookDeletions(
+fun SyncManifest.withBookDeletions(
     fileNames: Map<String, String>,
     wireIds: Map<String, String>,
     deletedAt: Long

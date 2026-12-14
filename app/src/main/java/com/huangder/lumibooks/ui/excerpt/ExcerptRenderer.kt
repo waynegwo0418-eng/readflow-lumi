@@ -116,12 +116,6 @@ internal object ExcerptRenderer {
             }
             else -> null
         }
-        val logoSource = context.assets.open("excerpt_logo.svg").bufferedReader().use { it.readText() }
-        val logoPicture = SVG.getFromString(logoSource.replace("#FFFFFF", String.format(Locale.US, "#%06X", foreground and 0xFFFFFF)))
-            .renderToPicture(106, 68)
-        val logo = Bitmap.createBitmap(106, 68, Bitmap.Config.ARGB_8888).also {
-            Canvas(it).drawPicture(logoPicture)
-        }
         fun compose(): ExcerptDocument {
             val fontScale = 1f
             val blocks = mutableListOf<Block>()
@@ -247,7 +241,6 @@ internal object ExcerptRenderer {
                 }
                 titleDraws.forEach { it(canvas) }
                 canvas.restore()
-                canvas.drawBitmap(logo, 714f, height - 135f, null)
 
             }
         }

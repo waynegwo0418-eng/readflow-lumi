@@ -6,7 +6,7 @@ package com.huangder.lumibooks.util.epub
  * so toggling between Original / Sentence / Cascade or changing Chinese conversion is lossless.
  * Must stay free of raw `]]>` sequences for strict XHTML CDATA safety.
  */
-internal const val EPUB_REFLOW_SCRIPT: String = """
+const val EPUB_REFLOW_SCRIPT: String = """
   function rfGetRubyBaseText(ruby) {
     var out = '';
     var children = ruby.childNodes;

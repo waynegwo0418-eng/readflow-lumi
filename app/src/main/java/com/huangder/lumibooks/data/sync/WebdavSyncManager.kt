@@ -320,14 +320,15 @@ class WebdavSyncManager @Inject constructor(
                         continue
                     }
                     val localCover = existing?.coverPath?.let(::File)
-                    val remoteCoverPath = if (remoteEntry.cover != null && shouldDownloadWebdavCover(
+                    val remoteCover = remoteEntry.cover
+                    val remoteCoverPath = if (remoteCover != null && shouldDownloadWebdavCover(
                             hasLocalCover = localCover?.isFile == true && localCover.length() > 0L,
                             localMetadataUpdatedAt = existing?.metadataUpdatedAt,
                             remoteMetadata = remoteEntry.metadata
                         )) {
                         downloadCoverThumbnail(
                             bookId = bookId,
-                            entry = remoteEntry.cover,
+                            entry = remoteCover,
                             serverUrl = serverUrl,
                             username = username,
                             password = password,

@@ -715,6 +715,26 @@ class ReaderViewModel @Inject constructor(
     val onlineFontDownloadStates: StateFlow<Map<String, FontDownloadState>>
         get() = fontDownloadManager.downloadStates
 
+    private val _moonStoreFonts = MutableStateFlow<List<OnlineFontItem>>(emptyList())
+    val moonStoreFonts: StateFlow<List<OnlineFontItem>> = _moonStoreFonts.asStateFlow()
+
+    private val _moonStoreTotalCount = MutableStateFlow(0)
+    val moonStoreTotalCount: StateFlow<Int> = _moonStoreTotalCount.asStateFlow()
+
+    private val _moonStoreHasMore = MutableStateFlow(false)
+    val moonStoreHasMore: StateFlow<Boolean> = _moonStoreHasMore.asStateFlow()
+
+    private val _moonStoreLoading = MutableStateFlow(false)
+    val moonStoreLoading: StateFlow<Boolean> = _moonStoreLoading.asStateFlow()
+
+    private val _moonStoreError = MutableStateFlow<String?>(null)
+    val moonStoreError: StateFlow<String?> = _moonStoreError.asStateFlow()
+
+    private var moonStorePage = 0
+    private var moonStoreLastQuery = ""
+    private var moonStoreLastCategory = ""
+    private var moonStoreRequestSeq = 0L
+
     internal val catalogProgressScope = dataStoreManager.catalogProgressScope
         .stateIn(viewModelScope, SharingStarted.Eagerly, CatalogProgressScope.BOOK)
 
@@ -2953,6 +2973,56 @@ class ReaderViewModel @Inject constructor(
         }
     }
 
+    fun loadMoonStoreFonts(
+        query: String = "",
+        category: String = "",
+        reset: Boolean = true
+    ) {
+        val targetPage = if (reset) 1 else (moonStorePage + 1).coerceAtLeast(1)
+        if (!reset && (_moonStoreLoading.value || !_moonStoreHasMore.value)) return
+        val seq = ++moonStoreRequestSeq
+        moonStoreLastQuery = query
+        moonStoreLastCategory = category
+        viewModelScope.launch {
+            _moonStoreLoading.value = true
+            _moonStoreError.value = null
+            try {
+                val result = fontDownloadManager.fetchMoonStorePage(
+                    page = targetPage,
+                    limit = com.huangder.lumibooks.util.FontDownloadManager.MOON_STORE_PAGE_SIZE,
+                    query = query,
+                    category = category
+                )
+                if (seq != moonStoreRequestSeq) return@launch
+                result.onSuccess { page ->
+                    moonStorePage = page.page
+                    _moonStoreTotalCount.value = page.totalCount
+                    _moonStoreHasMore.value = page.hasMore
+                    _moonStoreFonts.value = if (reset || targetPage == 1) {
+                        page.items
+                    } else {
+                        val existing = _moonStoreFonts.value.mapTo(HashSet()) { it.id }
+                        _moonStoreFonts.value + page.items.filter { it.id !in existing }
+                    }
+                }.onFailure { err ->
+                    _moonStoreError.value = err.message ?: "加载失败"
+                }
+            } finally {
+                if (seq == moonStoreRequestSeq) {
+                    _moonStoreLoading.value = false
+                }
+            }
+        }
+    }
+
+    fun loadNextMoonStorePage() {
+        loadMoonStoreFonts(
+            query = moonStoreLastQuery,
+            category = moonStoreLastCategory,
+            reset = false
+        )
+    }
+
     fun downloadOnlineFont(item: OnlineFontItem) {
         viewModelScope.launch {
             val result = fontDownloadManager.downloadCatalogFont(item)
@@ -4545,10 +4615,11 @@ class ReaderViewModel @Inject constructor(
             largeTxtIndexJob = null
             try {
                 if (book != null) {
-                    if (book.format == BookFormat.MARKDOWN && !isCacheRecovery && book.sourceUri != null) {
+                    val markdownSourceUri = book.sourceUri
+                    if (book.format == BookFormat.MARKDOWN && !isCacheRecovery && markdownSourceUri != null) {
                         try {
                             val changed = withContext(Dispatchers.IO) {
-                                com.huangder.lumibooks.util.markdown.MarkdownSnapshotStore.sourceChanged(context, File(book.filePath), book.sourceUri)
+                                com.huangder.lumibooks.util.markdown.MarkdownSnapshotStore.sourceChanged(context, File(book.filePath), markdownSourceUri)
                             }
                             _uiState.value = _uiState.value.copy(markdownSourceUpdated = changed)
                         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled

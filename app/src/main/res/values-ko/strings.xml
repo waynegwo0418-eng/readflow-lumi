@@ -566,8 +566,8 @@
     <string name="welcome_continue">계속</string>
     <string name="welcome_privacy_title">개인정보 처리방침</string>
     <string name="welcome_terms_title">이용약관</string>
-    <string name="welcome_support_title">Lumi가 마음에 드셨나요?</string>
-    <string name="welcome_support_message">「설정 > 개발 후원」에서 응원해 주세요. 모든 후원금은 Lumi의 지속적인 개발과 개선에 전액 사용됩니다.</string>
+    <string name="welcome_support_title">준비되셨나요?</string>
+    <string name="welcome_support_message">ReadFlow와 함께 편안한 독서를 시작해 보세요. 로컬 우선 환경과 섬세한 조판으로 즐거운 독서 시간을 선사합니다.</string>
     <string name="welcome_start_using">시작하기</string>
     <string name="welcome_language_title">언어</string>
     <string name="welcome_language_subtitle">사용할 언어를 선택하세요</string>

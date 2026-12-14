@@ -4,7 +4,7 @@ import java.io.DataInputStream
 import java.io.File
 
 /** Older imports were all stored with a .ttf suffix. Use the font container signature. */
-internal enum class ReaderFontFileFormat(val extension: String, val mimeType: String) {
+enum class ReaderFontFileFormat(val extension: String, val mimeType: String) {
     TRUETYPE("ttf", "font/ttf"),
     OPENTYPE("otf", "font/otf"),
     COLLECTION("ttc", "font/collection"),

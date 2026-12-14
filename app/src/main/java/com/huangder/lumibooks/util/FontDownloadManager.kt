@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.FontFamily
 import com.huangder.lumibooks.data.local.DataStoreManager
 import com.huangder.lumibooks.domain.model.CustomFontPreset
 import com.huangder.lumibooks.domain.model.FontDownloadState
+import com.huangder.lumibooks.domain.model.MoonStoreFontPage
 import com.huangder.lumibooks.domain.model.OnlineFontCatalogCodec
 import com.huangder.lumibooks.domain.model.OnlineFontItem
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -27,73 +28,12 @@ import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URI
 import java.net.URL
+import java.net.URLEncoder
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.coroutineContext
-
-object OnlineFontUrlValidator {
-    private val ipv4Regex = Regex("^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$")
-
-    private val catalogAllowedExactHosts = setOf(
-        "raw.githubusercontent.com",
-        "cdn.jsdelivr.net",
-        "github.com",
-        "objects.githubusercontent.com",
-        "release-assets.githubusercontent.com"
-    )
-
-    fun validateHttpsUrl(rawUrl: String): Result<URI> {
-        val trimmed = rawUrl.trim()
-        if (trimmed.isEmpty()) {
-            return Result.failure(IllegalArgumentException("请输入字体链接"))
-        }
-        val uri = runCatching { URI(trimmed) }.getOrElse {
-            return Result.failure(IllegalArgumentException("链接格式无效"))
-        }
-        if (!uri.scheme.equals("https", ignoreCase = true)) {
-            return Result.failure(IllegalArgumentException("仅支持 https:// 安全链接"))
-        }
-        val rawHost = uri.host?.trim()?.lowercase()
-            ?: return Result.failure(IllegalArgumentException("链接缺少主机名"))
-        val host = rawHost.removePrefix("[").removeSuffix("]")
-        if (host.isEmpty() || isDisallowedHost(host)) {
-            return Result.failure(IllegalArgumentException("不支持局域网或本地地址"))
-        }
-        return Result.success(uri)
-    }
-
-    fun isCatalogTrustedHost(host: String): Boolean {
-        val normalized = host.trim().lowercase().removePrefix("[").removeSuffix("]")
-        return normalized in catalogAllowedExactHosts ||
-            normalized.endsWith(".githubusercontent.com")
-    }
-
-    private fun isDisallowedHost(host: String): Boolean {
-        if (host == "localhost" || host.endsWith(".localhost") || host.endsWith(".local")) {
-            return true
-        }
-        if (host == "::1" || host == "::" || host.startsWith("fe80:") ||
-            host.startsWith("fc") || host.startsWith("fd")
-        ) {
-            return true
-        }
-        val ipv4Match = ipv4Regex.matchEntire(host) ?: return false
-        val octets = ipv4Match.groupValues.drop(1).map { it.toIntOrNull() ?: return true }
-        if (octets.any { it !in 0..255 }) return true
-        val (a, b, _, _) = octets
-        return when {
-            a == 0 -> true
-            a == 10 -> true
-            a == 127 -> true
-            a == 169 && b == 254 -> true
-            a == 172 && b in 16..31 -> true
-            a == 192 && b == 168 -> true
-            else -> false
-        }
-    }
-}
 
 /**
  * 远程字体按需下载与在线字体中心管理器：
@@ -175,6 +115,35 @@ class FontDownloadManager @Inject constructor(
             }
             resolved
         }
+
+    /** 拉取月读市场（moon-store.ankio.net）字体列表（支持关键词、分类与分页）。 */
+    suspend fun fetchMoonStorePage(
+        page: Int = 1,
+        limit: Int = MOON_STORE_PAGE_SIZE,
+        query: String = "",
+        category: String = ""
+    ): Result<MoonStoreFontPage> = withContext(Dispatchers.IO) {
+        runCatching {
+            val safePage = page.coerceAtLeast(1)
+            val safeLimit = limit.coerceIn(1, 96)
+            val url = buildString {
+                append(MOON_STORE_API_URL)
+                append("?page=").append(safePage)
+                append("&limit=").append(safeLimit)
+                val q = query.trim()
+                if (q.isNotEmpty()) {
+                    append("&q=").append(URLEncoder.encode(q, "UTF-8"))
+                }
+                val cat = category.trim()
+                if (cat.isNotEmpty()) {
+                    append("&category=").append(URLEncoder.encode(cat, "UTF-8"))
+                }
+            }
+            val body = fetchText(url, readTimeoutMs = 12_000)
+                ?: throw IllegalStateException("无法连接月读市场字体服务")
+            OnlineFontCatalogCodec.parseMoonStorePage(body, safePage, safeLimit)
+        }
+    }
 
     suspend fun downloadCatalogFont(item: OnlineFontItem): Result<CustomFontPreset> =
         withContext(Dispatchers.IO) {
@@ -312,13 +281,13 @@ class FontDownloadManager @Inject constructor(
         }
     }.getOrDefault(emptyList())
 
-    private fun fetchText(rawUrl: String): String? {
+    private fun fetchText(rawUrl: String, readTimeoutMs: Int = 8_000): String? {
         val uri = OnlineFontUrlValidator.validateHttpsUrl(rawUrl).getOrNull() ?: return null
         val host = uri.host ?: return null
         if (!OnlineFontUrlValidator.isCatalogTrustedHost(host)) return null
         val connection = (URL(uri.toString()).openConnection() as HttpURLConnection).apply {
             connectTimeout = 5_000
-            readTimeout = 8_000
+            readTimeout = readTimeoutMs
             instanceFollowRedirects = false
             useCaches = false
             setRequestProperty("User-Agent", USER_AGENT)
@@ -494,6 +463,9 @@ class FontDownloadManager @Inject constructor(
         private const val BUNDLED_CATALOG_ASSET = "readflow/fonts_catalog.json"
         private const val CATALOG_URL =
             "https://raw.githubusercontent.com/waynegwo0418-eng/readflow-lumi/main/docs/fonts-catalog.json"
+        private const val MOON_STORE_API_URL =
+            "https://moon-store.ankio.net/api/v1/store/fonts"
+        const val MOON_STORE_PAGE_SIZE = 24
         private const val CATALOG_CACHE_MS = 60L * 60L * 1000L
         private const val MAX_ONLINE_FONT_BYTES = 50L * 1024L * 1024L
         private const val MAX_REDIRECTS = 5

@@ -17,14 +17,14 @@ internal fun editionSettingsSearchEntries(): List<SettingsSearchEntry> = emptyLi
 @Composable
 internal fun EditionReadingReviewEntry(period: ReadingReportPeriod, compact: Boolean = false) = Unit
 
-/** The base edition records nothing and shows no reading journal. */
-internal const val editionHasReadingJournal: Boolean = false
+/** Native Reading Journal UI enabled in ReadFlow using the shared journal database. */
+internal const val editionHasReadingJournal: Boolean = true
 
 @Composable
-internal fun EditionReadingJournalCard() = Unit
+internal fun EditionReadingJournalCard() = ReadingJournalStatisticsCard()
 
 @Composable
-internal fun EditionBookJournalEntry(bookId: String) = Unit
+internal fun EditionBookJournalEntry(bookId: String) = BookReadingJournalEntry(bookId)
 
 /** Opens the to-read list from the home header; the base edition has no such page. */
 @Composable

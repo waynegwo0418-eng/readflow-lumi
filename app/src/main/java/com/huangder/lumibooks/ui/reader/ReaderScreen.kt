@@ -5196,19 +5196,34 @@ private fun ReaderScreenContent(
     LaunchedEffect(showOnlineFontStore) {
         if (showOnlineFontStore) {
             viewModel.loadOnlineFontCatalog()
+            if (viewModel.moonStoreFonts.value.isEmpty()) {
+                viewModel.loadMoonStoreFonts()
+            }
         }
     }
     if (showOnlineFontStore) {
         val onlineFonts by viewModel.onlineFonts.collectAsState()
+        val moonStoreFonts by viewModel.moonStoreFonts.collectAsState()
+        val moonStoreTotalCount by viewModel.moonStoreTotalCount.collectAsState()
+        val moonStoreHasMore by viewModel.moonStoreHasMore.collectAsState()
+        val moonStoreLoading by viewModel.moonStoreLoading.collectAsState()
+        val moonStoreError by viewModel.moonStoreError.collectAsState()
         val onlineFontStates by viewModel.onlineFontDownloadStates.collectAsState()
         val onlineCatalogLoading by viewModel.onlineFontCatalogLoading.collectAsState()
         OnlineFontStoreSheet(
             fonts = onlineFonts,
+            moonStoreFonts = moonStoreFonts,
+            moonStoreTotalCount = moonStoreTotalCount,
+            moonStoreHasMore = moonStoreHasMore,
+            moonStoreLoading = moonStoreLoading,
+            moonStoreError = moonStoreError,
             downloadStates = onlineFontStates,
             customFonts = uiState.customFonts,
             currentFontType = uiState.fontType,
             isLoading = onlineCatalogLoading,
-            onRefresh = { viewModel.loadOnlineFontCatalog(forceRefresh = true) },
+            onRefreshCurated = { viewModel.loadOnlineFontCatalog(forceRefresh = true) },
+            onLoadMoonStore = viewModel::loadMoonStoreFonts,
+            onLoadMoreMoonStore = viewModel::loadNextMoonStorePage,
             onDownload = viewModel::downloadOnlineFont,
             onCancelDownload = viewModel::cancelOnlineFontDownload,
             onApplyFont = viewModel::saveFontType,

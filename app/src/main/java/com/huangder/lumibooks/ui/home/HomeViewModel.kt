@@ -1558,7 +1558,7 @@ class HomeViewModel @Inject constructor(
 
             matchedIds += match.id
             val oldDefaultTitle = match.sourceDisplayName
-                ?.substringBeforeLast('.', match.sourceDisplayName)
+                ?.let { it.substringBeforeLast('.', it) }
                 .orEmpty()
             val shouldUpdateTitle = oldDefaultTitle.isNotBlank() &&
                 match.title == oldDefaultTitle

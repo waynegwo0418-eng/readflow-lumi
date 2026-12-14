@@ -62,7 +62,7 @@ fun blendAppAccentArgb(backgroundArgb: Int, foregroundArgb: Int, foregroundFract
         blendChannel(0)
 }
 
-internal fun contrastRatio(firstArgb: Int, secondArgb: Int): Double {
+fun contrastRatio(firstArgb: Int, secondArgb: Int): Double {
     val first = relativeLuminance(firstArgb)
     val second = relativeLuminance(secondArgb)
     return (max(first, second) + 0.05) / (min(first, second) + 0.05)

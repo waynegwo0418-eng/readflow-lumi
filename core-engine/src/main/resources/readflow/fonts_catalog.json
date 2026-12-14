@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "fonts": [
+    {
+      "id": "noto_serif_sc",
+      "name": "思源宋体",
+      "englishName": "Noto Serif CJK SC",
+      "category": "serif",
+      "description": "Adobe 与 Google 联合推出的标准中文衬线体，字形典雅工整，适合长篇小说与社科精读。",
+      "license": "SIL OFL 1.1",
+      "format": "OTF",
+      "sizeBytes": 24543080,
+      "urls": [
+        "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf"
+      ],
+      "sampleText": "纸墨书香，久读不倦。晨光微熹，字里行间皆从容。"
+    },
+    {
+      "id": "genyo_min_tw",
+      "name": "源样明体",
+      "englishName": "GenYoMin 2",
+      "category": "serif",
+      "description": "继承传统印刷铅字韵味的古典明体，怀旧人文气息浓厚，兼具繁简阅读美感。",
+      "license": "SIL OFL 1.1",
+      "format": "OTF",
+      "sizeBytes": 16221020,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/ButTaiwan/genyo-font@master/otf/TW/GenYoMin2TW-R.otf",
+        "https://raw.githubusercontent.com/ButTaiwan/genyo-font/master/otf/TW/GenYoMin2TW-R.otf"
+      ],
+      "sampleText": "古意盎然，如沐活字余韵。一卷在手，岁月清宁。"
+    },
+    {
+      "id": "genryu_min_tw",
+      "name": "源流明体",
+      "englishName": "GenRyuMin",
+      "category": "serif",
+      "description": "笔锋细腻、撇捺有度的文艺明朝体，比常规宋体更柔和耐看。",
+      "license": "SIL OFL 1.1",
+      "format": "OTF",
+      "sizeBytes": 16449288,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/ButTaiwan/genryu-font@master/otf/TW/GenRyuMin2TW-R.otf",
+        "https://raw.githubusercontent.com/ButTaiwan/genryu-font/master/otf/TW/GenRyuMin2TW-R.otf"
+      ],
+      "sampleText": "轻盈舒朗，散文诗集之良伴。清风徐来，书页翻动。"
+    },
+    {
+      "id": "lxgw_wenkai_screen",
+      "name": "霞鹜文楷屏幕版",
+      "englishName": "LXGW WenKai Screen",
+      "category": "kai",
+      "description": "专为手机屏幕与电子阅读器优化加粗的楷体，兼顾清晰度与手写温润感。",
+      "license": "SIL OFL 1.1",
+      "format": "TTF",
+      "sizeBytes": 26095590,
+      "urls": [
+        "https://github.com/lxgw/LxgwWenKai-Screen/releases/download/v1.530/LXGWWenKaiScreen.ttf"
+      ],
+      "sampleText": "温润如玉，笔意兼备。屏幕之上亦能感受手写风骨。"
+    },
+    {
+      "id": "lxgw_wenkai_lite",
+      "name": "霞鹜文楷轻便版",
+      "englishName": "LXGW WenKai Lite",
+      "category": "kai",
+      "description": "覆盖常用汉字的轻量文楷，体积缩小近半，下载迅捷省流量。",
+      "license": "SIL OFL 1.1",
+      "format": "TTF",
+      "sizeBytes": 13949472,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/lxgw/LxgwWenKai-Lite@main/fonts/TTF/LXGWWenKaiLite-Regular.ttf",
+        "https://raw.githubusercontent.com/lxgw/LxgwWenKai-Lite/main/fonts/TTF/LXGWWenKaiLite-Regular.ttf"
+      ],
+      "sampleText": "轻量明快，落笔从容。随身翻阅，行云流水。"
+    },
+    {
+      "id": "fangsong",
+      "name": "方正/Fandol 仿宋",
+      "englishName": "Fandol Fang",
+      "category": "kai",
+      "description": "经典书刊公文仿宋体，瘦劲清秀、行列透气，传统文学与随笔佳选。",
+      "license": "GPL-3.0 Font Exception",
+      "format": "TTF",
+      "sizeBytes": 8824084,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/huangder/Lumi_Books@main/docs/fonts/fandol_fang.ttf",
+        "https://raw.githubusercontent.com/huangder/Lumi_Books/main/docs/fonts/fandol_fang.ttf"
+      ],
+      "sampleText": "秀雅端方，如旧日线装铅印。字字珠玑，清爽通透。"
+    },
+    {
+      "id": "misans",
+      "name": "MiSans",
+      "englishName": "Xiaomi MiSans Regular",
+      "category": "sans",
+      "description": "现代几何人文无衬线字体，中宫宽阔、识别率极高，适合科技与高频意群阅读。",
+      "license": "MiSans Free",
+      "format": "TTF",
+      "sizeBytes": 7924000,
+      "urls": [
+        "https://raw.githubusercontent.com/huangder/Lumi_Books/main/docs/fonts/MiSans-Regular.ttf",
+        "https://cdn.jsdelivr.net/gh/huangder/Lumi_Books@main/docs/fonts/MiSans-Regular.ttf"
+      ],
+      "sampleText": "干净利落，结构均衡。信息密度再高也能一眼捕捉重点。"
+    },
+    {
+      "id": "lxgw_neoxihei",
+      "name": "霞鹜新晰黑",
+      "englishName": "LXGW Neo XiHei",
+      "category": "sans",
+      "description": "基于小米 Sans 衍生调整，带有人文细微笔触的高清晰黑体，屏幕阅读久看轻盈。",
+      "license": "SIL OFL 1.1",
+      "format": "TTF",
+      "sizeBytes": 7475784,
+      "urls": [
+        "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v1.309/LXGWNeoXiHei.ttf"
+      ],
+      "sampleText": "细腻清晰，现代却不冰冷。搭配意群阶梯阅读格外顺滑。"
+    },
+    {
+      "id": "noto_sans_sc",
+      "name": "思源黑体",
+      "englishName": "Noto Sans CJK SC",
+      "category": "sans",
+      "description": "笔画稳定均匀的经典标准黑体，字库覆盖极全，生僻字几乎零缺失。",
+      "license": "SIL OFL 1.1",
+      "format": "OTF",
+      "sizeBytes": 16437364,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+        "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf"
+      ],
+      "sampleText": "字库完备，平稳端正。各类中外混排书籍皆能稳妥呈现。"
+    },
+    {
+      "id": "literata",
+      "name": "Literata",
+      "englishName": "Literata Book Serif",
+      "category": "latin",
+      "description": "Google Books 御用电子书衬线体，专为长篇英文沉浸阅读打造，极度舒适。",
+      "license": "SIL OFL 1.1",
+      "format": "TTF",
+      "sizeBytes": 955132,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/literata/Literata%5Bopsz%2Cwght%5D.ttf",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/literata/Literata%5Bopsz%2Cwght%5D.ttf"
+      ],
+      "sampleText": "Crafted for long-form digital books, with generous x-height and crisp rhythm."
+    },
+    {
+      "id": "lora",
+      "name": "Lora",
+      "englishName": "Lora Literary Serif",
+      "category": "latin",
+      "description": "根植于书法笔触的当代英文衬线体，兼具故事感与现代排版的清晰轮廓。",
+      "license": "SIL OFL 1.1",
+      "format": "TTF",
+      "sizeBytes": 212196,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/lora/Lora%5Bwght%5D.ttf",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/Lora%5Bwght%5D.ttf"
+      ],
+      "sampleText": "Balanced brushed curves that carry literary fiction effortlessly across chapters."
+    },
+    {
+      "id": "newsreader",
+      "name": "Newsreader",
+      "englishName": "Newsreader Editorial Serif",
+      "category": "latin",
+      "description": "报刊编辑级英文衬线体，结构严谨紧凑，适合深度非虚构与英文原版刊物。",
+      "license": "SIL OFL 1.1",
+      "format": "TTF",
+      "sizeBytes": 451664,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/newsreader/Newsreader%5Bopsz%2Cwght%5D.ttf",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/Newsreader%5Bopsz%2Cwght%5D.ttf"
+      ],
+      "sampleText": "Crisp editorial authority tuned for continuous screen reading at any size."
+    },
+    {
+      "id": "atkinson",
+      "name": "Atkinson Hyperlegible",
+      "englishName": "Atkinson Hyperlegible",
+      "category": "latin",
+      "description": "盲文研究所为最大化字符辨识度而设计的英文无衬线体，极其适合快速扫视与视疲劳防护。",
+      "license": "SIL OFL 1.1",
+      "format": "TTF",
+      "sizeBytes": 54348,
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf"
+      ],
+      "sampleText": "Distinct letterforms 1 l I 0 O designed for effortless clarity and scanning speed."
+    }
+  ]
+}

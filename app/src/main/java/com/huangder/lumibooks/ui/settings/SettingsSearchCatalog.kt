@@ -210,9 +210,6 @@ internal fun settingsSearchCatalog(
     about.row(R.string.privacy_policy, "yin si zheng ce")
     about.row(R.string.terms_of_service, "fu wu tiao kuan")
     about.row(R.string.open_source_licenses, "kai yuan xu ke")
-    entry(R.string.category_sponsor, Icon.Sponsor, Tile.Pink, "zan zhu") {
-        context.startActivity(Intent(context, SponsorActivity::class.java))
-    }
     entry(R.string.category_feedback, Icon.Feedback, Tile.Red, "fan kui") {
         context.startActivity(Intent(context, FeedbackActivity::class.java))
     }

@@ -278,10 +278,6 @@ fun SettingsScreen(
                         context.startActivity(Intent(context, DetailActivity::class.java).putExtra("category", "about"))
                     }
                     SettingsTileDivider()
-                    CategoryItem(AppIcons.Tile.Sponsor, stringResource(R.string.category_sponsor), grouped = true, tileColor = SettingsTileColors.Pink) {
-                        context.startActivity(Intent(context, SponsorActivity::class.java))
-                    }
-                    SettingsTileDivider()
                     CategoryItem(AppIcons.Tile.Feedback, stringResource(R.string.category_feedback), grouped = true, tileColor = SettingsTileColors.Red) {
                         context.startActivity(Intent(context, FeedbackActivity::class.java))
                     }

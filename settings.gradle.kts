@@ -18,6 +18,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "EBookReader"
 include(":app")
+include(":core-model")
+include(":core-engine")
+include(":desktop")
 include(":benchmark")
 include(":third_party:subsampling-scale-image-view")
 

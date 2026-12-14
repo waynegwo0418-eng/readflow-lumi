@@ -35,7 +35,10 @@ class ExcerptRendererTest {
             assertTrue("Body must increase height for $style", long.height > short.height + 1000)
             assertTrue("Notes must increase height for $style", longNote.height > short.height + 1000)
             val footer = long.render(long.height - 160, 160)
-            assertTrue((714 until 820).any { x -> (25 until 100).any { y -> footer.getPixel(x, y) != long.backgroundColor } })
+            if (style == ExcerptStyle.READER || style == ExcerptStyle.CALENDAR) {
+                assertTrue("Bottom-right Lumi logo should be removed for $style",
+                    (714 until 820).all { x -> (25 until 95).all { y -> footer.getPixel(x, y) == long.backgroundColor } })
+            }
             footer.recycle()
         }
     }

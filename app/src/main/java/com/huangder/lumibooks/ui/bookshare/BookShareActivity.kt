@@ -134,10 +134,10 @@ internal class BookShareViewModel @Inject constructor(
         busy = true
         scope.launch {
             try {
-                val uri = withContext(Dispatchers.IO) { ExcerptImages.write(context, rendered, share, "LUMI_book_") }
+                val uri = withContext(Dispatchers.IO) { ExcerptImages.write(context, rendered, share, "ReadFlow_book_") }
                 if (share) context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                     type = "image/png"; putExtra(Intent.EXTRA_STREAM, uri)
-                    clipData = ClipData.newUri(context.contentResolver, "Lumi", uri)
+                    clipData = ClipData.newUri(context.contentResolver, "ReadFlow", uri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }, context.getString(R.string.insights_share)))
                 else Toast.makeText(context, R.string.insights_saved, Toast.LENGTH_SHORT).show()

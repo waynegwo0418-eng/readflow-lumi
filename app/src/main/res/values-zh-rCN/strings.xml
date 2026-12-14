@@ -654,8 +654,8 @@
     <string name="welcome_continue">继续</string>
     <string name="welcome_privacy_title">隐私政策</string>
     <string name="welcome_terms_title">用户协议</string>
-    <string name="welcome_support_title">喜欢 Lumi？</string>
-    <string name="welcome_support_message">欢迎前往「设置 > 赞助开发」支持我们。每一份捐赠都将全部用于 Lumi 的持续开发与完善。</string>
+    <string name="welcome_support_title">准备好了吗？</string>
+    <string name="welcome_support_message">欢迎开启 ReadFlow 阅读之旅。本地优先、精细排版与舒适阅读节奏，祝你享受每一次阅读。</string>
     <string name="welcome_start_using">开始使用</string>
 
     <!-- PDF阅读器 -->
@@ -1720,4 +1720,33 @@
     <string name="online_fonts_empty">没有匹配的字体</string>
     <string name="online_fonts_loading">正在更新字体列表…</string>
     <string name="online_fonts_refresh">刷新列表</string>
+    <string name="online_fonts_source_moon_store">月读市场</string>
+    <string name="online_fonts_source_curated">精选开源</string>
+    <string name="online_fonts_category_round">圆体</string>
+    <string name="online_fonts_category_vertical">伪直排</string>
+    <string name="online_fonts_category_other">其他</string>
+    <string name="online_fonts_load_more">加载更多</string>
+    <string name="online_fonts_loading_more">正在加载更多字体…</string>
+    <string name="online_fonts_no_preview">暂无字体预览图</string>
+    <string name="online_fonts_moon_count">共收录 %1$d 款字体</string>
+    <string name="reading_journal_title">阅读日志</string>
+    <string name="reading_journal_book_title">本书阅读日志</string>
+    <string name="reading_journal_disabled_hint">按阅读/听书时段与读完里程碑精确记录，数据仅存于本机并随备份与 WebDAV 同步。</string>
+    <string name="reading_journal_enable_action">开启阅读日志</string>
+    <string name="reading_journal_enabled_label">记录阅读日志</string>
+    <string name="reading_journal_view_all">查看全部 (%1$d)</string>
+    <string name="reading_journal_empty">开启后，每次阅读、听书与读完书都会在这里留下时间足迹。</string>
+    <string name="reading_journal_retention_title">保留时长</string>
+    <string name="reading_journal_retention_3m">3 个月</string>
+    <string name="reading_journal_retention_1y">1 年</string>
+    <string name="reading_journal_retention_3y">3 年</string>
+    <string name="reading_journal_retention_forever">永久</string>
+    <string name="reading_journal_clear_all">清空记录</string>
+    <string name="reading_journal_type_reading">阅读</string>
+    <string name="reading_journal_type_listening">听书</string>
+    <string name="reading_journal_type_finished">已读完</string>
+    <string name="reading_journal_type_want_to_read">标记想读</string>
+    <string name="reading_journal_duration_min">%1$d 分钟</string>
+    <string name="reading_journal_duration_less_than_min">不足 1 分钟</string>
+    <string name="reading_journal_book_summary">%1$d 条记录 · 累计 %2$s</string>
 </resources>

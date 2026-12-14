@@ -794,17 +794,6 @@ private fun SupportProjectPage(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             SupportWelcomeButton(
-                text = stringResource(R.string.welcome_open_sponsor),
-                onClick = onOpenSponsor,
-                primary = false,
-                isLiquidGlass = isLiquidGlass,
-                isDark = isDark,
-                enabled = entranceStage >= 5,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(52.dp)
-            )
-            SupportWelcomeButton(
                 text = stringResource(R.string.welcome_start_using),
                 onClick = onFinished,
                 primary = true,

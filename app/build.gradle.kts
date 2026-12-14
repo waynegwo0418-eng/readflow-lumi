@@ -227,6 +227,8 @@ androidComponents {
 }
 
 dependencies {
+    implementation(project(":core-model"))
+    implementation(project(":core-engine"))
     implementation(project(":third_party:subsampling-scale-image-view"))
 
     // Core Android

@@ -2,6 +2,7 @@ package com.huangder.lumibooks.util
 
 import com.huangder.lumibooks.domain.model.OnlineFontCatalogCodec
 import com.huangder.lumibooks.domain.model.OnlineFontCategory
+import com.huangder.lumibooks.domain.model.OnlineFontSource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -54,6 +55,44 @@ class OnlineFontCatalogTest {
         assertFalse(OnlineFontUrlValidator.validateHttpsUrl("https://169.254.169.254/latest").isSuccess)
         assertFalse(OnlineFontUrlValidator.validateHttpsUrl("https://[::1]/font.ttf").isSuccess)
         assertTrue(OnlineFontUrlValidator.validateHttpsUrl("https://172.32.0.1/font.ttf").isSuccess)
+    }
+
+    @Test
+    fun `moon store api payload parses items, previews, categories, and trusted hosts`() {
+        val sampleJson = """
+            {
+              "data": [
+                {
+                  "uid": "f_600c3708072784f7",
+                  "name": "演示秋鸿楷",
+                  "filename": "演示秋鸿楷2.0.ttf",
+                  "size_bytes": 14924580,
+                  "size_label": "14.23 MB",
+                  "note": "适合正楷阅读",
+                  "category": "kai",
+                  "category_name": "楷体",
+                  "preview_url": "https://assets.ankio.net/moon-store/fonts/f_600c3708072784f7.png",
+                  "download_url": "https://assets.ankio.net/moon-store/fonts/f_600c3708072784f7.ttf"
+                }
+              ],
+              "count": 161
+            }
+        """.trimIndent()
+
+        val page = OnlineFontCatalogCodec.parseMoonStorePage(sampleJson, page = 1, limit = 24)
+        assertEquals(161, page.totalCount)
+        assertTrue(page.hasMore)
+        assertEquals(1, page.items.size)
+        val item = page.items.single()
+        assertEquals("ms_f_600c3708072784f7", item.id)
+        assertEquals("online_ms_f_600c3708072784f7", item.presetId)
+        assertEquals("演示秋鸿楷", item.name)
+        assertEquals(OnlineFontCategory.KAI, item.category)
+        assertEquals(OnlineFontSource.MOON_STORE, item.source)
+        assertEquals("14.23 MB", item.sizeLabel)
+        assertEquals("TTF", item.format)
+        assertTrue(OnlineFontUrlValidator.isCatalogTrustedHost("moon-store.ankio.net"))
+        assertTrue(OnlineFontUrlValidator.isCatalogTrustedHost("assets.ankio.net"))
     }
 
     private fun resolveRepoFile(relativePath: String): File {

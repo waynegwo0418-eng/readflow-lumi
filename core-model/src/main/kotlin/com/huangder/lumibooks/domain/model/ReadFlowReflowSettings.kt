@@ -1,7 +1,5 @@
 package com.huangder.lumibooks.domain.model
 
-import androidx.compose.runtime.compositionLocalOf
-
 enum class ReadFlowReflowMode(val key: String) {
     ORIGINAL("original"),
     SENTENCE("sentence"),
@@ -65,5 +63,3 @@ data class ReadFlowReflowSettings(
         val DEFAULT = ReadFlowReflowSettings()
     }
 }
-
-val LocalReadFlowReflowSettings = compositionLocalOf { ReadFlowReflowSettings.DEFAULT }

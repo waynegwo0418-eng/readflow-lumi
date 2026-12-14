@@ -46,11 +46,11 @@ object SenseGroupEngine {
     private val INLINE_CIT_LEAD_RE = Regex("""^(\s*(?:\[[0-9a-zA-Z]{1,4}]|\([0-9]{1,3}\)|[\u2460-\u2473])+)""")
     private val TRAILING_OPEN_QUOTE_RE = Regex("""([“‘「『《（]+)\s*$""")
 
-    internal fun hasCjk(text: String): Boolean = text.any { ch ->
+    fun hasCjk(text: String): Boolean = text.any { ch ->
         ch in '\u4e00'..'\u9fff' || ch in '\u3400'..'\u4dbf' || ch in '\uf900'..'\ufaff'
     }
 
-    internal fun isCitationChunk(text: String): Boolean {
+    fun isCitationChunk(text: String): Boolean {
         val s = text.trim()
         if (s.isEmpty()) return false
         return CITATION_RE_BRACKET.matches(s) ||
@@ -141,25 +141,37 @@ object SenseGroupEngine {
         return DIALOGUE_ATTR_RE.containsMatchIn(n)
     }
 
-    private fun segmentRawSentences(text: String, locale: Locale): MutableList<SentenceSpan> {
-        val rawSpans = mutableListOf<SentenceSpan>()
-        val icuIterator = runCatching {
-            android.icu.text.BreakIterator.getSentenceInstance(locale)
-        }.getOrNull()
-
-        if (icuIterator != null) {
-            icuIterator.setText(text)
-            var start = icuIterator.first()
-            var end = icuIterator.next()
-            while (end != android.icu.text.BreakIterator.DONE) {
-                if (end > start) {
-                    rawSpans.add(SentenceSpan(start, end, text.substring(start, end)))
-                }
-                start = end
-                end = icuIterator.next()
-            }
-            if (rawSpans.isNotEmpty()) return rawSpans
+    internal inline fun <T> segmentWithAndroidIcu(
+        factoryMethod: String,
+        locale: Locale,
+        text: String,
+        crossinline buildItem: (start: Int, end: Int) -> T
+    ): List<T>? = runCatching {
+        val cls = Class.forName("android.icu.text.BreakIterator")
+        val done = cls.getField("DONE").getInt(null)
+        val instance = cls.getMethod(factoryMethod, Locale::class.java).invoke(null, locale)
+        cls.getMethod("setText", String::class.java).invoke(instance, text)
+        val firstM = cls.getMethod("first")
+        val nextM = cls.getMethod("next")
+        val out = mutableListOf<T>()
+        var start = firstM.invoke(instance) as Int
+        var end = nextM.invoke(instance) as Int
+        while (end != done) {
+            if (end > start) out.add(buildItem(start, end))
+            start = end
+            end = nextM.invoke(instance) as Int
         }
+        out.takeIf { it.isNotEmpty() }
+    }.getOrNull()
+
+    private fun segmentRawSentences(text: String, locale: Locale): MutableList<SentenceSpan> {
+        segmentWithAndroidIcu(
+            factoryMethod = "getSentenceInstance",
+            locale = locale,
+            text = text
+        ) { s, e -> SentenceSpan(s, e, text.substring(s, e)) }?.let { return it.toMutableList() }
+
+        val rawSpans = mutableListOf<SentenceSpan>()
 
         val jvmIterator = runCatching { BreakIterator.getSentenceInstance(locale) }.getOrNull()
         if (jvmIterator != null) {

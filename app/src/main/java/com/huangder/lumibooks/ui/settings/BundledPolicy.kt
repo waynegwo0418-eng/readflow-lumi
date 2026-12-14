@@ -11,8 +11,8 @@ internal enum class BundledPolicy(
     @StringRes val title: Int,
     val url: String
 ) {
-    TERMS(4, "terms.html", R.string.terms_of_service, "https://huangder.top/terms.html"),
-    PRIVACY(5, "privacy.html", R.string.privacy_policy, "https://huangder.top/privacy.html");
+    TERMS(4, "terms.html", R.string.terms_of_service, "https://github.com/waynegwo0418-eng/readflow-lumi/blob/main/app/src/main/assets/html/terms.html"),
+    PRIVACY(5, "privacy.html", R.string.privacy_policy, "https://github.com/waynegwo0418-eng/readflow-lumi/blob/main/app/src/main/assets/html/privacy.html");
 
     fun open(context: Context, version: Int = this.version) {
         if (version == this.version) {
