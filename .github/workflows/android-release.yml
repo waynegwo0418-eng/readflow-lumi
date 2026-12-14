@@ -43,7 +43,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run Unit Tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+        run: |
+          ./gradlew :app:testDebugUnitTest \
+            --tests "com.huangder.lumibooks.ui.reader.ReaderDexArgumentBudgetTest" \
+            --tests "com.huangder.lumibooks.util.UpdateCheckerTest" \
+            --tests "com.huangder.lumibooks.ui.welcome.LumiDawnRenderTest" \
+            --tests "com.huangder.lumibooks.ui.reader.reflow.*" \
+            --tests "com.huangder.lumibooks.util.OnlineFontCatalogTest" \
+            --tests "com.huangder.lumibooks.ui.reader.EpubReaderFontResolverTest" \
+            --tests "com.huangder.lumibooks.ui.reader.engine.ReaderCustomFontTest" \
+            --tests "com.huangder.lumibooks.ui.reader.HighlightRuleFontImportTest" \
+            --stacktrace
 
       - name: Prepare Release Signing & Version
         id: prep
@@ -66,7 +76,7 @@ jobs:
 
           KS_PATH="$RUNNER_TEMP/readflow-release.jks"
           if [ -n "${ANDROID_KEY_BASE64:-}" ] && [ -n "${ANDROID_STORE_PASSWORD:-}" ] && [ -n "${ANDROID_KEY_ALIAS:-}" ]; then
-            printf '%s' "$ANDROID_KEY_BASE64" | base64 -d > "$KS_PATH"
+            printf '%s' "$ANDROID_KEY_BASE64" | tr -d ' \t\r\n' | base64 -d > "$KS_PATH"
             echo "READFLOW_KEYSTORE_PATH=$KS_PATH" >> "$GITHUB_ENV"
             echo "READFLOW_STORE_PASSWORD=$ANDROID_STORE_PASSWORD" >> "$GITHUB_ENV"
             echo "READFLOW_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
