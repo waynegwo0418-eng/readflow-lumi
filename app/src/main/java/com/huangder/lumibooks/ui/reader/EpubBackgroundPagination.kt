@@ -151,6 +151,7 @@ private suspend fun measureEpubChapter(
             imagePageCrop = appearance.crop, publisherPaintOnly = appearance.publisherPaint,
             bionicReadingEnabled = appearance.bionic, chineseMode = appearance.chinese,
             punctuationWidth = appearance.punctuationWidth,
+            reflowSettings = appearance.reflowSettings,
             restoreLocatorJson = null, restoreProgression = 0f, restoreProgressionInclusive = false,
             initialFragment = null, continuousScroll = continuous, nativePagingEnabled = !continuous,
             pageTransition = "none", pageTransitionDurationMs = 1,

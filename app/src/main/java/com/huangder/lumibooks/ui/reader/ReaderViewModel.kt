@@ -53,6 +53,8 @@ import com.huangder.lumibooks.domain.model.ReaderCornerMargins
 import com.huangder.lumibooks.domain.model.ReaderEdgeTapMode
 import com.huangder.lumibooks.domain.model.ReaderLayoutTarget
 import com.huangder.lumibooks.domain.model.ReaderPageCorner
+import com.huangder.lumibooks.domain.model.FontDownloadState
+import com.huangder.lumibooks.domain.model.OnlineFontItem
 import com.huangder.lumibooks.domain.model.ReaderPageAnimationSettings
 import com.huangder.lumibooks.domain.model.ReaderPageTransition
 import com.huangder.lumibooks.domain.model.ReaderTextAlignment
@@ -409,6 +411,8 @@ data class ReaderUiState(
     val volumeKeyDownAction: ReaderVolumeKeyAction = ReaderVolumeKeyAction.SYSTEM_VOLUME,
     val bookmarkRemarkPromptEnabled: Boolean = true,
     val bionicReadingEnabled: Boolean = false,
+    val reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT,
     val punctuationWidth: ReaderPunctuationWidth = ReaderPunctuationWidth.DEFAULT,
     val pageBottomAligned: Boolean = false,
     val comicModeEnabled: Boolean = false,
@@ -701,6 +705,15 @@ class ReaderViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(ReaderUiState())
     val uiState: StateFlow<ReaderUiState> = _uiState.asStateFlow()
+
+    private val _onlineFonts = MutableStateFlow<List<OnlineFontItem>>(emptyList())
+    val onlineFonts: StateFlow<List<OnlineFontItem>> = _onlineFonts.asStateFlow()
+
+    private val _onlineFontCatalogLoading = MutableStateFlow(false)
+    val onlineFontCatalogLoading: StateFlow<Boolean> = _onlineFontCatalogLoading.asStateFlow()
+
+    val onlineFontDownloadStates: StateFlow<Map<String, FontDownloadState>>
+        get() = fontDownloadManager.downloadStates
 
     internal val catalogProgressScope = dataStoreManager.catalogProgressScope
         .stateIn(viewModelScope, SharingStarted.Eagerly, CatalogProgressScope.BOOK)
@@ -1505,6 +1518,7 @@ class ReaderViewModel @Inject constructor(
             volumeKeyDownAction = preferences.volumeKeyDownAction,
             bookmarkRemarkPromptEnabled = preferences.bookmarkRemarkPromptEnabled,
             bionicReadingEnabled = preferences.bionicReadingEnabled,
+            reflowSettings = preferences.reflowSettings,
             punctuationWidth = preferences.punctuationWidth,
             pageBottomAligned = preferences.pageBottomAligned,
             comicModeEnabled = preferences.comicModeEnabled,
@@ -1830,6 +1844,9 @@ class ReaderViewModel @Inject constructor(
             dataStoreManager.bionicReadingEnabled.collectLatest { enabled ->
                 _uiState.value = _uiState.value.copy(bionicReadingEnabled = enabled)
             }
+        }
+        viewModelScope.launch {
+            dataStoreManager.readFlowReflowSettings.collectLatest(::updateReadFlowReflowSettings)
         }
         viewModelScope.launch {
             dataStoreManager.pageBottomAligned.collectLatest { enabled ->
@@ -2922,6 +2939,49 @@ class ReaderViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    fun loadOnlineFontCatalog(forceRefresh: Boolean = false) {
+        if (!forceRefresh && _onlineFonts.value.isNotEmpty()) return
+        viewModelScope.launch {
+            _onlineFontCatalogLoading.value = true
+            try {
+                _onlineFonts.value = fontDownloadManager.fetchCatalog(forceRefresh = forceRefresh)
+            } finally {
+                _onlineFontCatalogLoading.value = false
+            }
+        }
+    }
+
+    fun downloadOnlineFont(item: OnlineFontItem) {
+        viewModelScope.launch {
+            val result = fontDownloadManager.downloadCatalogFont(item)
+            result.getOrNull()?.let { preset ->
+                val updated = dataStoreManager.customFonts.first()
+                _uiState.value = _uiState.value.copy(customFonts = updated)
+                saveFontType(preset.fontTypeKey)
+            }
+        }
+    }
+
+    fun downloadCustomFontUrl(url: String, displayName: String) {
+        viewModelScope.launch {
+            val result = fontDownloadManager.downloadCustomUrlFont(url, displayName)
+            result.getOrNull()?.let { preset ->
+                val updated = dataStoreManager.customFonts.first()
+                _uiState.value = _uiState.value.copy(customFonts = updated)
+                saveFontType(preset.fontTypeKey)
+            }
+        }
+    }
+
+    fun cancelOnlineFontDownload(fontId: String) {
+        fontDownloadManager.cancelDownload(fontId)
+    }
+
+    fun deleteOnlineFontPreset(presetId: String) {
+        deleteCustomFont(presetId)
+        fontDownloadManager.clearDownloadState(presetId.removePrefix("online_"))
     }
 
     fun onMarkdownPaginationReady(ready: Boolean) {
@@ -4036,6 +4096,26 @@ class ReaderViewModel @Inject constructor(
         viewModelScope.launch { dataStoreManager.saveBionicReadingEnabled(enabled) }
     }
 
+    fun saveReadFlowReflowSettings(settings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings) {
+        updateReadFlowReflowSettings(settings)
+        viewModelScope.launch { dataStoreManager.saveReadFlowReflowSettings(settings) }
+    }
+
+    private fun updateReadFlowReflowSettings(
+        settings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings
+    ) {
+        val state = _uiState.value
+        if (state.reflowSettings != settings) {
+            _uiState.value = state.copy(
+                reflowSettings = settings,
+                contentRevision = state.contentRevision + 1
+            )
+            selectionChapterTextCache = null
+            txtFormattingCache.clear()
+            refreshReaderNotes(_notes.value)
+        }
+    }
+
     fun savePageBottomAligned(enabled: Boolean) {
         _uiState.value = _uiState.value.copy(pageBottomAligned = enabled)
         viewModelScope.launch { dataStoreManager.savePageBottomAligned(enabled) }
@@ -4258,6 +4338,7 @@ class ReaderViewModel @Inject constructor(
                 volumeKeyDownAction = ReaderVolumeKeyAction.SYSTEM_VOLUME,
                 bookmarkRemarkPromptEnabled = true,
                 bionicReadingEnabled = false,
+                reflowSettings = com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT,
                 screenSleepTimeoutSeconds = DataStoreManager.DEFAULT_SCREEN_SLEEP_TIMEOUT_SECONDS,
                 readerEdgeTapMode = ReaderEdgeTapMode.LEFT_PREVIOUS_RIGHT_NEXT,
                 readerTopLeftContent = defaultReaderCornerContent(ReaderPageCorner.TOP_LEFT),
@@ -4295,6 +4376,7 @@ class ReaderViewModel @Inject constructor(
                 volumeKeyDownAction = ReaderVolumeKeyAction.SYSTEM_VOLUME,
                 bookmarkRemarkPromptEnabled = true,
                 bionicReadingEnabled = false,
+                reflowSettings = com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT,
                 screenSleepTimeoutSeconds = DataStoreManager.DEFAULT_SCREEN_SLEEP_TIMEOUT_SECONDS,
                 readerEdgeTapMode = ReaderEdgeTapMode.LEFT_PREVIOUS_RIGHT_NEXT,
                 readerTopLeftContent = defaultReaderCornerContent(ReaderPageCorner.TOP_LEFT),
@@ -6134,6 +6216,8 @@ class ReaderViewModel @Inject constructor(
         }
         val chapterText = chapterText(input, formattingEdits)
 
+        val reflowActive = state.reflowSettings.isActive && !state.readerWritingMode.isVertical
+        val effectiveFirstLineIndent = if (reflowActive) 0f else state.firstLineIndent
         // EpubParser has already applied paragraph spacing and indentation while decoding HTML.
         // Rebuilding the same 400K+ Spanned here is both redundant and quadratic on Android's
         // SpannableStringBuilder, which can block the main thread when Compose asks for a preview.
@@ -6142,14 +6226,14 @@ class ReaderViewModel @Inject constructor(
                 chapterIndex = index,
                 contentWidthPx = contentWidthPx,
                 fontSize = state.fontSize,
-                firstLineIndent = state.firstLineIndent,
+                firstLineIndent = effectiveFirstLineIndent,
                 paragraphSpacing = state.paragraphSpacing,
                 chapterTitle = state.chapterTitles.getOrNull(index),
                 skipFirstParagraphIndent = skipFirstParagraphIndent
             )
             fun format(text: CharSequence, edits: ReplacementFormattingEdits?) = ReaderParagraphFormatter.format(
                 text = text,
-                indentCharacters = state.firstLineIndent,
+                indentCharacters = effectiveFirstLineIndent,
                 textSizePx = state.fontSize * context.resources.displayMetrics.scaledDensity,
                 paragraphSpacingPx = state.paragraphSpacing * context.resources.displayMetrics.density,
                 skipFirstNonEmptyParagraph = skipFirstParagraphIndent,
@@ -6174,7 +6258,8 @@ class ReaderViewModel @Inject constructor(
             formatted,
             state.chapterTitles.getOrNull(index)
         )
-        val aligned = applyReaderTextAlignment(formatted, state.textAlignment, titleParagraphEnd)
+        val effectiveAlignment = if (reflowActive) ReaderTextAlignment.LEFT else state.textAlignment
+        val aligned = applyReaderTextAlignment(formatted, effectiveAlignment, titleParagraphEnd)
         val replacement = if (isTxt) null else canvasReplacement(index, aligned, program)
         val display = if (replacement != null && replacement.offsets.changed) {
             trackReplacement?.invoke(replacement)
@@ -6185,7 +6270,24 @@ class ReaderViewModel @Inject constructor(
         val punctuated = formatReaderPunctuation(styledDisplay, state.punctuationWidth)
         // 竖排由独立排版器逐字度量，不识别横排标点挤压 span。
         if (state.readerWritingMode.isVertical) return punctuated
-        val styled = prepareReaderEnglishHyphenation(punctuated)
+        val reflowed = if (reflowActive) {
+            val reflowContentWidth = contentWidthPx
+                ?: parser.epubParserOrNull?.contentWidth
+                ?: context.resources.displayMetrics.widthPixels
+            val viewportChars = com.huangder.lumibooks.ui.reader.reflow.ReadFlowReflowFormatter
+                .estimateViewportChars(reflowContentWidth, epubTextSizePx)
+            com.huangder.lumibooks.ui.reader.reflow.ReadFlowReflowFormatter.format(
+                text = punctuated,
+                settings = state.reflowSettings,
+                textSizePx = epubTextSizePx,
+                viewportChars = viewportChars,
+                writingMode = state.readerWritingMode,
+                titleParagraphEnd = titleParagraphEnd
+            )
+        } else {
+            punctuated
+        }
+        val styled = prepareReaderEnglishHyphenation(reflowed)
         if (state.punctuationWidth == ReaderPunctuationWidth.FULL || usesReaderEnglishHyphenation(styled)) return styled
         return applyReaderPunctuationCompression(
             styled,

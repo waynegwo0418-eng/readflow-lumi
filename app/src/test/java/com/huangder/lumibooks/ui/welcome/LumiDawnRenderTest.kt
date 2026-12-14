@@ -73,7 +73,7 @@ class LumiDawnRenderTest {
 
     private fun splash(dark: Boolean) {
         show(dark) { SplashScreen(Modifier.fillMaxSize()) }
-        compose.onNodeWithContentDescription("Lumi ${LumiCodename.CURRENT}").assertIsDisplayed()
+        compose.onNodeWithContentDescription("ReadFlow ${LumiCodename.CURRENT}").assertIsDisplayed()
         save("01-splash-${if (dark) "dark" else "light"}")
     }
 

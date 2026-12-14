@@ -71,6 +71,8 @@ data class ReaderRenderSettingsState(
     val pageTransition: String = "slide",
     val pageAnimationSettings: ReaderPageAnimationSettings = ReaderPageAnimationSettings(),
     val bionicReadingEnabled: Boolean = false,
+    val reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT,
     val eInkModeEnabled: Boolean = false,
     val twoPageSpreadEnabled: Boolean = true,
     val readerEdgeTapMode: ReaderEdgeTapMode = ReaderEdgeTapMode.LEFT_PREVIOUS_RIGHT_NEXT,
@@ -174,6 +176,7 @@ internal fun ReaderUiState.toRenderSettingsState() = ReaderRenderSettingsState(
     pageTransition = pageTransition,
     pageAnimationSettings = pageAnimationSettings,
     bionicReadingEnabled = bionicReadingEnabled,
+    reflowSettings = reflowSettings,
     eInkModeEnabled = eInkModeEnabled,
     twoPageSpreadEnabled = twoPageSpreadEnabled,
     readerEdgeTapMode = readerEdgeTapMode,

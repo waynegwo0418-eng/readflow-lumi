@@ -20,7 +20,7 @@
     <string name="liquid_glass_style_original">オリジナル</string>
     <string name="liquid_glass_transparency">ガラスの透明度</string>
     <string name="liquid_glass_hdr_highlight">HDR タッチハイライト</string>
-    <string name="app_name">LUMI</string>
+    <string name="app_name">ReadFlow</string>
 
     <!-- ホーム -->
     <string name="home_title">ホーム</string>
@@ -1370,7 +1370,7 @@
     <string name="font_import_name_count">%1$d/12</string>
     <string name="font_import_default_name">カスタムフォント</string>
     <string name="page_transition_label">ページめくり効果</string>
-    <string name="welcome_brand_name">Lumi Books</string>
+    <string name="welcome_brand_name">ReadFlow</string>
     <string name="welcome_major_version">2</string>
     <string name="pdf_text_selection_unavailable">この PDF では現在テキストを選択できません</string>
     <string name="pdf_notes_hint">PDF のテキストを長押しすると、コピー、ハイライト、下線を追加できます</string>
@@ -1583,4 +1583,5 @@
     <string name="floating_subtitle_color_reset">デフォルトに戻す</string>
     <string name="webdav_sync_reader_theme_deferred">現在の読書テーマを保持しました。元の画像やフォントが残っている端末でもう一度同期してください。</string>
     <string name="tts_allow_concurrent_playback">他のアプリとの同時再生を許可</string>
+    <string name="readflow_upstream_attribution">Lumi_Books (Apache-2.0) ベース</string>
 </resources>

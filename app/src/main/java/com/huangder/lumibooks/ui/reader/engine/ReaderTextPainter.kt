@@ -100,12 +100,25 @@ internal class ReaderTextPainter {
         val saved = canvas.save()
         canvas.clipRect(-imageBleedLeft.toFloat(), 0f, (layout.width + imageBleedRight).toFloat(), layout.height.toFloat())
         for (line in lines) {
+            val start = layout.getLineStart(line)
+            if (start < text.length) {
+                text.getSpans(
+                    start,
+                    (start + 1).coerceAtMost(text.length),
+                    com.huangder.lumibooks.ui.reader.reflow.ReadFlowParaMarkerSpan::class.java
+                ).firstOrNull { text.getSpanStart(it) == start }?.drawMarker(
+                    canvas = canvas,
+                    basePaint = layout.paint,
+                    lineTop = layout.getLineTop(line),
+                    lineBaseline = layout.getLineBaseline(line),
+                    lineBottom = layout.getLineBottom(line)
+                )
+            }
             val native = geometry.nativeLine(line)
             if (native != null) {
                 native.draw(canvas)
                 continue
             }
-            val start = layout.getLineStart(line)
             val end = readerLineContentEnd(text, start, layout.getLineEnd(line))
             if (start >= end) continue
             if (drawSpanBackgrounds) {

@@ -196,6 +196,8 @@ data class ReaderPreferencesSnapshot(
     val volumeKeyDownAction: ReaderVolumeKeyAction,
     val bookmarkRemarkPromptEnabled: Boolean,
     val bionicReadingEnabled: Boolean,
+    val reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT,
     val punctuationWidth: ReaderPunctuationWidth,
     val pageBottomAligned: Boolean,
     val comicModeEnabled: Boolean,
@@ -530,6 +532,10 @@ class DataStoreManager @Inject constructor(
         private val READER_PUNCTUATION_WIDTH = stringPreferencesKey("reader_punctuation_width")
         private val SHOW_READER_STATUS_BAR = booleanPreferencesKey("show_reader_status_bar")
         private val BIONIC_READING_ENABLED = booleanPreferencesKey("bionic_reading_enabled")
+        private val READFLOW_REFLOW_MODE = stringPreferencesKey("readflow_reflow_mode")
+        private val READFLOW_CASCADE_RHYTHM = stringPreferencesKey("readflow_cascade_rhythm")
+        private val READFLOW_CASCADE_INDENT = booleanPreferencesKey("readflow_cascade_indent")
+        private val READFLOW_PARA_MARKER_STYLE = stringPreferencesKey("readflow_para_marker_style")
         private val READER_PAGE_BOTTOM_ALIGNED = booleanPreferencesKey("reader_page_bottom_aligned")
         private val COMIC_MODE = booleanPreferencesKey("comic_mode")
         private val SCREEN_SLEEP_TIMEOUT_SECONDS = intPreferencesKey("screen_sleep_timeout_seconds")
@@ -777,6 +783,12 @@ class DataStoreManager @Inject constructor(
                     else ReaderVolumeKeyAction.SYSTEM_VOLUME,
                 bookmarkRemarkPromptEnabled = preferences[BOOKMARK_REMARK_PROMPT_ENABLED] ?: true,
                 bionicReadingEnabled = preferences[BIONIC_READING_ENABLED] ?: false,
+                reflowSettings = com.huangder.lumibooks.domain.model.ReadFlowReflowSettings(
+                    mode = com.huangder.lumibooks.domain.model.ReadFlowReflowMode.fromKey(preferences[READFLOW_REFLOW_MODE]),
+                    rhythm = com.huangder.lumibooks.domain.model.ReadFlowCascadeRhythm.fromKey(preferences[READFLOW_CASCADE_RHYTHM]),
+                    cascadeIndent = preferences[READFLOW_CASCADE_INDENT] ?: true,
+                    paraMarkerStyle = com.huangder.lumibooks.domain.model.ReadFlowParaMarkerStyle.fromKey(preferences[READFLOW_PARA_MARKER_STYLE])
+                ),
                 punctuationWidth = ReaderPunctuationWidth.fromKey(preferences[READER_PUNCTUATION_WIDTH]),
                 pageBottomAligned = preferences[READER_PAGE_BOTTOM_ALIGNED] ?: false,
                 comicModeEnabled = preferences[COMIC_MODE] ?: false,
@@ -1169,6 +1181,16 @@ class DataStoreManager @Inject constructor(
     val bionicReadingEnabled: Flow<Boolean> = context.dataStore.data.map { preferences ->
         preferences[BIONIC_READING_ENABLED] ?: false
     }
+
+    val readFlowReflowSettings: Flow<com.huangder.lumibooks.domain.model.ReadFlowReflowSettings> =
+        context.dataStore.data.map { preferences ->
+            com.huangder.lumibooks.domain.model.ReadFlowReflowSettings(
+                mode = com.huangder.lumibooks.domain.model.ReadFlowReflowMode.fromKey(preferences[READFLOW_REFLOW_MODE]),
+                rhythm = com.huangder.lumibooks.domain.model.ReadFlowCascadeRhythm.fromKey(preferences[READFLOW_CASCADE_RHYTHM]),
+                cascadeIndent = preferences[READFLOW_CASCADE_INDENT] ?: true,
+                paraMarkerStyle = com.huangder.lumibooks.domain.model.ReadFlowParaMarkerStyle.fromKey(preferences[READFLOW_PARA_MARKER_STYLE])
+            )
+        }
 
     /** 翻页模式下整页正文是否对齐到同一条下边线（会微调行距）。 */
     val pageBottomAligned: Flow<Boolean> = context.dataStore.data.map { preferences ->
@@ -2172,6 +2194,17 @@ class DataStoreManager @Inject constructor(
         }
     }
 
+    suspend fun saveReadFlowReflowSettings(
+        settings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings
+    ) {
+        context.dataStore.edit { preferences ->
+            preferences[READFLOW_REFLOW_MODE] = settings.mode.key
+            preferences[READFLOW_CASCADE_RHYTHM] = settings.rhythm.key
+            preferences[READFLOW_CASCADE_INDENT] = settings.cascadeIndent
+            preferences[READFLOW_PARA_MARKER_STYLE] = settings.paraMarkerStyle.key
+        }
+    }
+
     suspend fun savePageBottomAligned(enabled: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[READER_PAGE_BOTTOM_ALIGNED] = enabled
@@ -2318,6 +2351,10 @@ class DataStoreManager @Inject constructor(
             preferences[VOLUME_KEY_DOWN_ACTION] = ReaderVolumeKeyAction.SYSTEM_VOLUME.storageValue
             preferences[BOOKMARK_REMARK_PROMPT_ENABLED] = true
             preferences[BIONIC_READING_ENABLED] = false
+            preferences.remove(READFLOW_REFLOW_MODE)
+            preferences.remove(READFLOW_CASCADE_RHYTHM)
+            preferences.remove(READFLOW_CASCADE_INDENT)
+            preferences.remove(READFLOW_PARA_MARKER_STYLE)
             preferences.remove(READER_PUNCTUATION_WIDTH)
             preferences.remove(SHOW_READER_STATUS_BAR)
             preferences[READER_PAGE_BOTTOM_ALIGNED] = false

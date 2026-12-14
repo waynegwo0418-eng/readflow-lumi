@@ -67,7 +67,7 @@
     <string name="reader_custom_resize">调整大小</string>
     <string name="reader_custom_close">收起</string>
     <string name="reader_custom_taps_hint">中间格固定为打开功能界面</string>
-    <string name="reader_custom_preview_title">Lumi</string>
+    <string name="reader_custom_preview_title">ReadFlow</string>
     <string name="reader_custom_preview_chapter">欢迎使用 Lumi</string>
     <string name="reader_custom_group_recommended">推荐</string>
     <string name="reader_custom_idle_hint">点「编辑」后可增删、拖动排序和调整大小</string>

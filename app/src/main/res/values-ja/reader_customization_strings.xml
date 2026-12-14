@@ -67,7 +67,7 @@
     <string name="reader_custom_resize">サイズ変更</string>
     <string name="reader_custom_close">閉じる</string>
     <string name="reader_custom_taps_hint">中央は常にメニューを開きます</string>
-    <string name="reader_custom_preview_title">Lumi</string>
+    <string name="reader_custom_preview_title">ReadFlow</string>
     <string name="reader_custom_preview_chapter">Lumi へようこそ</string>
     <string name="reader_custom_group_recommended">おすすめ</string>
     <string name="reader_custom_idle_hint">「編集」で追加・削除・並べ替え・サイズ変更</string>

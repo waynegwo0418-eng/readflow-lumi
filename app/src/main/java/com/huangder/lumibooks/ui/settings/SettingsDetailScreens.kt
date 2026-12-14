@@ -2475,7 +2475,7 @@ fun AboutDetail(viewModel: SettingsViewModel) {
 
     LumiAboutHeader(
         unlocked = uiState.lumiEasterEggUnlocked,
-        currentVersion = LumiCodename.CURRENT,
+        currentVersion = "v${com.huangder.lumibooks.BuildConfig.VERSION_NAME}",
         isCheckingUpdate = update.isChecking,
         onCheckUpdate = { viewModel.checkUpdate(isAutoCheck = false) },
         onUnlock = viewModel::unlockLumiEasterEgg
@@ -2498,29 +2498,18 @@ fun AboutDetail(viewModel: SettingsViewModel) {
             context.startActivity(Intent(context, DetailActivity::class.java).putExtra("category", "changelog"))
         }
         SettingsDivider()
-        ActionRow(label = stringResource(R.string.official_qq_group)) {
-            val opened = runCatching {
-                context.startActivity(
-                    Intent(Intent.ACTION_VIEW, Uri.parse("https://qm.qq.com/q/pq77woweNG"))
-                )
-            }.isSuccess
-            if (!opened) {
-                Toast.makeText(context, R.string.network_error, Toast.LENGTH_LONG).show()
-            }
-        }
-        SettingsDivider()
-        ActionRow(label = stringResource(R.string.github_discussions)) {
-            val opened = runCatching {
-                context.startActivity(
-                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/huangder/Lumi_Books/discussions"))
-                )
-            }.isSuccess
-            if (!opened) {
-                Toast.makeText(context, R.string.network_error, Toast.LENGTH_LONG).show()
-            }
-        }
-        SettingsDivider()
         ActionRow(label = stringResource(R.string.github_repository)) {
+            val opened = runCatching {
+                context.startActivity(
+                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/waynegwo0418-eng/readflow-lumi"))
+                )
+            }.isSuccess
+            if (!opened) {
+                Toast.makeText(context, R.string.network_error, Toast.LENGTH_LONG).show()
+            }
+        }
+        SettingsDivider()
+        ActionRow(label = stringResource(R.string.readflow_upstream_attribution)) {
             val opened = runCatching {
                 context.startActivity(
                     Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/huangder/Lumi_Books"))

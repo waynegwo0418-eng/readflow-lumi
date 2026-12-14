@@ -65,7 +65,7 @@ internal fun SplashScreen(modifier: Modifier = Modifier, breathing: Boolean = fa
     Box(
         modifier
             .then(startupTraceModifier("app_splash"))
-            .semantics { contentDescription = "Lumi $codename" }
+            .semantics { contentDescription = "ReadFlow $codename" }
             .drawWithCache {
                 val halo = Brush.radialGradient(
                     colors = listOf(accent.copy(alpha = if (isDark) 0.09f else 0.07f), accent.copy(alpha = 0f)),
@@ -101,7 +101,7 @@ internal fun SplashScreen(modifier: Modifier = Modifier, breathing: Boolean = fa
                         maxLines = 1
                     )
                     val lumi = textMeasurer.measure(
-                        text = "LUMI",
+                        text = "READFLOW",
                         style = TextStyle(
                             fontFamily = SplashTypeface,
                             fontSize = (shortSide * 0.03f).toSp(),

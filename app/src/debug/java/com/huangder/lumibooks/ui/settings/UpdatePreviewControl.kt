@@ -19,7 +19,7 @@ internal fun rememberUpdatePreviewControl(showingRealUpdate: Boolean): @Composab
     if (preview && !showingRealUpdate) {
         AppUpdateDialog(
             appVersion = "Dream",
-            downloadUrl = "https://github.com/huangder/Lumi_Books/releases/download/Dream/app-universal-release.apk",
+            downloadUrl = "https://github.com/waynegwo0418-eng/readflow-lumi/releases/download/v1.0.0/ReadFlow-v1.0.0-universal.apk",
             onDownloadStarted = { preview = false },
             onLater = { preview = false }
         )

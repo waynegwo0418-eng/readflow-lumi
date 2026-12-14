@@ -21,7 +21,7 @@
     <string name="liquid_glass_style_original">初始</string>
     <string name="liquid_glass_transparency">玻璃通透度</string>
     <string name="liquid_glass_hdr_highlight">HDR 按压高光</string>
-    <string name="app_name">LUMI</string>
+    <string name="app_name">ReadFlow</string>
 
     <!-- 首页 -->
     <string name="home_title">首页</string>
@@ -1445,7 +1445,7 @@
     <string name="use_epub_css">使用书籍 CSS 样式</string>
     <string name="use_epub_css_hint">加载书籍自带的排版样式，装帧精良的书效果更好</string>
     <string name="page_transition_label">翻页效果</string>
-    <string name="welcome_brand_name">Lumi Books</string>
+    <string name="welcome_brand_name">ReadFlow</string>
     <string name="welcome_major_version">2</string>
     <string name="pdf_text_selection_unavailable">当前 PDF 暂不支持文字选择</string>
     <string name="pdf_notes_hint">长按 PDF 文字即可复制、添加高亮或划线</string>
@@ -1680,4 +1680,44 @@
     <string name="floating_subtitle_color_reset">恢复默认</string>
     <string name="webdav_sync_reader_theme_deferred">当前阅读主题已保留。请在仍有原图片或字体文件的设备上重新同步。</string>
     <string name="tts_allow_concurrent_playback">允许与其他应用同时播放</string>
+    <string name="readflow_upstream_attribution">基于开源项目 Lumi_Books (Apache-2.0)</string>
+    <string name="readflow_mode_title">阅读重排模式</string>
+    <string name="readflow_mode_hint">将长段自动拆分为逐句或按意群阶梯断句，降低扫视负担</string>
+    <string name="readflow_mode_original">原版</string>
+    <string name="readflow_mode_sentence">一句一段</string>
+    <string name="readflow_mode_cascade">意群阶梯</string>
+    <string name="readflow_rhythm_title">每行语义长度</string>
+    <string name="readflow_rhythm_balanced">适中 · 13–19字</string>
+    <string name="readflow_rhythm_relaxed">舒展 · 17–23字</string>
+    <string name="readflow_rhythm_wide">长行 · 22–28字</string>
+    <string name="readflow_rhythm_expansive">宽幅 · 28–35字</string>
+    <string name="readflow_cascade_indent">阶梯缩进</string>
+    <string name="readflow_cascade_indent_hint">句内子意群向右轻缩进，增强层级节奏</string>
+    <string name="readflow_para_marker_title">原段首标记</string>
+    <string name="readflow_para_marker_bar">竖条</string>
+    <string name="readflow_para_marker_dot">圆点</string>
+    <string name="readflow_para_marker_divider">分割线</string>
+    <string name="readflow_para_marker_none">无</string>
+    <string name="online_fonts_entry">在线字体</string>
+    <string name="online_fonts_title">在线字体中心</string>
+    <string name="online_fonts_search_hint">搜索字体名称、风格或开源协议</string>
+    <string name="online_fonts_category_all">全部</string>
+    <string name="online_fonts_category_serif">宋体</string>
+    <string name="online_fonts_category_kai">楷体</string>
+    <string name="online_fonts_category_sans">黑体</string>
+    <string name="online_fonts_category_latin">英文</string>
+    <string name="online_fonts_category_installed">已下载</string>
+    <string name="online_fonts_download">下载</string>
+    <string name="online_fonts_apply">应用</string>
+    <string name="online_fonts_applied">使用中</string>
+    <string name="online_fonts_retry">重试</string>
+    <string name="online_fonts_cancel">取消</string>
+    <string name="online_fonts_delete">删除</string>
+    <string name="online_fonts_custom_url_toggle">自定义链接</string>
+    <string name="online_fonts_custom_url_hint">输入 https:// 字体直链 (.ttf / .otf / .ttc)</string>
+    <string name="online_fonts_custom_name_hint">字体显示名称（最多 12 字）</string>
+    <string name="online_fonts_custom_download">下载并导入</string>
+    <string name="online_fonts_empty">没有匹配的字体</string>
+    <string name="online_fonts_loading">正在更新字体列表…</string>
+    <string name="online_fonts_refresh">刷新列表</string>
 </resources>

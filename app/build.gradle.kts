@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -25,6 +26,29 @@ layout.buildDirectory.set(layout.projectDirectory.dir(
     "build/${if (premiumEdition) "official" else "oss"}${buildTag?.let { "/$it" }.orEmpty()}"
 ))
 
+val readflowVersionCode = providers.gradleProperty("readflow.versionCode")
+    .map { it.toInt() }
+    .orElse(10000)
+val readflowVersionName = providers.gradleProperty("readflow.versionName")
+    .orElse("1.0.0")
+
+val releaseKeystoreFilePath = System.getenv("READFLOW_KEYSTORE_PATH")
+    ?.takeIf { it.isNotBlank() }
+    ?: rootProject.file("keystore.properties").takeIf { it.isFile }?.let { propFile ->
+        val props = Properties()
+        propFile.inputStream().use { props.load(it) }
+        props.getProperty("storeFile")
+    }
+
+val releaseKeystoreProps: Properties by lazy {
+    Properties().apply {
+        val propFile = rootProject.file("keystore.properties")
+        if (propFile.isFile) {
+            propFile.inputStream().use { load(it) }
+        }
+    }
+}
+
 android {
     namespace = "com.huangder.lumibooks"
     ndkVersion = "28.0.13004108"
@@ -41,11 +65,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.huangder.lumibooks"
+        applicationId = "com.readflow.reader"
         minSdk = 26
         targetSdk = 37
-        versionCode = 19
-        versionName = "2.4 Beta"
+        versionCode = readflowVersionCode.get()
+        versionName = readflowVersionName.get()
 
         buildConfigField("boolean", "DIAGNOSTIC_BUILD", "false")
         buildConfigField("boolean", "STARTUP_TRACE_ENABLED", "false")
@@ -54,6 +78,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    signingConfigs {
+        if (releaseKeystoreFilePath != null && file(releaseKeystoreFilePath).isFile) {
+            create("release") {
+                storeFile = file(releaseKeystoreFilePath)
+                storePassword = System.getenv("READFLOW_STORE_PASSWORD")
+                    ?: releaseKeystoreProps.getProperty("storePassword")
+                keyAlias = System.getenv("READFLOW_KEY_ALIAS")
+                    ?: releaseKeystoreProps.getProperty("keyAlias")
+                keyPassword = System.getenv("READFLOW_KEY_PASSWORD")
+                    ?: releaseKeystoreProps.getProperty("keyPassword")
+            }
         }
     }
 
@@ -68,6 +106,7 @@ android {
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             buildConfigField("boolean", "STARTUP_TRACE_ENABLED", releaseStartupTrace.get().toString())
             isMinifyEnabled = true
             isShrinkResources = true

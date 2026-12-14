@@ -925,10 +925,11 @@ html.lumi-paginated body[data-lumi-layout="reflowable"] [data-lumi-floated-media
         buildString(
             READER_SCRIPT_PART_1.length + READER_SCRIPT_PART_1B.length +
                 READER_SCRIPT_PART_2.length + READER_SCRIPT_PART_2B.length + READER_SCRIPT_PART_3.length +
-                READER_SCRIPT_PART_3B.length + EPUB_READER_ALIGNMENT_SCRIPT.length
+                READER_SCRIPT_PART_3B.length + EPUB_READER_ALIGNMENT_SCRIPT.length + EPUB_REFLOW_SCRIPT.length
         ) {
             append(READER_SCRIPT_PART_1)
             append(EPUB_READER_ALIGNMENT_SCRIPT)
+            append(EPUB_REFLOW_SCRIPT)
             append(READER_SCRIPT_PART_1B)
             append(READER_SCRIPT_PART_2)
             append(READER_SCRIPT_PART_2B)
@@ -957,7 +958,7 @@ html.lumi-paginated body[data-lumi-layout="reflowable"] [data-lumi-floated-media
     readerBackgroundOpacity: 1, readerBackgroundBlurDp: 0,
     autoScrollSpeed: 0, autoScrollFrame: 0, autoScrollLastTime: 0,
     edgeTapLeft: -1, edgeTapRight: 1, canTurnPrevious: true, canTurnNext: true,
-    bionicReading: false, textConversionKey: null, chineseMap: null, halfPunctuationMap: null, pendingPreparedPage: null, prepareSerial: 0,
+    bionicReading: false, rfTransformed: [], textConversionKey: null, chineseMap: null, halfPunctuationMap: null, pendingPreparedPage: null, prepareSerial: 0,
     highlightItems: [], ttsHighlight: null, ttsFollowSuspended: false, searchHighlight: null, dictionarySelection: null,
     insets: { top: 0, right: 0, bottom: 0, left: 0 },
     scrollViewportInsets: { top: 0, bottom: 0 }, scrollViewportBackgroundColor: '#ffffff'
@@ -3103,11 +3104,13 @@ html.lumi-paginated body[data-lumi-layout="reflowable"] [data-lumi-floated-media
   function applyReaderTextConversion(config) {
     var width = document.body.getAttribute('data-lumi-layout') === 'pre_paginated' ?
       'default' : config.punctuationWidth;
-    var key = [config.chineseMode, width, config.bionicReading === true].join('|');
+    var reflowKey = config.reflowKey || 'original';
+    var key = [config.chineseMode, width, config.bionicReading === true, reflowKey].join('|');
     if (state.textConversionKey === key) return;
     state.textConversionKey = key;
-    // Restore the original text nodes before changing width or script under bionic spans.
+    // Restore original text nodes and reflow snapshots before re-applying conversion + reflow + bionic.
     applyBionicReading(false);
+    applyReadFlowReflow(null);
     var chineseMap = config.chineseMode === 'simplified' || config.chineseMode === 'traditional' ?
       readerCharacterMap(config.chineseSource, config.chineseTarget) : null;
     var halfMap = readerCharacterMap(config.fullPunctuation, config.halfPunctuation);
@@ -3134,6 +3137,7 @@ html.lumi-paginated body[data-lumi-layout="reflowable"] [data-lumi-floated-media
       converted = convertChineseText(converted, punctuationMap);
       if (converted !== textNode.nodeValue) textNode.nodeValue = converted;
     });
+    applyReadFlowReflow(config);
     applyBionicReading(config.bionicReading === true);
   }
 
@@ -3162,7 +3166,8 @@ html.lumi-paginated body[data-lumi-layout="reflowable"] [data-lumi-floated-media
     var family = config.fontFamily ? String(config.fontFamily) : '';
     var fontUrl = config.fontUrl ? String(config.fontUrl) : '';
     var bodyFontWeight = Math.max(100, Math.min(900, Number(config.bodyFontWeight) || 400));
-    var textAlignment = String(config.textAlignment || '');
+    var reflowActive = !!(config.reflowMode && config.reflowMode !== 'original');
+    var textAlignment = reflowActive ? 'left' : String(config.textAlignment || '');
     // 原排版的「自然对齐」保留书籍 CSS（包括标题居中、段落继承和署名右对齐）。
     // 只有用户明确选择的对齐方式才覆盖原书；恢复自然对齐时也要移除旧覆盖。
     if (!/^(left|center|right|justify)$/.test(textAlignment)) textAlignment = '';
@@ -3180,7 +3185,7 @@ html.lumi-paginated body[data-lumi-layout="reflowable"] [data-lumi-floated-media
     var paragraphSpacingDp = Number(config.paragraphSpacingDp);
     var hasParagraphSpacing = config.paragraphSpacingDp != null && Number.isFinite(paragraphSpacingDp);
     var firstLineIndent = Number(config.firstLineIndent);
-    var hasFirstLineIndent = config.firstLineIndent != null && Number.isFinite(firstLineIndent);
+    var hasFirstLineIndent = !reflowActive && config.firstLineIndent != null && Number.isFinite(firstLineIndent);
     var fontWeightDescriptor = readerFontWeightDescriptor(config.fontWeightDescriptor);
     var variableOverride = fontUrl && fontWeightDescriptor.includes(' ');
     var publisherVariable = !family && bodyFontWeight !== 400 ? publisherWeightFamilies() : new Set();

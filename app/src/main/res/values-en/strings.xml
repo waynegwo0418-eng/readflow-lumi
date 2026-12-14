@@ -43,7 +43,7 @@
     <string name="liquid_glass_style_original">Original</string>
     <string name="liquid_glass_transparency">Glass clarity</string>
     <string name="liquid_glass_hdr_highlight">HDR touch highlight</string>
-    <string name="app_name">LUMI</string>
+    <string name="app_name">ReadFlow</string>
 
     <!-- Home -->
     <string name="home_title">Home</string>
@@ -1545,7 +1545,7 @@
     <string name="use_epub_css">Use book CSS styles</string>
     <string name="use_epub_css_hint">Load the layout styles included with the book; best for carefully designed books</string>
     <string name="page_transition_label">Page turn effect</string>
-    <string name="welcome_brand_name">Lumi Books</string>
+    <string name="welcome_brand_name">ReadFlow</string>
     <string name="welcome_major_version">2</string>
     <string name="pdf_text_selection_unavailable">Text selection is not currently available for this PDF</string>
     <string name="pdf_notes_hint">Touch and hold PDF text to copy, highlight, or underline</string>
@@ -1832,4 +1832,44 @@
     <string name="floating_subtitle_color_reset">Reset to default</string>
     <string name="webdav_sync_reader_theme_deferred">Your reading theme was kept. Sync again from a device that still has the original images or fonts.</string>
     <string name="tts_allow_concurrent_playback">Allow playback with other apps</string>
+    <string name="readflow_upstream_attribution">Based on Lumi_Books (Apache-2.0)</string>
+    <string name="readflow_mode_title">Reading reflow</string>
+    <string name="readflow_mode_hint">Split long paragraphs by sentence or sense-group cascade for easier scanning</string>
+    <string name="readflow_mode_original">Original</string>
+    <string name="readflow_mode_sentence">1 sentence/line</string>
+    <string name="readflow_mode_cascade">Sense cascade</string>
+    <string name="readflow_rhythm_title">Line length target</string>
+    <string name="readflow_rhythm_balanced">Compact · 13–19</string>
+    <string name="readflow_rhythm_relaxed">Relaxed · 17–23</string>
+    <string name="readflow_rhythm_wide">Long · 22–28</string>
+    <string name="readflow_rhythm_expansive">Wide · 28–35</string>
+    <string name="readflow_cascade_indent">Cascade indent</string>
+    <string name="readflow_cascade_indent_hint">Lightly indent continuation sense groups inside each sentence</string>
+    <string name="readflow_para_marker_title">Paragraph marker</string>
+    <string name="readflow_para_marker_bar">Bar</string>
+    <string name="readflow_para_marker_dot">Dot</string>
+    <string name="readflow_para_marker_divider">Divider</string>
+    <string name="readflow_para_marker_none">None</string>
+    <string name="online_fonts_entry">Online fonts</string>
+    <string name="online_fonts_title">Online Font Library</string>
+    <string name="online_fonts_search_hint">Search fonts, styles, or license</string>
+    <string name="online_fonts_category_all">All</string>
+    <string name="online_fonts_category_serif">Serif</string>
+    <string name="online_fonts_category_kai">Kai</string>
+    <string name="online_fonts_category_sans">Sans</string>
+    <string name="online_fonts_category_latin">Latin</string>
+    <string name="online_fonts_category_installed">Installed</string>
+    <string name="online_fonts_download">Download</string>
+    <string name="online_fonts_apply">Apply</string>
+    <string name="online_fonts_applied">Active</string>
+    <string name="online_fonts_retry">Retry</string>
+    <string name="online_fonts_cancel">Cancel</string>
+    <string name="online_fonts_delete">Delete</string>
+    <string name="online_fonts_custom_url_toggle">Custom URL</string>
+    <string name="online_fonts_custom_url_hint">Enter direct https:// font URL (.ttf / .otf / .ttc)</string>
+    <string name="online_fonts_custom_name_hint">Display name (up to 12 chars)</string>
+    <string name="online_fonts_custom_download">Download &amp; import</string>
+    <string name="online_fonts_empty">No matching fonts found</string>
+    <string name="online_fonts_loading">Updating font catalog…</string>
+    <string name="online_fonts_refresh">Refresh catalog</string>
 </resources>

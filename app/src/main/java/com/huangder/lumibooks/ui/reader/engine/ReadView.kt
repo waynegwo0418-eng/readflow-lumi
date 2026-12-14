@@ -472,6 +472,8 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
     private var currentFirstLineIndent: Float = 2f
     private var currentBodyFontWeight: Float = 400f
     private var currentBionicReadingEnabled: Boolean = false
+    private var currentReflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT
     /** Foreign-language mode: extra height under every line where glosses are drawn. */
     private var currentGlossBandPx: Float = 0f
     /** 整页正文对齐到同一条下边线（用户开关，默认关闭）。 */
@@ -896,6 +898,11 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
                 bottomAligned = currentPageBottomAligned
             )
         }
+        val effectiveTextAlignment = if (currentReflowSettings.isActive && !currentWritingMode.isVertical) {
+            ReaderTextAlignment.LEFT
+        } else {
+            currentTextAlignment
+        }
         // 全部槽位都配置，确保翻页时样式一致；双页时左/右半页镜像边距
         for ((left, right) in listOf(
             prevPageView to prevPageRightView,
@@ -915,7 +922,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
                 marginBottomPx = verticalMargins.bottomPx.toFloat(),
                 highlightColor = highlightColor,
                 accentColor = accentColor,
-                textAlignment = currentTextAlignment,
+                textAlignment = effectiveTextAlignment,
                 writingMode = currentWritingMode,
                 boldText = resolvedTypeface.fakeBold,
                 bottomAligned = currentPageBottomAligned
@@ -933,7 +940,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
                 marginBottomPx = verticalMargins.bottomPx.toFloat(),
                 highlightColor = highlightColor,
                 accentColor = accentColor,
-                textAlignment = currentTextAlignment,
+                textAlignment = effectiveTextAlignment,
                 writingMode = currentWritingMode,
                 boldText = resolvedTypeface.fakeBold,
                 bottomAligned = currentPageBottomAligned
@@ -1083,7 +1090,8 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
         width: Int = this.width,
         height: Int = this.height,
         previewTypography: Boolean = false,
-        glossBandPx: Float = currentGlossBandPx
+        glossBandPx: Float = currentGlossBandPx,
+        reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings = currentReflowSettings
     ) {
         val finishTypographyPreview = typographyRelayoutPending && !previewTypography
         typographyPreviewActive = previewTypography
@@ -1113,6 +1121,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
             currentFirstLineIndent = firstLineIndent
             currentBodyFontWeight = (bodyFontWeight * 10f).roundToInt().coerceIn(1000, 9000) / 10f
             currentBionicReadingEnabled = bionicReadingEnabled
+            currentReflowSettings = reflowSettings
             currentPageBottomAligned = pageBottomAligned
             currentUseDisplayDensityForSpans = useDisplayDensityForSpans
             currentWritingMode = writingMode
@@ -1141,6 +1150,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
         val normalizedBodyFontWeight = (bodyFontWeight * 10f).roundToInt().coerceIn(1000, 9000) / 10f
         val bodyFontWeightChanged = currentBodyFontWeight != normalizedBodyFontWeight
         val bionicReadingChanged = currentBionicReadingEnabled != bionicReadingEnabled
+        val reflowSettingsChanged = currentReflowSettings != reflowSettings
         val pageBottomAlignedChanged = currentPageBottomAligned != pageBottomAligned
         val paginationLayoutChanged =
             currentUseDisplayDensityForSpans != useDisplayDensityForSpans
@@ -1157,7 +1167,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
         val sizeChanged = !isConfigured || configuredWidth != width || configuredHeight != height
         val needsRelayout = themeChanged || chapterCountChanged || fontSizeChanged || lineHeightChanged ||
                 letterSpacingChanged || textAlignmentChanged || fontTypeChanged || customFontPathChanged || marginChanged ||
-                overlayInsetChanged || paragraphSpacingChanged || bionicReadingChanged || pageBottomAlignedChanged ||
+                overlayInsetChanged || paragraphSpacingChanged || bionicReadingChanged || reflowSettingsChanged || pageBottomAlignedChanged ||
                 firstLineIndentChanged || bodyFontWeightChanged || paginationLayoutChanged ||
                 writingModeChanged || spreadModeChanged || sizeChanged || finishTypographyPreview || glossBandChanged
         // 旋转/进出双页/窗口 resize（含 ColorOS 小窗）时，重新分页必须基于“当前真实槽位”的章与页，
@@ -1166,7 +1176,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
         // 槽位在异步加载中（isLoaded=false）时 chapterIndex/pageIndex 仍是本次目标位置，
         // 必须继续作为锚点；否则连续 resize 期间会回退到 startChapter/pendingStartChapter
         // （初始化早期可能为 0），把阅读进度清零。
-        val chapterFormattingChanged = fontSizeChanged || paragraphSpacingChanged || firstLineIndentChanged
+        val chapterFormattingChanged = fontSizeChanged || paragraphSpacingChanged || firstLineIndentChanged || reflowSettingsChanged
         val typographyChanged = chapterFormattingChanged || lineHeightChanged || letterSpacingChanged || glossBandChanged
         val relayoutToCurrent = sizeChanged || spreadModeChanged || marginChanged || pageBottomAlignedChanged ||
             typographyChanged || finishTypographyPreview
@@ -1234,6 +1244,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
         currentFirstLineIndent = firstLineIndent
         currentBodyFontWeight = normalizedBodyFontWeight
         currentBionicReadingEnabled = bionicReadingEnabled
+        currentReflowSettings = reflowSettings
         currentPageBottomAligned = pageBottomAligned
         currentUseDisplayDensityForSpans = useDisplayDensityForSpans
         currentWritingMode = writingMode
@@ -1296,6 +1307,11 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
             )
         }
 
+        val effectiveTextAlignment = if (reflowSettings.isActive && !writingMode.isVertical) {
+            ReaderTextAlignment.LEFT
+        } else {
+            textAlignment
+        }
         val targetEngine = if (localTypography != null) typographyLayoutEngine else layoutEngine
         targetEngine.configure(
             width = pageWidth,
@@ -1315,7 +1331,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
             textColor = textColor,
             chapterCount = chapterCount,
             useDisplayDensityForSpans = useDisplayDensityForSpans,
-            textAlignment = textAlignment,
+            textAlignment = effectiveTextAlignment,
             writingMode = writingMode,
             fontIdentity = com.huangder.lumibooks.ui.reader.readerPaginationFontKey(
                 context, fontType, customFontPath, currentBodyFontWeight),
@@ -1430,7 +1446,7 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
                 textAlignmentChanged || fontTypeChanged || customFontPathChanged ||
                 marginChanged || overlayInsetChanged || paragraphSpacingChanged ||
                 firstLineIndentChanged || bodyFontWeightChanged ||
-                bionicReadingChanged || paginationLayoutChanged || writingModeChanged ||
+                bionicReadingChanged || reflowSettingsChanged || paginationLayoutChanged || writingModeChanged ||
                 sizeChanged || spreadModeChanged || glossBandChanged
             ) {
                 val curSlot = slotManager.getCurSlot()
@@ -1711,7 +1727,8 @@ class ReadView(context: Context, externalLayoutEngine: PageLayoutEngine? = null)
                     writingMode = writingMode,
                     twoPageSpread = twoPageSpread,
                     previewTypography = this.typographyPreviewActive,
-                    glossBandPx = glossBandPx
+                    glossBandPx = glossBandPx,
+                    reflowSettings = reflowSettings
                 )
             }
         }

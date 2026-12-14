@@ -31,7 +31,9 @@ internal data class ContinuousLayoutKey(
     val topMargin: Float,
     val bottomMargin: Float,
     val density: Float,
-    val fontScale: Float
+    val fontScale: Float,
+    val reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT
 )
 
 internal data class ContinuousViewportAnchor(

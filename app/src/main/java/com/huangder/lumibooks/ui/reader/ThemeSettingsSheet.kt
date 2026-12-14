@@ -2667,6 +2667,10 @@ fun AdvancedSettingsSheet(
     onTextColorChange: (Int?) -> Unit,
     onResetSettings: () -> Unit,
     onLayoutPreviewActiveChange: (Boolean) -> Unit = {},
+    reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT,
+    onReflowSettingsChange: (com.huangder.lumibooks.domain.model.ReadFlowReflowSettings) -> Unit = {},
+    onOpenOnlineFontStore: (() -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
     if (!visible) return
@@ -3118,7 +3122,8 @@ fun AdvancedSettingsSheet(
                                 onDeleteCustomFont = onDeleteCustomFont,
                                 usePublisherFontLabel = preservePublisherLayout,
                                 downloadingKey = fontDownloadKey,
-                                fontDownloadFailed = fontDownloadFailed
+                                fontDownloadFailed = fontDownloadFailed,
+                                onOpenOnlineFontStore = onOpenOnlineFontStore
                             )
                         }
                         Spacer(Modifier.height(16.dp))
@@ -3225,6 +3230,20 @@ fun AdvancedSettingsSheet(
                                 onPreview = onFirstLineIndentPreview,
                                 activePreview = marginPreview,
                                 onActivePreviewChange = { marginPreview = it }
+                            )
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        AdvancedSettingsSection(
+                            title = stringResource(R.string.readflow_mode_title),
+                            summary = stringResource(R.string.readflow_mode_hint),
+                            collapsible = false,
+                            eInkModeEnabled = eInkModeEnabled
+                        ) {
+                            ReadFlowReflowControls(
+                                settings = reflowSettings,
+                                onSettingsChange = onReflowSettingsChange,
+                                eInkModeEnabled = eInkModeEnabled,
+                                showHeader = false
                             )
                         }
                         Spacer(Modifier.height(12.dp))
@@ -4900,6 +4919,7 @@ internal fun SettingSlider(
 private sealed interface FontSelectorItem {
     data class Fixed(val key: String, val staticLabel: String, val family: FontFamily) : FontSelectorItem
     data class Custom(val preset: com.huangder.lumibooks.domain.model.CustomFontPreset, val index: Int) : FontSelectorItem
+    data object OnlineStore : FontSelectorItem
     data object AddButton : FontSelectorItem
 }
 
@@ -4913,7 +4933,8 @@ private fun FontSelector(
     onDeleteCustomFont: (String) -> Unit = {},
     usePublisherFontLabel: Boolean = false,
     downloadingKey: String? = null,
-    fontDownloadFailed: Boolean = false
+    fontDownloadFailed: Boolean = false,
+    onOpenOnlineFontStore: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     var pendingImportUri by remember { mutableStateOf<android.net.Uri?>(null) }
@@ -4939,13 +4960,16 @@ private fun FontSelector(
     val fangSongFamilyValue = fangSongFamily()
     val serifFamily = rememberReaderSerifFontFamily()
 
-    val items = remember(customFonts, sysLabel, serifLabel, fangLabel, kaiLabel, fangSongFamilyValue, serifFamily) {
+    val items = remember(customFonts, sysLabel, serifLabel, fangLabel, kaiLabel, fangSongFamilyValue, serifFamily, onOpenOnlineFontStore) {
         buildList<FontSelectorItem> {
             add(FontSelectorItem.Fixed("system",   sysLabel,  FontFamily.Default))
             add(FontSelectorItem.Fixed("serif",    serifLabel, serifFamily))
             add(FontSelectorItem.Fixed("fangsong", fangLabel, fangSongFamilyValue))
             add(FontSelectorItem.Fixed("kaiti",    kaiLabel,  KaiTi))
             customFonts.forEachIndexed { i, p -> add(FontSelectorItem.Custom(p, i)) }
+            if (onOpenOnlineFontStore != null) {
+                add(FontSelectorItem.OnlineStore)
+            }
             add(FontSelectorItem.AddButton)
         }
     }
@@ -5024,6 +5048,32 @@ private fun FontSelector(
                                     }
                                 }
                             }
+                        }
+                        FontSelectorItem.OnlineStore -> Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .clip(AppRoundedCornerShape(12.dp))
+                                .border(1.dp, AccentColor.copy(alpha = 0.45f), AppRoundedCornerShape(12.dp))
+                                .background(AppColors.CardBg)
+                                .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
+                                    deleteArmedId = null
+                                    onOpenOnlineFontStore?.invoke()
+                                }
+                                .padding(horizontal = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(AppIcons.CloudArrowDown, null, tint = AccentColor, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                stringResource(R.string.online_fonts_entry),
+                                fontSize = AppType.BodySmall,
+                                color = AccentColor,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                         FontSelectorItem.AddButton -> Box(
                             modifier = Modifier

@@ -20,7 +20,7 @@
     <string name="liquid_glass_style_original">初始</string>
     <string name="liquid_glass_transparency">玻璃通透度</string>
     <string name="liquid_glass_hdr_highlight">HDR 按壓高光</string>
-    <string name="app_name">LUMI</string>
+    <string name="app_name">ReadFlow</string>
 
     <!-- 首頁 -->
     <string name="home_title">首頁</string>
@@ -1369,7 +1369,7 @@
     <string name="font_import_name_count">%1$d/12</string>
     <string name="font_import_default_name">自訂字體</string>
     <string name="page_transition_label">翻頁效果</string>
-    <string name="welcome_brand_name">Lumi Books</string>
+    <string name="welcome_brand_name">ReadFlow</string>
     <string name="welcome_major_version">2</string>
     <string name="pdf_text_selection_unavailable">目前此 PDF 暫不支援文字選取</string>
     <string name="pdf_notes_hint">長按 PDF 文字即可複製、新增醒目提示或底線</string>
@@ -1582,4 +1582,5 @@
     <string name="floating_subtitle_color_reset">恢復預設</string>
     <string name="webdav_sync_reader_theme_deferred">目前的閱讀主題已保留。請在仍有原始圖片或字型檔案的裝置上重新同步。</string>
     <string name="tts_allow_concurrent_playback">允許與其他應用程式同時播放</string>
+    <string name="readflow_upstream_attribution">基於開源專案 Lumi_Books (Apache-2.0)</string>
 </resources>

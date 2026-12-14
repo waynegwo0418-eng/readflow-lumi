@@ -17,14 +17,14 @@ import java.net.URL
  * normal update, and forced update dialogs without a separate server.
  *
  * Config URL:
- * https://raw.githubusercontent.com/huangder/Lumi_Books/main/docs/app-config.json
+ * https://raw.githubusercontent.com/waynegwo0418-eng/readflow-lumi/main/docs/app-config.json
  */
 object UpdateChecker {
 
     private const val TAG = "UpdateChecker"
 
     /** GitHub repository Raw config URL. Do not use a custom domain for mobile reliability. */
-    private const val CONFIG_URL = "https://raw.githubusercontent.com/huangder/Lumi_Books/main/docs/app-config.json"
+    private const val CONFIG_URL = "https://raw.githubusercontent.com/waynegwo0418-eng/readflow-lumi/main/docs/app-config.json"
 
     /** Which release lines the user wants to be offered. */
     enum class Channel(val storageValue: String) {
@@ -203,17 +203,21 @@ object UpdateChecker {
         val candidate = (update?.opt("github_apk_url") as? String)?.trim().orEmpty()
         val uri = runCatching { URI(candidate) }.getOrNull() ?: return fallback
         val path = uri.path ?: return fallback
-        val prefix = "/huangder/Lumi_Books/releases/download/"
+        val prefix = "/waynegwo0418-eng/readflow-lumi/releases/download/"
         val asset = path.removePrefix(prefix).split('/')
+        val validApkName = asset.getOrNull(1)?.let { name ->
+            name == "app-universal-release.apk" ||
+                (name.startsWith("ReadFlow-") && name.endsWith("-universal.apk"))
+        } == true
         if (!"https".equals(uri.scheme, ignoreCase = true) ||
             !"github.com".equals(uri.rawAuthority, ignoreCase = true) ||
             !path.startsWith(prefix) ||
             asset.size != 2 || asset[0].isBlank() || asset[0] == "." || asset[0] == ".." ||
-            asset[1] != "app-universal-release.apk" ||
+            !validApkName ||
             uri.rawQuery != null || uri.rawFragment != null
         ) return fallback
 
-        val releasePrefix = "/huangder/Lumi_Books/releases/tag/"
+        val releasePrefix = "/waynegwo0418-eng/readflow-lumi/releases/tag/"
         val release = runCatching { URI(fallback) }.getOrNull()
         val releasePath = release?.path
         if ("github.com".equals(release?.host, ignoreCase = true) &&
@@ -285,7 +289,7 @@ object UpdateChecker {
         conn.readTimeout = TIMEOUT_MS
         conn.requestMethod = "GET"
         conn.setRequestProperty("Accept", "application/json")
-        conn.setRequestProperty("User-Agent", "LumiBooks-Android")
+        conn.setRequestProperty("User-Agent", "ReadFlow-Android")
         conn.setRequestProperty("Cache-Control", "no-cache")
 
         return try {

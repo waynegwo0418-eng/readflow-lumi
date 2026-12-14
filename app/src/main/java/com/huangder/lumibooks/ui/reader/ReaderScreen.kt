@@ -2481,6 +2481,7 @@ private fun ReaderScreenContent(
         key(bookId) { rememberHighlightRulesSheetState() }
     } else null
     var showAdvancedSheet by remember { mutableStateOf(false) }
+    var showOnlineFontStore by remember { mutableStateOf(false) }
     // Keep tab and scroll state with the open sheet, even if the reader overlays are rebuilt.
     val advancedSettingsSession = if (showAdvancedSheet) {
         key(bookId) { rememberSaveableStateHolder() }
@@ -4597,7 +4598,8 @@ private fun ReaderScreenContent(
                                 twoPageSpread = twoPageSpreadEligible,
                                 pageBottomAligned = uiState.pageBottomAligned,
                                 typographyPreviewActive = epubLayoutPreviewActive,
-                                glossBandPx = foreignGlossStyle.bandPx
+                                glossBandPx = foreignGlossStyle.bandPx,
+                                reflowSettings = uiState.reflowSettings
                             ),
                             background = ReaderBackgroundConfig(
                                 color = readerBackgroundColorInt,
@@ -5180,12 +5182,40 @@ private fun ReaderScreenContent(
             else viewModel.resetAdvancedReaderSettings()
         },
         eInkModeEnabled = eInkMode,
+        reflowSettings = uiState.reflowSettings,
+        onReflowSettingsChange = viewModel::saveReadFlowReflowSettings,
+        onOpenOnlineFontStore = { showOnlineFontStore = true },
         onDismiss = {
             viewModel.selectThemeEditMode(nightDisplay)
             showAdvancedSheet = false
             requestCloseAdvanced = false
         }
     )
+    }
+
+    LaunchedEffect(showOnlineFontStore) {
+        if (showOnlineFontStore) {
+            viewModel.loadOnlineFontCatalog()
+        }
+    }
+    if (showOnlineFontStore) {
+        val onlineFonts by viewModel.onlineFonts.collectAsState()
+        val onlineFontStates by viewModel.onlineFontDownloadStates.collectAsState()
+        val onlineCatalogLoading by viewModel.onlineFontCatalogLoading.collectAsState()
+        OnlineFontStoreSheet(
+            fonts = onlineFonts,
+            downloadStates = onlineFontStates,
+            customFonts = uiState.customFonts,
+            currentFontType = uiState.fontType,
+            isLoading = onlineCatalogLoading,
+            onRefresh = { viewModel.loadOnlineFontCatalog(forceRefresh = true) },
+            onDownload = viewModel::downloadOnlineFont,
+            onCancelDownload = viewModel::cancelOnlineFontDownload,
+            onApplyFont = viewModel::saveFontType,
+            onDeleteFont = viewModel::deleteOnlineFontPreset,
+            onDownloadCustomUrl = viewModel::downloadCustomFontUrl,
+            onDismiss = { showOnlineFontStore = false }
+        )
     }
 
     val readerOverlays: @Composable BoxScope.() -> Unit = {
@@ -6070,7 +6100,8 @@ private fun ReaderScreenContent(
 
     androidx.compose.runtime.CompositionLocalProvider(
         LocalLiquidGlassContrastEnabled provides (uiState.readerButtonContrastEnabled && !eInkMode),
-        com.huangder.lumibooks.ui.components.LocalLiquidGlassBackdrop provides activeReaderGlassBackdrop
+        com.huangder.lumibooks.ui.components.LocalLiquidGlassBackdrop provides activeReaderGlassBackdrop,
+        com.huangder.lumibooks.domain.model.LocalReadFlowReflowSettings provides uiState.reflowSettings
     ) {
     com.huangder.lumibooks.ui.components.LiquidGlassDialogHost(
         modifier = Modifier.fillMaxSize(), backdrop = activeReaderGlassBackdrop
@@ -9011,10 +9042,11 @@ internal fun ContinuousScrollReaderContent(
         chapterTextLayoutKeys[index] = layoutKey
         chapterTextComplete[index] = true
     }
+    val reflowSettings = com.huangder.lumibooks.domain.model.LocalReadFlowReflowSettings.current
     val chapterLayoutKey = ContinuousLayoutKey(contentRevision, contentWidthPx, textContentWidthPx,
         comicModeEnabled, fontSize, bodyFontWeight, lineHeight, letterSpacingDp, paragraphSpacing, firstLineIndent,
         textAlignment, readerTypeface, chineseMode, bionicReadingEnabled, marginTop, marginBottom,
-        readerDensity, (LocalAppBaseDensity.current ?: LocalDensity.current).fontScale)
+        readerDensity, (LocalAppBaseDensity.current ?: LocalDensity.current).fontScale, reflowSettings)
     val currentChapterLayoutKey by rememberUpdatedState(chapterLayoutKey)
     // A decoded chapter waiting for scrolling to stop belongs to the layout that requested it.
     val pendingFullChapterUpgrades = remember(chapterCount, chapterLayoutKey) {
@@ -10090,7 +10122,8 @@ internal fun ContinuousScrollReaderContent(
                             letterSpacingDp * textView.resources.displayMetrics.density, fontSizePx
                         ).coerceAtMost(1f)
                         if (textView.letterSpacing != letterSpacing) textView.letterSpacing = letterSpacing
-                        val breakStrategy = textAlignment.readerBreakStrategyForText(selectableText)
+                        val effectiveAlignment = if (reflowSettings.isActive) ReaderTextAlignment.LEFT else textAlignment
+                        val breakStrategy = effectiveAlignment.readerBreakStrategyForText(selectableText)
                         if (textView.breakStrategy != breakStrategy) {
                             textView.breakStrategy = breakStrategy
                         }
@@ -10098,7 +10131,7 @@ internal fun ContinuousScrollReaderContent(
                         if (textView.hyphenationFrequency != hyphenation) {
                             textView.hyphenationFrequency = hyphenation
                         }
-                        val justification = textAlignment.readerJustificationForText(selectableText)
+                        val justification = effectiveAlignment.readerJustificationForText(selectableText)
                         textView.readerJustificationMode = justification
                         textView.setReaderText(displayText)
                         val chapterNotes = notes.filter { it.chapterIndex == chapterIndex }

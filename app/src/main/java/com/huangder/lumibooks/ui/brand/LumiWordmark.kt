@@ -24,9 +24,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-/** The release codename shown under "Lumi". A brand word: never translated. */
+/** The release codename shown under "ReadFlow". A brand word: never translated. */
 object LumiCodename {
-    const val CURRENT = "Solstice"
+    const val CURRENT = "Flow"
 }
 
 private val TightLines = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both)
@@ -60,11 +60,11 @@ fun LumiWordmark(
     val lumiSize = if (compact) 12.sp else 20.sp
     val nameSize = if (compact) 30.sp else 60.sp
     Column(
-        modifier.clearAndSetSemantics { contentDescription = "Lumi $codename" },
+        modifier.clearAndSetSemantics { contentDescription = "ReadFlow $codename" },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Lumi",
+            text = "ReadFlow",
             style = TextStyle(
                 fontWeight = FontWeight.Medium,
                 fontSize = lumiSize,

@@ -714,13 +714,15 @@ internal fun EpubWebViewReaderContent(
         if (chapterIndex > 0) ruleHighlights?.prepare(chapterIndex - 1)
     }
 
+    val reflowSettings = com.huangder.lumibooks.domain.model.LocalReadFlowReflowSettings.current
     val paginationAppearance = EpubSpreadAppearance(
         fontSizeSp, letterSpacingDp, textSpacing, fontType, fontFilePath, customFonts,
         bodyFontWeight, textColorOverride, theme, coverBackgroundColor,
         readerBackgroundColorOverride, readerBackgroundImagePath, readerBackgroundImageOpacity,
         readerBackgroundImageBlurDp, autoTextColor, textAlignment, preservePublisherBackground,
         imagePageCrop, publisherPaintOnly, bionicReadingEnabled, chineseMode,
-        marginTopDp, marginRightDp, marginBottomDp, marginLeftDp, longPressSelectionRange, imageAdjustments, punctuationWidth
+        marginTopDp, marginRightDp, marginBottomDp, marginLeftDp, longPressSelectionRange, imageAdjustments,
+        punctuationWidth, reflowSettings
     )
     if (twoPageSpread && bookFormat == "EPUB" && !continuousScroll) {
         EpubSpreadContent(
@@ -790,12 +792,13 @@ internal fun EpubWebViewReaderContent(
         nativeAllowed(chapterIndex) && (ruleHighlights == null || ruleHighlights.notes(chapterIndex) != null) &&
         handedOffChapter.value != chapterIndex &&
         !continuousScroll && pageTransition in setOf("slide", "curl", "wave", "none") &&
-        readerBackgroundImagePath == null && !bionicReadingEnabled && chineseMode == "original" &&
+        readerBackgroundImagePath == null && !bionicReadingEnabled && !reflowSettings.isActive &&
+        chineseMode == "original" &&
         punctuationWidth == ReaderPunctuationWidth.DEFAULT &&
         textAlignment == ReaderTextAlignment.NATURAL && letterSpacingDp == 0f &&
         !imagePageCrop && imageAdjustments == com.huangder.lumibooks.domain.model.ReaderImageAdjustments()
     LaunchedEffect(session, chapterIndex, nativeCssEnabled, nativeSettingsSupported, continuousScroll, pageTransition,
-        readerBackgroundImagePath, bionicReadingEnabled, chineseMode, punctuationWidth, textAlignment, letterSpacingDp, imagePageCrop, imageAdjustments) {
+        readerBackgroundImagePath, bionicReadingEnabled, reflowSettings, chineseMode, punctuationWidth, textAlignment, letterSpacingDp, imagePageCrop, imageAdjustments) {
         if (!nativeSettingsSupported) {
             val reasons = buildList {
                 if (!nativeCssEnabled) add("experiment disabled")
@@ -805,6 +808,7 @@ internal fun EpubWebViewReaderContent(
                 if (pageTransition !in setOf("slide", "curl", "wave", "none")) add("transition $pageTransition")
                 if (readerBackgroundImagePath != null) add("background image")
                 if (bionicReadingEnabled) add("bionic reading")
+                if (reflowSettings.isActive) add("ReadFlow reflow")
                 if (chineseMode != "original") add("Chinese conversion $chineseMode")
                 if (punctuationWidth != ReaderPunctuationWidth.DEFAULT) add("punctuation width")
                 if (textAlignment != ReaderTextAlignment.NATURAL) add("alignment $textAlignment")
@@ -972,6 +976,7 @@ internal fun EpubWebViewReaderContent(
     val latestImagePageCrop = rememberUpdatedState(imagePageCrop)
     val latestPublisherPaintOnly = rememberUpdatedState(publisherPaintOnly)
     val latestBionicReadingEnabled = rememberUpdatedState(bionicReadingEnabled)
+    val latestReflowSettings = rememberUpdatedState(reflowSettings)
     val latestChineseMode = rememberUpdatedState(chineseMode)
     val latestPunctuationWidth = rememberUpdatedState(punctuationWidth)
     val latestRestoreLocator = rememberUpdatedState(restoreLocatorJson)
@@ -1049,7 +1054,7 @@ internal fun EpubWebViewReaderContent(
         readerPaginationFontKey(paginationContext, fontType, fontFilePath, bodyFontWeight),
         fontFilePath?.let { path -> java.io.File(path).let { listOf(it.length(), it.lastModified()) } },
         fontSizeSp, letterSpacingDp, textSpacing, textAlignment, marginTopDp, marginRightDp,
-        marginBottomDp, marginLeftDp, chineseMode, punctuationWidth, bionicReadingEnabled, continuousScroll,
+        marginBottomDp, marginLeftDp, chineseMode, punctuationWidth, bionicReadingEnabled, reflowSettings.identityKey, continuousScroll,
         imagePageCrop, bookFormat).joinToString("|")
     val latestPaginationSignature = rememberUpdatedState(paginationSignature)
     val latestContinuousPagination = rememberUpdatedState(continuousScroll)
@@ -1266,6 +1271,7 @@ internal fun EpubWebViewReaderContent(
                     publisherPaintOnly = latestPublisherPaintOnly.value,
                     restoreProgressionInclusive = latestRestoreProgressionInclusive.value,
                     bionicReadingEnabled = latestBionicReadingEnabled.value,
+                    reflowSettings = latestReflowSettings.value,
                     chineseMode = latestChineseMode.value,
                     punctuationWidth = latestPunctuationWidth.value,
                     continuousScroll = latestContinuousScroll.value,
@@ -1313,6 +1319,7 @@ internal fun EpubWebViewReaderContent(
                     publisherPaintOnly = latestPublisherPaintOnly.value,
                     restoreProgressionInclusive = latestRestoreProgressionInclusive.value,
                     bionicReadingEnabled = latestBionicReadingEnabled.value,
+                    reflowSettings = latestReflowSettings.value,
                     chineseMode = latestChineseMode.value,
                     punctuationWidth = latestPunctuationWidth.value,
                     continuousScroll = latestContinuousScroll.value,
@@ -1493,6 +1500,7 @@ internal fun EpubWebViewReaderContent(
                         publisherPaintOnly = latestPublisherPaintOnly.value,
                         restoreProgressionInclusive = latestRestoreProgressionInclusive.value,
                         bionicReadingEnabled = latestBionicReadingEnabled.value,
+                        reflowSettings = latestReflowSettings.value,
                         chineseMode = latestChineseMode.value,
                         punctuationWidth = latestPunctuationWidth.value,
                         restoreLocatorJson = null,
@@ -2264,6 +2272,7 @@ internal fun EpubWebViewReaderContent(
                         publisherPaintOnly = latestPublisherPaintOnly.value,
                         restoreProgressionInclusive = latestRestoreProgressionInclusive.value,
                         bionicReadingEnabled = latestBionicReadingEnabled.value,
+                        reflowSettings = latestReflowSettings.value,
                         chineseMode = latestChineseMode.value,
                         punctuationWidth = latestPunctuationWidth.value,
                         restoreLocatorJson = null,
@@ -3418,6 +3427,7 @@ internal fun EpubWebViewReaderContent(
                                     publisherPaintOnly = latestPublisherPaintOnly.value,
                                     restoreProgressionInclusive = latestRestoreProgressionInclusive.value,
                                 bionicReadingEnabled = latestBionicReadingEnabled.value,
+                                reflowSettings = latestReflowSettings.value,
                                 chineseMode = latestChineseMode.value,
                                 punctuationWidth = latestPunctuationWidth.value,
                                 restoreLocatorJson = latestRestoreLocator.value,
@@ -3769,6 +3779,7 @@ internal fun EpubWebViewReaderContent(
                 publisherPaintOnly = publisherPaintOnly,
                 restoreProgressionInclusive = restoreProgressionInclusive,
                 bionicReadingEnabled = bionicReadingEnabled,
+                reflowSettings = reflowSettings,
                 chineseMode = chineseMode,
                 punctuationWidth = punctuationWidth,
                 continuousScroll = continuousScroll,
@@ -3874,6 +3885,7 @@ internal fun EpubWebViewReaderContent(
                     publisherPaintOnly = publisherPaintOnly,
                     restoreProgressionInclusive = restoreProgressionInclusive,
                     bionicReadingEnabled = bionicReadingEnabled,
+                    reflowSettings = reflowSettings,
                     chineseMode = chineseMode,
                     punctuationWidth = punctuationWidth,
                     restoreLocatorJson = restoreLocatorJson,
@@ -4307,7 +4319,9 @@ private fun configKey(
     marginLeftDp: Float,
     initialFragment: String?,
     locatorRequest: EpubLocatorRequest?,
-    pageRequest: EpubPageRequest?
+    pageRequest: EpubPageRequest?,
+    reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT
 ): String = listOf(
     paginationSignature,
     viewportSize,
@@ -4345,7 +4359,8 @@ private fun configKey(
     marginLeftDp,
     initialFragment.orEmpty(),
     locatorRequest?.token ?: -1,
-    pageRequest?.token ?: -1
+    pageRequest?.token ?: -1,
+    reflowSettings.identityKey
 ).joinToString("|")
 
 internal fun configureReader(
@@ -4400,7 +4415,9 @@ internal fun configureReader(
     typographyLocator: String? = null,
     useHostViewport: Boolean = false,
     deferOffscreenStartImages: Boolean = false,
-    onConfigured: ((Boolean) -> Unit)? = null
+    onConfigured: ((Boolean) -> Unit)? = null,
+    reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT
 ): Boolean {
     val progression = when (session.pageProgressionDirection(chapterIndex)) {
         EpubPageProgressionDirection.RTL -> "rtl"
@@ -4447,6 +4464,11 @@ internal fun configureReader(
         .put("imagePageCrop", imagePageCrop)
         .put("publisherPaintOnly", publisherPaintOnly)
         .put("bionicReading", bionicReadingEnabled)
+        .put("reflowMode", reflowSettings.mode.key)
+        .put("reflowRhythm", reflowSettings.rhythm.key)
+        .put("reflowCascadeIndent", reflowSettings.cascadeIndent)
+        .put("reflowParaMarker", reflowSettings.paraMarkerStyle.key)
+        .put("reflowKey", reflowSettings.identityKey)
         .put("chineseMode", chineseMode)
         .put("chineseSource", chineseMapping?.first.orEmpty())
         .put("chineseTarget", chineseMapping?.second.orEmpty())

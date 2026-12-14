@@ -30,7 +30,9 @@ data class ReaderLayoutConfig(
     val pageBottomAligned: Boolean = false,
     val typographyPreviewActive: Boolean = false,
     /** Foreign-language mode: height reserved under every line for glosses; affects pagination. */
-    val glossBandPx: Float = 0f
+    val glossBandPx: Float = 0f,
+    val reflowSettings: com.huangder.lumibooks.domain.model.ReadFlowReflowSettings =
+        com.huangder.lumibooks.domain.model.ReadFlowReflowSettings.DEFAULT
 )
 
 data class ReaderBackgroundConfig(

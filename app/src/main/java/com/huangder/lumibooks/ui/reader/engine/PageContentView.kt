@@ -486,13 +486,18 @@ class PageContentView(context: Context) : FrameLayout(context) {
                 val start = subText.getSpanStart(lm).coerceIn(0, spannable.length)
                 val end = subText.getSpanEnd(lm).coerceIn(0, spannable.length)
                 if (start < end) {
-                    if (startsMidParagraph && start == 0) {
-                        // 段落跨页续行：去掉开头到第一个 \n 的缩进
-                        val firstNl = spannable.indexOf('\n')
-                        if (firstNl >= 0 && firstNl < end) {
-                            spannable.setSpan(lm, firstNl + 1, end, Spannable.SPAN_INCLUSIVE_INCLUSIVE)
+                    if (startsMidParagraph && start == 0 && lm !is com.huangder.lumibooks.ui.reader.reflow.ReadFlowIndentSpan) {
+                        if (lm is com.huangder.lumibooks.ui.reader.reflow.ReadFlowParaMarkerSpan) {
+                            // Keep left gutter alignment across continuation lines without drawing a false paragraph-start bar.
+                            spannable.setSpan(lm.withoutGlyph(), start, end, Spannable.SPAN_INCLUSIVE_INCLUSIVE)
+                        } else {
+                            // 段落跨页续行：去掉开头到第一个 \n 的缩进
+                            val firstNl = spannable.indexOf('\n')
+                            if (firstNl >= 0 && firstNl < end) {
+                                spannable.setSpan(lm, firstNl + 1, end, Spannable.SPAN_INCLUSIVE_INCLUSIVE)
+                            }
+                            // 如果没有 \n 说明整个页面都是一个段落的续行，不添加缩进
                         }
-                        // 如果没有 \n 说明整个页面都是一个段落的续行，不添加缩进
                     } else {
                         spannable.setSpan(lm, start, end, Spannable.SPAN_INCLUSIVE_INCLUSIVE)
                     }

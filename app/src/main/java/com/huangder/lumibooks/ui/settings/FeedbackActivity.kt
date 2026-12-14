@@ -181,18 +181,12 @@ private fun FeedbackOverviewPage(onBack: () -> Unit) {
         Spacer(Modifier.height(AppSpace.lg))
         FeedbackLinksCard(
             links = listOf(
-                stringResource(R.string.feedback_website) to "huangder.top",
-                stringResource(R.string.feedback_github_issues) to stringResource(R.string.feedback_github_issues_desc),
-                stringResource(R.string.feedback_qq_channel) to stringResource(R.string.feedback_qq_channel_desc)
+                stringResource(R.string.feedback_github_issues) to stringResource(R.string.feedback_github_issues_desc)
             ),
-            onClick = { index ->
+            onClick = {
                 openFeedbackUrl(
                     context,
-                    listOf(
-                        "https://huangder.top",
-                        "https://github.com/huangder/Lumi_Books/issues",
-                        "https://pd.qq.com/s/29t6pms4a?b=9"
-                    )[index]
+                    "https://github.com/waynegwo0418-eng/readflow-lumi/issues"
                 )
             }
         )
