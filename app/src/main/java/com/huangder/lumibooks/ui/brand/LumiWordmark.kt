@@ -10,7 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
@@ -20,20 +19,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.huangder.lumibooks.ui.animation.AppEasing
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
-/** The release codename shown under "ReadFlow". A brand word: never translated. */
+/** The brand wordmark shown across splash and welcome. Never translated. */
 object LumiCodename {
-    const val CURRENT = "Flow"
+    const val CURRENT = "ReadFlow"
 }
 
 private val TightLines = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both)
 
 /**
- * Two lines in the system typeface: a small, wide-tracked "Lumi" above a very heavy codename. On entrance "Lumi" fades
- * in first; the codename follows ~180 ms later, rising and settling slightly in scale.
+ * Single crisp "ReadFlow" wordmark without overlapping layers.
  */
 @Composable
 fun LumiWordmark(
@@ -41,64 +36,38 @@ fun LumiWordmark(
     compact: Boolean = false,
     animate: Boolean = true,
     codename: String = LumiCodename.CURRENT,
-    /** Applied to the codename line only, e.g. a shared-element key. */
+    /** Applied to the wordmark text, e.g. a shared-element key. */
     codenameModifier: Modifier = Modifier
 ) {
     val colors = lumiDawnColors()
     val motion = animate && lumiDawnMotion()
-    val lumiIn = remember { Animatable(if (motion) 0f else 1f) }
     val nameIn = remember { Animatable(if (motion) 0f else 1f) }
     LaunchedEffect(motion) {
         if (!motion) {
-            lumiIn.snapTo(1f); nameIn.snapTo(1f)
+            nameIn.snapTo(1f)
             return@LaunchedEffect
         }
-        launch { lumiIn.animateTo(1f, tween(520, easing = AppEasing.Decelerate)) }
-        delay(180)
         nameIn.animateTo(1f, tween(760, easing = AppEasing.Smooth))
     }
-    val lumiSize = if (compact) 12.sp else 20.sp
-    val nameSize = if (compact) 30.sp else 60.sp
+    val nameSize = if (compact) 28.sp else 48.sp
     Column(
-        modifier.clearAndSetSemantics { contentDescription = "ReadFlow $codename" },
+        modifier.clearAndSetSemantics { contentDescription = codename },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "ReadFlow",
-            style = TextStyle(
-                fontWeight = FontWeight.Medium,
-                fontSize = lumiSize,
-                lineHeight = lumiSize,
-                letterSpacing = 0.22.em,
-                color = colors.inkSecondary,
-                lineHeightStyle = TightLines
-            ),
-            modifier = Modifier.graphicsLayer {
-                alpha = lumiIn.value
-                translationY = (1f - lumiIn.value) * 4.dp.toPx()
-            }
-        )
         val n = nameIn.value
         Text(
             text = codename,
+            maxLines = 1,
+            softWrap = false,
             style = TextStyle(
                 fontWeight = FontWeight.Black,
                 fontSize = nameSize,
                 lineHeight = nameSize,
-                letterSpacing = (-0.035f).em,
+                letterSpacing = (-0.03f).em,
                 color = colors.ink,
                 lineHeightStyle = TightLines
             ),
             modifier = Modifier
-                // The font's ascent leaves room above the capitals; pull the codename up so the
-                // two lines read as one mark.
-                .layout { measurable, constraints ->
-                    val placeable = measurable.measure(constraints)
-                    val pull = (nameSize.toPx() * 0.12f).roundToInt()
-                    layout(placeable.width, (placeable.height - pull).coerceAtLeast(0)) {
-                        placeable.place(0, -pull)
-                    }
-                }
                 .then(codenameModifier)
                 // Layer-only entrance (no relayout per frame): fade, rise and a slight settle in scale.
                 .graphicsLayer {

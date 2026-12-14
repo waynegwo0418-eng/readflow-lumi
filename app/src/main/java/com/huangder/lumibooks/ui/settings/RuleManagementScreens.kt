@@ -463,7 +463,7 @@ internal fun ReplacementRulesManagementDetail(viewModel: SettingsViewModel) {
             Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
     }
-    val fileName = datedFileName("LUMI-replacement-rules", "json")
+    val fileName = datedFileName("ReadFlow-replacement-rules", "json")
     RuleManagementContent(
         description = stringResource(R.string.rules_replacement_desc),
         groups = listOf(ManagedRuleGroup(null, rules.map { it.toManaged() })),
@@ -618,7 +618,7 @@ private fun HighlightRulesManagementDetail(viewModel: SettingsViewModel, onEdit:
     fun export(ids: Set<String>?, zip: Boolean) {
         scope.launch {
             val bytes = viewModel.exportHighlightRules(ids, zip)
-            val name = datedFileName("LUMI-highlight-rules", if (zip) "zip" else "json")
+            val name = datedFileName("ReadFlow-highlight-rules", if (zip) "zip" else "json")
             if (zip) exportZip(name, bytes) else exportJson(name, bytes)
         }
     }

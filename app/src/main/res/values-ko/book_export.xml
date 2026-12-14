@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="book_export_action">책 내보내기</string>
-    <string name="book_export_archive_name">LumiBooks-책</string>
+    <string name="book_export_archive_name">ReadFlow-책</string>
     <string name="book_export_saving">책을 내보내는 중…</string>
     <string name="book_export_success">책을 내보냈습니다</string>
     <string name="book_export_failed">내보내지 못했습니다. 다시 시도하세요.</string>

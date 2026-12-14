@@ -266,7 +266,6 @@ class MainActivity : ComponentActivity() {
 
     /** Pending remote notice dialog; non-null means show it after startup. */
     private var pendingRemoteNotice by mutableStateOf<UpdateChecker.NoticeConfig?>(null)
-    private var pendingEarlyDonorNotice by mutableStateOf(false)
 
     /** Pending terms/privacy policy update dialog; non-null means show it after startup. */
     private var pendingPolicyUpdate by mutableStateOf<PendingPolicyUpdate?>(null)
@@ -996,7 +995,7 @@ class MainActivity : ComponentActivity() {
                         val canShowStartupDialog = !onReaderRoute && !showSplash
                         val globalGlassDialogVisible = canShowStartupDialog && (
                             pendingAppUpdate != null ||
-                                pendingEarlyDonorNotice || pendingRemoteNotice != null ||
+                                pendingRemoteNotice != null ||
                                 policyDialog != null ||
                                 pendingWebdavSyncUpgrade ||
                                 // 外部导入询问弹窗也是玻璃容器，同样需要在它显示期间捕获主内容，
@@ -1075,7 +1074,6 @@ class MainActivity : ComponentActivity() {
                     // Startup dialog priority: app update > notice > policy > sync upgrade.
                     // 阅读页不渲染启动弹窗，避免 layerBackdrop 切换导致内容闪烁。
                     val appUpdate = pendingAppUpdate
-                    val earlyDonorNotice = pendingEarlyDonorNotice
                     val remoteNotice = pendingRemoteNotice
                     when {
                         canShowStartupDialog && appUpdate != null -> {
@@ -1101,14 +1099,6 @@ class MainActivity : ComponentActivity() {
                                         pendingAppUpdate = null
                                     }
                                 }
-                            )
-                        }
-                        canShowStartupDialog && earlyDonorNotice -> {
-                            RemoteNoticeDialog(
-                                title = stringResource(R.string.early_donor_notice_title),
-                                message = stringResource(R.string.early_donor_notice_message),
-                                imageResId = R.drawable.early_donor_claim_code,
-                                onConfirm = { acknowledgeStartupNotice(EARLY_DONOR_NOTICE_ID) }
                             )
                         }
                         canShowStartupDialog && remoteNotice != null -> {
@@ -1220,11 +1210,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun acknowledgeStartupNotice(id: String) {
-        if (id == EARLY_DONOR_NOTICE_ID) {
-            pendingEarlyDonorNotice = false
-        } else {
-            pendingRemoteNotice = null
-        }
+        pendingRemoteNotice = null
         lifecycleScope.launch { dataStoreManager.acknowledgeNotice(id) }
     }
 
@@ -1258,15 +1244,6 @@ class MainActivity : ComponentActivity() {
                     dataStoreManager.hasAcceptedBundledPolicies.first { it }
                 }
                 val acknowledgedNoticeIds = dataStoreManager.acknowledgedNoticeIds.first()
-                // The bundled announcement can be recovered even if it was confirmed before history existed.
-                archiveStartupNotice(
-                    EARLY_DONOR_NOTICE_ID,
-                    getString(R.string.early_donor_notice_title),
-                    getString(R.string.early_donor_notice_message)
-                )
-                withContext(Dispatchers.Main) {
-                    pendingEarlyDonorNotice = EARLY_DONOR_NOTICE_ID !in acknowledgedNoticeIds
-                }
 
                 val config = UpdateChecker.fetchUpdateConfig() ?: return@launch
                 val packageInfo = try {

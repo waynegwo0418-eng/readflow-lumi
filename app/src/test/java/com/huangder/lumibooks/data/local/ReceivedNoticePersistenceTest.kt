@@ -41,21 +41,23 @@ class ReceivedNoticePersistenceTest {
         ).awaitAll()
 
         val reopened = DataStoreManager(context)
-        assertEquals(listOf(donor, remote), reopened.receivedNotices.first())
+        assertEquals(listOf(remote), reopened.receivedNotices.first())
         assertEquals(emptySet<String>(), reopened.acknowledgedNoticeIds.first())
-        reopened.acknowledgeNotice(donor.id)
-        assertEquals(setOf(donor.id), reopened.acknowledgedNoticeIds.first())
-        assertEquals(listOf(donor, remote), reopened.receivedNotices.first())
+        reopened.acknowledgeNotice(remote.id)
+        assertEquals(setOf(remote.id), reopened.acknowledgedNoticeIds.first())
+        assertEquals(listOf(remote), reopened.receivedNotices.first())
         assertFalse(reopened.exportPortablePreferences("test-device").any { it.key == "received_notices_v1" })
     }
 
     @Test fun archivesAnActiveAnnouncementPreviouslyAcknowledgedOnAnOlderVersion() = runBlocking {
         val store = DataStoreManager(context)
-        val notice = ReceivedNotice(EARLY_DONOR_NOTICE_ID, "Donor announcement", "Donor message", 100)
+        val notice = ReceivedNotice("remote-active", "Active announcement", "Active message", 100)
+        val donor = ReceivedNotice(EARLY_DONOR_NOTICE_ID, "Donor announcement", "Donor message", 200)
         store.acknowledgeNotice(notice.id)
         assertEquals(emptyList<ReceivedNotice>(), store.receivedNotices.first())
 
         store.recordReceivedNotice(notice)
+        store.recordReceivedNotice(donor)
 
         assertEquals(listOf(notice), store.receivedNotices.first())
         assertEquals(setOf(notice.id), store.acknowledgedNoticeIds.first())

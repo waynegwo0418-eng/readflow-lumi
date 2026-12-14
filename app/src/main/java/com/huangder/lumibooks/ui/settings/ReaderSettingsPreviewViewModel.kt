@@ -300,7 +300,7 @@ class ReaderSettingsPreviewViewModel @Inject constructor(
                 val existingIds = state.suites.mapTo(mutableSetOf()) { it.id }
                 val existingNames = state.suites.mapNotNull { it.customName }.mapTo(mutableSetOf()) { it.lowercase() }
                 val copies = imported.map { suite ->
-                    val baseName = suite.customName?.takeIf(String::isNotBlank) ?: "LUMI Theme"
+                    val baseName = suite.customName?.takeIf(String::isNotBlank) ?: "ReadFlow Theme"
                     var name = baseName
                     var suffix = 1
                     while (name.lowercase() in existingNames) {
@@ -377,7 +377,7 @@ class ReaderSettingsPreviewViewModel @Inject constructor(
 
         val configEntry = entries.entries.firstOrNull {
             it.key.substringAfterLast('/').equals("readConfig.json", ignoreCase = true)
-        } ?: error("ZIP 中未找到 LUMI 主题文件或 readConfig.json")
+        } ?: error("ZIP 中未找到 ReadFlow 主题文件或 readConfig.json")
         val stage = File(context.filesDir, "theme_imports/${UUID.randomUUID()}").apply { mkdirs() }
         onStagedDirectory(stage)
         return importExternalThemeZip(

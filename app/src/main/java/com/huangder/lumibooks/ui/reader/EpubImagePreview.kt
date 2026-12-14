@@ -300,13 +300,13 @@ internal fun EpubImagePreviewOverlay(
 
 private fun saveEpubImageToGallery(context: Context, resource: EpubResource): Boolean {
     val extension = extensionForImage(resource.mediaType, resource.path)
-    val displayName = "LumiBooks_${System.currentTimeMillis()}.$extension"
+    val displayName = "ReadFlow_${System.currentTimeMillis()}.$extension"
     return runCatching {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, displayName)
                 put(MediaStore.Images.Media.MIME_TYPE, resource.mediaType)
-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/LumiBooks")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/ReadFlow")
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
             val resolver = context.contentResolver
@@ -325,7 +325,7 @@ private fun saveEpubImageToGallery(context: Context, resource: EpubResource): Bo
         } else {
             @Suppress("DEPRECATION")
             val pictures = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
-            val directory = File(pictures, "LumiBooks").apply { mkdirs() }
+            val directory = File(pictures, "ReadFlow").apply { mkdirs() }
             val output = File(directory, displayName)
             output.writeBytes(resource.bytes)
             MediaScannerConnection.scanFile(

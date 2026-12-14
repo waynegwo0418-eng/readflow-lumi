@@ -33,9 +33,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.viewinterop.AndroidView
 import com.huangder.lumibooks.R
-import com.huangder.lumibooks.ui.brand.LumiCodename
 import com.huangder.lumibooks.ui.theme.LocalAppAccentColor
 import com.huangder.lumibooks.ui.theme.LocalIsDarkTheme
 import com.huangder.lumibooks.ui.theme.LocalMotionPreference
@@ -59,13 +59,12 @@ internal fun SplashScreen(modifier: Modifier = Modifier, breathing: Boolean = fa
     val isDark = LocalIsDarkTheme.current
     val textMeasurer = rememberTextMeasurer()
     val safeBottom = WindowInsets.safeDrawing.getBottom(LocalDensity.current)
-    val codename = LumiCodename.CURRENT
     val animateBook = breathing && LocalMotionPreference.current.motionEnabled
 
     Box(
         modifier
             .then(startupTraceModifier("app_splash"))
-            .semantics { contentDescription = "ReadFlow $codename" }
+            .semantics { contentDescription = "ReadFlow" }
             .drawWithCache {
                 val halo = Brush.radialGradient(
                     colors = listOf(accent.copy(alpha = if (isDark) 0.09f else 0.07f), accent.copy(alpha = 0f)),
@@ -90,37 +89,24 @@ internal fun SplashScreen(modifier: Modifier = Modifier, breathing: Boolean = fa
                 .matchParentSize()
                 .drawWithCache {
                     val shortSide = size.minDimension
-                    val codenameSize = shortSide * 0.078f
-                    val name = textMeasurer.measure(
-                        text = codename,
+                    val brandSize = shortSide * 0.082f
+                    val brand = textMeasurer.measure(
+                        text = "ReadFlow",
                         style = TextStyle(
                             fontFamily = SplashTypeface,
-                            fontSize = codenameSize.toSp(),
-                            fontWeight = FontWeight.Bold
+                            fontSize = brandSize.toSp(),
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = (-0.015f).em
                         ),
                         maxLines = 1
                     )
-                    val lumi = textMeasurer.measure(
-                        text = "READFLOW",
-                        style = TextStyle(
-                            fontFamily = SplashTypeface,
-                            fontSize = (shortSide * 0.03f).toSp(),
-                            fontStyle = FontStyle.Italic
-                        ),
-                        maxLines = 1
-                    )
-                    val nameLeft = (size.width - name.size.width) / 2f
-                    val nameBaseline = (size.height * 0.905f + codenameSize * 0.30f)
-                        .coerceAtMost(size.height - safeBottom - 8.dp.toPx() - (name.size.height - name.firstBaseline))
-                    val nameOrigin = Offset(nameLeft, nameBaseline - name.firstBaseline)
-                    val lumiOrigin = Offset(
-                        nameLeft + name.size.width - lumi.size.width,
-                        nameBaseline - codenameSize * 0.66f - lumi.firstBaseline
-                    )
+                    val brandLeft = (size.width - brand.size.width) / 2f
+                    val brandBaseline = (size.height * 0.905f + brandSize * 0.30f)
+                        .coerceAtMost(size.height - safeBottom - 12.dp.toPx() - (brand.size.height - brand.firstBaseline))
+                    val brandOrigin = Offset(brandLeft, brandBaseline - brand.firstBaseline)
 
                     onDrawBehind {
-                        drawText(name, color = accent, topLeft = nameOrigin)
-                        drawText(lumi, color = lerp(accent, background, 0.20f), topLeft = lumiOrigin)
+                        drawText(brand, color = accent, topLeft = brandOrigin)
                     }
                 }
         )

@@ -14,7 +14,7 @@
     <string name="app_accent_color_dialog_title">테마 색상 설정</string>
     <string name="app_accent_color_hex">색상 값 (#RRGGBB)</string>
     <string name="app_accent_color_invalid">유효한 6자리 16진수 색상을 입력하세요</string>
-    <string name="app_accent_color_reset">Lumi 핑크로 재설정</string>
+    <string name="app_accent_color_reset">ReadFlow 핑크로 재설정</string>
     <string name="liquid_glass_style">유리 스타일</string>
     <string name="liquid_glass_style_default">기본</string>
     <string name="liquid_glass_style_original">초기</string>
@@ -113,7 +113,7 @@
     <string name="category_backup">백업 및 복원</string>
     <string name="category_about">앱 정보</string>
     <string name="category_sponsor">개발 후원</string>
-    <string name="settings_sponsor_note">LUMI를 개발하고 유지하는 데에는 많은 시간과 노력이 필요합니다. LUMI가 마음에 드신다면 후원으로 응원해 주세요. 후원은 필수가 아니며 어떤 기능에도 영향을 주지 않습니다. 후원 여부는 전적으로 사용자가 결정할 수 있습니다~</string>
+    <string name="settings_sponsor_note">ReadFlow를 개발하고 유지하는 데에는 많은 시간과 노력이 필요합니다. ReadFlow가 마음에 드신다면 후원으로 응원해 주세요. 후원은 필수가 아니며 어떤 기능에도 영향을 주지 않습니다. 후원 여부는 전적으로 사용자가 결정할 수 있습니다~</string>
     <string name="category_feedback">문제 신고</string>
     <string name="edit_nickname">닉네임 변경</string>
     <string name="nickname_label">닉네임</string>
@@ -172,7 +172,7 @@
 
     <!-- 저장소 관리 -->
     <string name="label_total_size">총 사용 공간</string>
-    <string name="storage_total_footprint">Lumi 사용 공간 %1$s</string>
+    <string name="storage_total_footprint">ReadFlow 사용 공간 %1$s</string>
     <string name="storage_app">앱 본체</string>
     <string name="storage_cache">캐시 파일</string>
     <string name="storage_tts_short">TTS 오디오</string>
@@ -247,7 +247,7 @@
     <string name="feedback_title">문제 신고</string>
     <string name="feedback_desc">버그 리포트나 기능 제안을 제출하여 더 나은 앱을 만드는 데 도움을 주세요</string>
     <string name="feedback_qr_desc">피드백 양식 QR 코드</string>
-    <string name="feedback_thanks">Lumi 개발을 지원해 주셔서 감사합니다!</string>
+    <string name="feedback_thanks">ReadFlow 개발을 지원해 주셔서 감사합니다!</string>
     <string name="feedback_website">공식 웹사이트</string>
     <string name="feedback_github_issues">GitHub Issues</string>
     <string name="feedback_github_issues_desc">문제 또는 제안 제출</string>
@@ -558,7 +558,7 @@
     <!-- 환영 페이지 -->
     <string name="welcome_title">환영합니다</string>
     <string name="welcome_update_title">새 버전으로 업데이트되었습니다</string>
-    <string name="welcome_desc">Lumi는 오픈소스 로컬 우선 도서 리더입니다. 읽기 데이터는 기본적으로 기기에 저장됩니다. WebDAV 동기화, MinerU 클라우드 분석, 제3자 TTS는 선택적 네트워크 기능이며 사용자가 설정하거나 켠 경우에만 책, 읽기 데이터 또는 낭독 텍스트가 해당 서비스로 전송될 수 있습니다. Lumi는 분석 또는 광고 추적 SDK를 사용하지 않습니다. 계속을 누르면 다음에 동의한 것으로 간주됩니다:</string>
+    <string name="welcome_desc">ReadFlow는 오픈소스 로컬 우선 도서 리더입니다. 읽기 데이터는 기본적으로 기기에 저장됩니다. WebDAV 동기화, MinerU 클라우드 분석, 제3자 TTS는 선택적 네트워크 기능이며 사용자가 설정하거나 켠 경우에만 책, 읽기 데이터 또는 낭독 텍스트가 해당 서비스로 전송될 수 있습니다. ReadFlow는 분석 또는 광고 추적 SDK를 사용하지 않습니다. 계속을 누르면 다음에 동의한 것으로 간주됩니다:</string>
     <string name="welcome_privacy">《개인정보 처리방침》</string>
     <string name="welcome_and">및</string>
     <string name="welcome_terms">《이용약관》</string>
@@ -575,9 +575,9 @@
     <string name="welcome_open_sponsor">후원 페이지 열기</string>
     <string name="welcome_next">다음</string>
     <string name="welcome_switching_theme">전환 중</string>
-    <string name="welcome_privacy_summary">읽기 데이터는 기본적으로 기기에만 저장되며, Lumi는 분석이나 광고 추적을 하지 않습니다. 계속하면 다음에 동의한 것으로 간주됩니다: </string>
+    <string name="welcome_privacy_summary">읽기 데이터는 기본적으로 기기에만 저장되며, ReadFlow는 분석이나 광고 추적을 하지 않습니다. 계속하면 다음에 동의한 것으로 간주됩니다: </string>
     <string name="welcome_policy_punctuation"></string>
-    <string name="welcome_app_icon_description">Lumi 앱 아이콘</string>
+    <string name="welcome_app_icon_description">ReadFlow 앱 아이콘</string>
 
     <!-- PDF 리더 -->
     <string name="pdf_back">뒤로</string>
@@ -647,7 +647,7 @@
     <string name="splash_screen_description">앱을 시작할 때 브랜드 화면 표시</string>
     <string name="splash_setting_next_launch">다음 앱 시작 시 적용됩니다</string>
     <string name="icon_style_title">아이콘 스타일</string>
-    <string name="icon_style_lumi2">Lumi 2</string>
+    <string name="icon_style_lumi2">ReadFlow</string>
     <string name="icon_style_classic">클래식</string>
     <string name="icon_style_appearance_auto">자동</string>
     <string name="icon_style_appearance_auto_hint">자동은 Android의 라이트/다크 리소스를 사용합니다. 홈 화면 아이콘의 자동 업데이트는 시스템과 런처의 지원 여부에 따라 달라집니다.</string>
@@ -659,7 +659,7 @@
     <string name="title_mineru">MinerU 클라우드 분석</string>
     <string name="mineru_powered_by">Powered by MinerU</string>
     <string name="mineru_manual_title">수동 분석(API 불필요)</string>
-    <string name="mineru_manual_description">MinerU 웹사이트에서 파일을 직접 업로드하고 분석한 뒤, 다운로드한 ZIP 또는 Markdown 결과를 LumiBooks로 가져옵니다.</string>
+    <string name="mineru_manual_description">MinerU 웹사이트에서 파일을 직접 업로드하고 분석한 뒤, 다운로드한 ZIP 또는 Markdown 결과를 ReadFlow로 가져옵니다.</string>
     <string name="mineru_manual_open_website">MinerU 웹사이트 열기</string>
     <string name="mineru_manual_import_result">MinerU 결과 가져오기</string>
     <string name="mineru_manual_importing">결과 가져오는 중…</string>
@@ -681,14 +681,14 @@
     <string name="mineru_token_placeholder">개인 토큰 입력</string>
     <string name="mineru_token_saved">안전하게 저장됨. 비워 두면 계속 사용할 수 있습니다</string>
     <string name="mineru_token_required">먼저 개인 토큰을 입력하세요</string>
-    <string name="mineru_token_storage_notice">토큰은 기기에서 암호화되며 LumiBooks로 전송되지 않습니다.</string>
+    <string name="mineru_token_storage_notice">토큰은 기기에서 암호화되며 ReadFlow로 전송되지 않습니다.</string>
     <string name="mineru_get_token">MinerU API 관리 열기</string>
     <string name="mineru_enable_agent">경량 분석 사용</string>
     <string name="mineru_enable_precise">저장하고 정밀 분석 사용</string>
     <string name="mineru_disable">MinerU 사용 중지</string>
     <string name="mineru_clear_token">개인 토큰 삭제</string>
     <string name="mineru_third_party_title">제3자 서비스 안내</string>
-    <string name="mineru_third_party_notice">MinerU는 제3자가 독립적으로 운영합니다. 선택한 PDF는 MinerU와 저장 서비스로 업로드됩니다. LumiBooks는 해당 서비스를 운영하거나 통제하지 않으며 가용성, 정확성, 처리 시간 또는 정책 변경을 보장하지 않습니다. 이 안내는 법률상 권리나 LumiBooks가 법에 따라 부담할 책임을 제한하지 않습니다.</string>
+    <string name="mineru_third_party_notice">MinerU는 제3자가 독립적으로 운영합니다. 선택한 PDF는 MinerU와 저장 서비스로 업로드됩니다. ReadFlow는 해당 서비스를 운영하거나 통제하지 않으며 가용성, 정확성, 처리 시간 또는 정책 변경을 보장하지 않습니다. 이 안내는 법률상 권리나 ReadFlow가 법에 따라 부담할 책임을 제한하지 않습니다.</string>
     <string name="mineru_service_terms">OpenDataLab 서비스 약관</string>
     <string name="mineru_privacy_policy">OpenDataLab 개인정보 처리방침</string>
     <string name="mineru_api_limits">MinerU API 제한</string>
@@ -696,7 +696,7 @@
     <string name="mineru_consent_subtitle">아래 위험과 제3자 약관을 모두 읽어 주세요. 확인은 30초 후 활성화됩니다.</string>
     <string name="mineru_risk_upload">선택한 PDF의 본문, 이미지, 파일명과 문서 정보가 기기를 떠나 MinerU 및 OSS/CDN 저장소로 업로드됩니다.</string>
     <string name="mineru_risk_third_party">MinerU는 독립 제3자 서비스이며 보관, 삭제, 제한, 요금 및 서비스 변경은 운영자가 결정합니다.</string>
-    <string name="mineru_risk_accuracy">클라우드 결과는 누락, 오인식 또는 레이아웃 변경이 있을 수 있습니다. LumiBooks는 정확성이나 지속적인 제공을 보장하지 않습니다.</string>
+    <string name="mineru_risk_accuracy">클라우드 결과는 누락, 오인식 또는 레이아웃 변경이 있을 수 있습니다. ReadFlow는 정확성이나 지속적인 제공을 보장하지 않습니다.</string>
     <string name="mineru_risk_rights">처리 권한이 없는 파일, DRM 보호 파일, 민감한 개인정보, 영업 비밀 또는 엄격한 기밀 자료를 업로드하지 마세요.</string>
     <string name="mineru_consent_checkbox">제3자 약관을 읽었고 파일 업로드를 이해하며 선택한 파일을 처리할 권한이 있음을 확인합니다.</string>
     <string name="mineru_consent_countdown">계속 읽어 주세요(%1$d초)</string>
@@ -789,11 +789,11 @@
     <string name="external_tts_insecure_endpoint">HTTPS 연결만 허용됩니다. HTTP를 허용하려면 스위치를 켜세요</string>
     <string name="external_tts_invalid_url">서비스 주소 형식이 올바르지 않습니다</string>
     <string name="external_tts_third_party_title">타사 TTS 서비스 안내</string>
-    <string name="external_tts_third_party_notice">타사 TTS 서비스는 사용자가 선택한 제공업체가 운영합니다. 사용하면 현재 낭독 중인 텍스트와 선택한 스타일 지침이 해당 제공업체로 전송됩니다. LumiBooks는 텍스트를 자체 서버로 전송하지 않으며 타사 서비스의 품질, 가용성, 요금 또는 정책 변경을 통제하지 않습니다. 이 안내는 귀하의 법적 권리에 영향을 주지 않습니다.</string>
+    <string name="external_tts_third_party_notice">타사 TTS 서비스는 사용자가 선택한 제공업체가 운영합니다. 사용하면 현재 낭독 중인 텍스트와 선택한 스타일 지침이 해당 제공업체로 전송됩니다. ReadFlow는 텍스트를 자체 서버로 전송하지 않으며 타사 서비스의 품질, 가용성, 요금 또는 정책 변경을 통제하지 않습니다. 이 안내는 귀하의 법적 권리에 영향을 주지 않습니다.</string>
     <string name="external_tts_consent_title">타사 TTS 서비스 사용</string>
     <string name="external_tts_consent_subtitle">아래 위험 정보를 모두 읽어 주세요. 확인 버튼은 30초 후에 사용할 수 있습니다.</string>
     <string name="external_tts_risk_send">현재 낭독 중인 텍스트와 스타일 지침이 기기를 떠나 지정한 타사 TTS 서비스로 전송됩니다.</string>
-    <string name="external_tts_risk_key">API 키는 이 기기의 Android KeyStore에만 암호화되어 저장되며 LumiBooks로 전송되지 않습니다.</string>
+    <string name="external_tts_risk_key">API 키는 이 기기의 Android KeyStore에만 암호화되어 저장되며 ReadFlow로 전송되지 않습니다.</string>
     <string name="external_tts_risk_third_party">선택한 TTS 서비스는 타사가 독립적으로 운영합니다. 가용성, 요금, 데이터 보관 및 정책 변경은 해당 제공업체가 결정합니다.</string>
     <string name="external_tts_risk_costs">타사 TTS 서비스를 사용하면 API 호출 요금이 발생할 수 있습니다. 미리 제공업체의 요금 정책을 확인하세요</string>
     <string name="external_tts_consent_checkbox">위 안내를 읽었으며 텍스트가 타사 서비스로 전송되고 관련 비용과 위험이 발생할 수 있음을 이해합니다.</string>
@@ -856,7 +856,7 @@
     <string name="webdav_sync_path_hint">동기화 디렉터리(선택 사항, 기본값 LumiBooks)</string>
     <string name="webdav_required_fields">서버 주소와 사용자 이름을 입력하세요</string>
     <string name="webdav_third_party_title">WebDAV 동기화 정보</string>
-    <string name="webdav_third_party_notice">WebDAV 동기화는 사용자 자신의 WebDAV 서버를 사용합니다. 선택한 도서 파일과 독서 데이터가 해당 서버에 업로드됩니다. NAS 또는 LAN 서버의 경우 로컬 네트워크 권한은 해당 주소에 연결할 때만 사용되며 공개 WebDAV에는 필요하지 않습니다. LumiBooks는 자체 서버로 데이터를 전송하지 않으며, 타사 서버의 가용성이나 보안을 통제하지 않습니다.</string>
+    <string name="webdav_third_party_notice">WebDAV 동기화는 사용자 자신의 WebDAV 서버를 사용합니다. 선택한 도서 파일과 독서 데이터가 해당 서버에 업로드됩니다. NAS 또는 LAN 서버의 경우 로컬 네트워크 권한은 해당 주소에 연결할 때만 사용되며 공개 WebDAV에는 필요하지 않습니다. ReadFlow는 자체 서버로 데이터를 전송하지 않으며, 타사 서버의 가용성이나 보안을 통제하지 않습니다.</string>
     <string name="epub_render_mode">EPUB 레이아웃</string>
     <string name="epub_book_layout">책 원본 레이아웃</string>
     <string name="epub_reader_layout">리더 레이아웃</string>
@@ -866,7 +866,7 @@
     <string name="reader_external_link_message">이 EPUB이 외부 앱 또는 웹사이트를 열려고 합니다:\n%1$s</string>
     <string name="reader_external_link_open">열기</string>
     <string name="preserve_epub_background">원본 책 배경 유지</string>
-    <string name="preserve_epub_background_hint">책에 이미지 배경이 있는 페이지는 책 배경을 유지하고, 나머지 페이지는 Lumi 읽기 배경을 사용합니다. 끄면 모든 페이지에서 Lumi 배경을 사용합니다</string>
+    <string name="preserve_epub_background_hint">책에 이미지 배경이 있는 페이지는 책 배경을 유지하고, 나머지 페이지는 ReadFlow 읽기 배경을 사용합니다. 끄면 모든 페이지에서 ReadFlow 배경을 사용합니다</string>
     <string name="reader_image_page_crop">전체 페이지 이미지 잘라 채우기</string>
     <string name="reader_image_page_crop_hint">책 원본 레이아웃에서 전체 페이지 이미지를 화면 비율로 잘라 채웁니다. 끄면 여백을 두고 전체를 표시합니다</string>
     <string name="reader_theme_publisher">원본 레이아웃</string>
@@ -959,7 +959,7 @@
     <string name="txt_toc_rule_symbol_example_regex">장 정규식: ^[☆★◆]\s*[、：:]\s*.+$</string>
     <string name="txt_toc_rule_help">규칙 도움말</string>
     <string name="txt_toc_help_intro_title">TXT 목차 규칙이란?</string>
-    <string name="txt_toc_help_intro_body">Lumi는 TXT를 한 줄씩 읽습니다. 규칙은 권 제목이나 장 제목을 찾아 목차에 표시하며 본문을 수정하지 않습니다.</string>
+    <string name="txt_toc_help_intro_body">ReadFlow는 TXT를 한 줄씩 읽습니다. 규칙은 권 제목이나 장 제목을 찾아 목차에 표시하며 본문을 수정하지 않습니다.</string>
     <string name="txt_toc_help_step_one_title">1단계: 자동 선택을 먼저 사용</string>
     <string name="txt_toc_help_step_one_body">자동 선택은 일치 개수와 번호 연속성을 비교합니다. 대부분의 TXT에서는 이것으로 충분합니다. 결과가 맞지 않으면 아래 네 규칙을 직접 선택하세요.</string>
     <string name="txt_toc_help_step_two_title">2단계: 제목 형식으로 선택</string>
@@ -973,7 +973,7 @@
     <string name="txt_toc_help_notes_title">권과 장이 함께 있는 경우</string>
     <string name="txt_toc_help_notes_body">권 정규식을 입력하면 장보다 먼저 권을 확인합니다. 예: ^제\\s*[0-9０-９]+권.*$. 권이 없는 TXT는 장 정규식만 입력하면 됩니다. 저장하고 적용하면 목차와 읽던 위치가 함께 갱신됩니다.</string>
     <string name="txt_toc_help_compat_title">호환 규칙이란?</string>
-    <string name="txt_toc_help_compat_body">호환 규칙은 다른 리더 앱의 목차 규칙 파일에서 가져옵니다. Lumi는 그중 정규식만 사용하며 파일 전체 일치 방식으로 실행합니다. 각 줄은 앞뒤 줄과 함께 검사되므로 전후방 탐색 표기는 사용할 수 있지만 역참조는 지원하지 않습니다. 규칙의 스크립트는 저장되지도 실행되지도 않습니다. Lumi는 어떤 도서 콘텐츠도, 온라인 서원도 제공하거나 가져오지 않습니다. 호환 규칙은 사용자가 접근 권한을 가진 로컬 TXT 파일을 분석하는 데만 사용됩니다.</string>
+    <string name="txt_toc_help_compat_body">호환 규칙은 다른 리더 앱의 목차 규칙 파일에서 가져옵니다. ReadFlow는 그중 정규식만 사용하며 파일 전체 일치 방식으로 실행합니다. 각 줄은 앞뒤 줄과 함께 검사되므로 전후방 탐색 표기는 사용할 수 있지만 역참조는 지원하지 않습니다. 규칙의 스크립트는 저장되지도 실행되지도 않습니다. ReadFlow는 어떤 도서 콘텐츠도, 온라인 서원도 제공하거나 가져오지 않습니다. 호환 규칙은 사용자가 접근 권한을 가진 로컬 TXT 파일을 분석하는 데만 사용됩니다.</string>
     <string name="txt_toc_library_summary">사용자 규칙 %1$d개, 호환 규칙 %2$d개</string>
     <string name="txt_toc_compat_section_title">호환 규칙(다른 리더 앱 형식)</string>
     <string name="txt_toc_compat_description">파일 전체 일치 방식이며 규칙의 정규식만 사용합니다. 스크립트 정화는 실행하지 않습니다.</string>
@@ -984,7 +984,7 @@
     <string name="txt_toc_compat_clear">호환 규칙 비우기</string>
     <string name="txt_toc_compat_cleared">호환 규칙을 비웠습니다</string>
     <string name="txt_toc_compat_notice_title">다른 앱 규칙을 사용하기 전 확인해 주세요</string>
-    <string name="txt_toc_compat_notice_body">Lumi는 도서 콘텐츠와 온라인 서원을 제공하거나 가져오지 않습니다. 호환 규칙은 접근 권한이 있는 로컬 TXT 파일을 분석하는 데만 사용되며, 규칙의 스크립트는 실행되지 않습니다.</string>
+    <string name="txt_toc_compat_notice_body">ReadFlow는 도서 콘텐츠와 온라인 서원을 제공하거나 가져오지 않습니다. 호환 규칙은 접근 권한이 있는 로컬 TXT 파일을 분석하는 데만 사용되며, 규칙의 스크립트는 실행되지 않습니다.</string>
     <string name="txt_toc_compat_notice_confirm">확인했습니다</string>
     <string name="txt_toc_rule_compat_prefix">호환: %1$s</string>
     <string name="txt_toc_import_empty">규칙 파일이 비어 있습니다</string>
@@ -992,7 +992,7 @@
     <string name="txt_toc_import_unknown_format">인식할 수 없는 규칙 파일 형식입니다. TXT 목차 규칙만 지원합니다</string>
     <string name="txt_toc_import_book_source_unsupported">이 앱은 서원 형식을 지원하지 않습니다. TXT 목차 규칙만 지원합니다</string>
     <string name="txt_toc_import_builtin_reserved">가져온 규칙으로 내장 규칙을 덮어쓸 수 없습니다</string>
-    <string name="txt_toc_import_result">Lumi 규칙 %1$d개, 호환 규칙 %2$d개를 가져왔고 %3$d개를 건너뛰었습니다(그중 %4$d개는 미실행 스크립트 포함)</string>
+    <string name="txt_toc_import_result">ReadFlow 규칙 %1$d개, 호환 규칙 %2$d개를 가져왔고 %3$d개를 건너뛰었습니다(그중 %4$d개는 미실행 스크립트 포함)</string>
 
     <string name="reader_writing_mode">텍스트 방향</string>
     <string name="reader_writing_horizontal">가로쓰기</string>
@@ -1424,7 +1424,7 @@
     <string name="policy_update_both_title">이용 약관 및 개인정보 처리방침 업데이트</string>
     <string name="policy_update_terms_title">이용 약관 업데이트</string>
     <string name="policy_update_privacy_title">개인정보 처리방침 업데이트</string>
-    <string name="policy_update_prompt">변경 사항을 확인한 후 Lumi 사용을 계속할지 선택하세요.</string>
+    <string name="policy_update_prompt">변경 사항을 확인한 후 ReadFlow 사용을 계속할지 선택하세요.</string>
     <string name="policy_update_terms_subtitle">업데이트된 서비스 규칙 확인</string>
     <string name="policy_update_privacy_subtitle">업데이트된 개인정보 보호 내용 확인</string>
     <string name="policy_update_accept">동의하고 계속</string>
@@ -1529,7 +1529,7 @@
     <string name="epub_comic_page_retry">%1$d페이지를 불러오지 못했습니다. 눌러서 다시 시도하세요.</string>
     <string name="epub_comic_switch_failed">리더를 전환하지 못했습니다. 다시 시도하세요.</string>
     <string name="local_network_permission_title">로컬 네트워크 액세스 허용</string>
-    <string name="local_network_permission_message">설정한 NAS 또는 LAN WebDAV 서버에 연결하려면 로컬 네트워크 권한이 필요합니다. Lumi는 해당 서버에 연결할 때만 이 권한을 사용하며 공개 WebDAV 서버에는 필요하지 않습니다.</string>
+    <string name="local_network_permission_message">설정한 NAS 또는 LAN WebDAV 서버에 연결하려면 로컬 네트워크 권한이 필요합니다. ReadFlow는 해당 서버에 연결할 때만 이 권한을 사용하며 공개 WebDAV 서버에는 필요하지 않습니다.</string>
     <string name="local_network_permission_continue">계속</string>
     <string name="local_network_permission_not_now">나중에</string>
     <string name="webdav_error_local_network_permission">로컬 네트워크 권한이 없습니다. 설정한 NAS 또는 LAN WebDAV 서버에 대한 액세스를 허용하세요.</string>

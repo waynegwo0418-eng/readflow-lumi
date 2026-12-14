@@ -31,6 +31,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.huangder.lumibooks.R
+import com.huangder.lumibooks.domain.model.EARLY_DONOR_NOTICE_ID
 import com.huangder.lumibooks.domain.model.ReceivedNotice
 import com.huangder.lumibooks.domain.model.CustomFontPreset
 import com.huangder.lumibooks.domain.model.CustomFontPresetCodec
@@ -3780,7 +3781,7 @@ class DataStoreManager @Inject constructor(
     internal val receivedNotices: Flow<List<ReceivedNotice>> = context.dataStore.data
         .map { it[RECEIVED_NOTICES] }
         .distinctUntilChanged()
-        .map(::decodeReceivedNotices)
+        .map { decodeReceivedNotices(it).filterNot { notice -> notice.id == EARLY_DONOR_NOTICE_ID } }
 
     internal suspend fun recordReceivedNotice(notice: ReceivedNotice) {
         context.dataStore.edit { preferences ->

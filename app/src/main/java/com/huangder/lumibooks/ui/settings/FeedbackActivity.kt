@@ -173,12 +173,6 @@ private fun FeedbackOverviewPage(onBack: () -> Unit) {
             onClick = { context.startActivity(Intent(context, DiagnosticActivity::class.java)) }
         )
         Spacer(Modifier.height(AppSpace.lg))
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpace.lg).shadow(12.dp, AppRoundedCornerShape(AppRadius.lg), ambientColor = AppColors.CardShadow, spotColor = AppColors.CardShadow).clip(AppRoundedCornerShape(AppRadius.lg)).lumiCardSurface(shape = AppRoundedCornerShape(AppRadius.lg)).padding(AppSpace.lg), horizontalAlignment = Alignment.CenterHorizontally) {
-            Image(painterResource(R.drawable.feedback_qr), stringResource(R.string.feedback_qr_desc), Modifier.size(220.dp).clip(AppRoundedCornerShape(AppRadius.md)), contentScale = ContentScale.Fit)
-            Spacer(Modifier.height(AppSpace.md))
-            Text(stringResource(R.string.feedback_thanks), fontSize = AppType.Body, fontWeight = FontWeight.Medium, color = AppColors.TextPrimary, textAlign = TextAlign.Center)
-        }
-        Spacer(Modifier.height(AppSpace.lg))
         FeedbackLinksCard(
             links = listOf(
                 stringResource(R.string.feedback_github_issues) to stringResource(R.string.feedback_github_issues_desc)
@@ -189,6 +183,15 @@ private fun FeedbackOverviewPage(onBack: () -> Unit) {
                     "https://github.com/waynegwo0418-eng/readflow-lumi/issues"
                 )
             }
+        )
+        Spacer(Modifier.height(AppSpace.lg))
+        Text(
+            text = stringResource(R.string.feedback_thanks),
+            fontSize = AppType.BodySmall,
+            fontWeight = FontWeight.Medium,
+            color = AppColors.TextSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpace.lg)
         )
     }
 }

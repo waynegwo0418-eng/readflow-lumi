@@ -101,7 +101,7 @@ internal fun prepareShareDocument(
             color = muted, serif = false) }
     }
     y = maxOf(y + 48f, 1100f)
-    text("LUMI", 24f, true, 64f, color = muted, spacing = .4f, serif = false)
+    text("READFLOW", 24f, true, 64f, color = muted, spacing = .4f, serif = false)
     val height = y.toInt()
     val cover = loadShareCover(data.book.coverPath)
     return ExcerptDocument(height, background) { canvas ->

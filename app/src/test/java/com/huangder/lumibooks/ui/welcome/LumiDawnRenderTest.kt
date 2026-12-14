@@ -16,7 +16,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
 import com.huangder.lumibooks.R
-import com.huangder.lumibooks.ui.brand.LumiCodename
 import com.huangder.lumibooks.ui.splash.SplashScreen
 import com.huangder.lumibooks.ui.theme.EBookReaderTheme
 import com.huangder.lumibooks.ui.theme.MotionPreference
@@ -73,7 +72,7 @@ class LumiDawnRenderTest {
 
     private fun splash(dark: Boolean) {
         show(dark) { SplashScreen(Modifier.fillMaxSize()) }
-        compose.onNodeWithContentDescription("ReadFlow ${LumiCodename.CURRENT}").assertIsDisplayed()
+        compose.onNodeWithContentDescription("ReadFlow").assertIsDisplayed()
         save("01-splash-${if (dark) "dark" else "light"}")
     }
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="book_export_action">書籍をエクスポート</string>
-    <string name="book_export_archive_name">LumiBooks-書籍</string>
+    <string name="book_export_archive_name">ReadFlow-書籍</string>
     <string name="book_export_saving">書籍をエクスポート中…</string>
     <string name="book_export_success">書籍をエクスポートしました</string>
     <string name="book_export_failed">エクスポートに失敗しました。もう一度お試しください。</string>

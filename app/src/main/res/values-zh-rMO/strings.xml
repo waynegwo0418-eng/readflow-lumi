@@ -14,7 +14,7 @@
     <string name="app_accent_color_dialog_title">設定主題色</string>
     <string name="app_accent_color_hex">顏色值 (#RRGGBB)</string>
     <string name="app_accent_color_invalid">請輸入有效的六位十六進制顏色值</string>
-    <string name="app_accent_color_reset">恢復 Lumi 粉</string>
+    <string name="app_accent_color_reset">恢復 ReadFlow 粉</string>
     <string name="liquid_glass_style">玻璃風格</string>
     <string name="liquid_glass_style_default">預設</string>
     <string name="liquid_glass_style_original">初始</string>
@@ -113,7 +113,7 @@
     <string name="category_backup">備份與還原</string>
     <string name="category_about">關於應用程式</string>
     <string name="category_sponsor">贊助開發</string>
-    <string name="settings_sponsor_note">LUMI 的開發與維護投入了大量時間和精力。如果你喜歡 LUMI，歡迎贊助支持。贊助並非強制，也不會影響任何功能，是否支持完全由你決定~</string>
+    <string name="settings_sponsor_note">ReadFlow 的開發與維護投入了大量時間和精力。如果你喜歡 ReadFlow，歡迎贊助支持。贊助並非強制，也不會影響任何功能，是否支持完全由你決定~</string>
     <string name="category_feedback">問題反映</string>
     <string name="edit_nickname">修改暱稱</string>
     <string name="nickname_label">暱稱</string>
@@ -172,7 +172,7 @@
 
     <!-- 儲存管理 -->
     <string name="label_total_size">總佔用空間</string>
-    <string name="storage_total_footprint">Lumi 共佔用 %1$s</string>
+    <string name="storage_total_footprint">ReadFlow 共佔用 %1$s</string>
     <string name="storage_app">應用程式本體</string>
     <string name="storage_cache">快取檔案</string>
     <string name="storage_tts_short">TTS 音訊</string>
@@ -247,7 +247,7 @@
     <string name="feedback_title">問題反映</string>
     <string name="feedback_desc">歡迎提交 Bug 報告或功能建議，幫助我們做得更好</string>
     <string name="feedback_qr_desc">反映表單二維碼</string>
-    <string name="feedback_thanks">感謝你支持 Lumi 開發！</string>
+    <string name="feedback_thanks">感謝你支持 ReadFlow 開發！</string>
     <string name="feedback_website">官方網站</string>
     <string name="feedback_github_issues">GitHub Issues</string>
     <string name="feedback_github_issues_desc">提交問題與建議</string>
@@ -558,7 +558,7 @@
     <!-- 歡迎頁 -->
     <string name="welcome_title">歡迎使用</string>
     <string name="welcome_update_title">你已更新至新版本</string>
-    <string name="welcome_desc">Lumi 是一款開源、本地優先的圖書閱讀器。閱讀資料預設保存在您的裝置中；WebDAV 同步、MinerU 雲端解析、第三方 TTS 等網路功能均需您主動設定或啟用，可能會向對應服務傳送書籍、閱讀資料或朗讀文字。Lumi 不使用分析或廣告追蹤 SDK。點擊「繼續」按鈕，即表示您已閱讀並同意</string>
+    <string name="welcome_desc">ReadFlow 是一款開源、本地優先的圖書閱讀器。閱讀資料預設保存在您的裝置中；WebDAV 同步、MinerU 雲端解析、第三方 TTS 等網路功能均需您主動設定或啟用，可能會向對應服務傳送書籍、閱讀資料或朗讀文字。ReadFlow 不使用分析或廣告追蹤 SDK。點擊「繼續」按鈕，即表示您已閱讀並同意</string>
     <string name="welcome_privacy">《私隱政策》</string>
     <string name="welcome_and">同</string>
     <string name="welcome_terms">《使用條款》</string>
@@ -575,9 +575,9 @@
     <string name="welcome_open_sponsor">前往捐贈頁</string>
     <string name="welcome_next">下一步</string>
     <string name="welcome_switching_theme">正在切換</string>
-    <string name="welcome_privacy_summary">閱讀資料預設只保存在你的裝置上，Lumi 不做分析或廣告追蹤。點擊「開始使用」，即表示你已閱讀並同意</string>
+    <string name="welcome_privacy_summary">閱讀資料預設只保存在你的裝置上，ReadFlow 不做分析或廣告追蹤。點擊「開始使用」，即表示你已閱讀並同意</string>
     <string name="welcome_policy_punctuation">。</string>
-    <string name="welcome_app_icon_description">Lumi 應用程式圖示</string>
+    <string name="welcome_app_icon_description">ReadFlow 應用程式圖示</string>
 
     <!-- PDF閱讀器 -->
     <string name="pdf_back">返回</string>
@@ -647,7 +647,7 @@
     <string name="splash_screen_description">啟動時顯示品牌開屏畫面</string>
     <string name="splash_setting_next_launch">將在下次啟動時生效</string>
     <string name="icon_style_title">圖示風格</string>
-    <string name="icon_style_lumi2">Lumi 2</string>
+    <string name="icon_style_lumi2">ReadFlow</string>
     <string name="icon_style_classic">經典</string>
     <string name="icon_style_appearance_auto">自動</string>
     <string name="icon_style_appearance_auto_hint">自動模式使用 Android 系統深淺色資源。桌面圖示能否自動更新取決於系統和桌面的支援。</string>
@@ -659,7 +659,7 @@
     <string name="title_mineru">MinerU 雲端解析</string>
     <string name="mineru_powered_by">Powered by MinerU</string>
     <string name="mineru_manual_title">手動解析（無需 API）</string>
-    <string name="mineru_manual_description">在 MinerU 網站自行上傳並解析檔案，下載結果 ZIP 或 Markdown 後匯入 LumiBooks。</string>
+    <string name="mineru_manual_description">在 MinerU 網站自行上傳並解析檔案，下載結果 ZIP 或 Markdown 後匯入 ReadFlow。</string>
     <string name="mineru_manual_open_website">前往 MinerU 網頁解析</string>
     <string name="mineru_manual_import_result">匯入 MinerU 解析結果</string>
     <string name="mineru_manual_importing">正在匯入解析結果…</string>
@@ -681,14 +681,14 @@
     <string name="mineru_token_placeholder">輸入個人 Token</string>
     <string name="mineru_token_saved">已安全儲存；留空可繼續使用</string>
     <string name="mineru_token_required">請先輸入個人 Token</string>
-    <string name="mineru_token_storage_notice">Token 僅加密儲存在本機，不會傳送給 LumiBooks。</string>
+    <string name="mineru_token_storage_notice">Token 僅加密儲存在本機，不會傳送給 ReadFlow。</string>
     <string name="mineru_get_token">前往 MinerU API 管理</string>
     <string name="mineru_enable_agent">啟用輕量解析</string>
     <string name="mineru_enable_precise">儲存並啟用精準解析</string>
     <string name="mineru_disable">停用 MinerU</string>
     <string name="mineru_clear_token">清除個人 Token</string>
     <string name="mineru_third_party_title">第三方服務說明</string>
-    <string name="mineru_third_party_notice">MinerU 由第三方獨立營運。使用時，所選 PDF 會上傳至 MinerU 及其儲存服務。LumiBooks 不營運或控制該服務，也不保證其可用性、解析準確性、處理時效及政策不變。上述說明不影響你依法享有的權利，也不免除 LumiBooks 依法應承擔的責任。</string>
+    <string name="mineru_third_party_notice">MinerU 由第三方獨立營運。使用時，所選 PDF 會上傳至 MinerU 及其儲存服務。ReadFlow 不營運或控制該服務，也不保證其可用性、解析準確性、處理時效及政策不變。上述說明不影響你依法享有的權利，也不免除 ReadFlow 依法應承擔的責任。</string>
     <string name="mineru_service_terms">OpenDataLab 服務協議</string>
     <string name="mineru_privacy_policy">OpenDataLab 個人資訊保護政策</string>
     <string name="mineru_api_limits">MinerU API 限制說明</string>
@@ -696,7 +696,7 @@
     <string name="mineru_consent_subtitle">請完整閱讀以下風險與第三方協議。確認按鈕將於 30 秒後開放。</string>
     <string name="mineru_risk_upload">所選 PDF 的正文、圖片、檔名及文件資訊將離開裝置，上傳至 MinerU 和其 OSS/CDN 儲存服務。</string>
     <string name="mineru_risk_third_party">MinerU 是獨立第三方服務，其資料保存、刪除、限流、收費和服務變更由營運方決定。</string>
-    <string name="mineru_risk_accuracy">雲端解析結果可能遺漏、誤識或改變原排版，LumiBooks 不保證結果準確或服務持續可用。</string>
+    <string name="mineru_risk_accuracy">雲端解析結果可能遺漏、誤識或改變原排版，ReadFlow 不保證結果準確或服務持續可用。</string>
     <string name="mineru_risk_rights">請勿上傳無權處理、受 DRM 保護、包含敏感個人資訊、商業機密或需要嚴格保密的檔案。</string>
     <string name="mineru_consent_checkbox">我已閱讀第三方協議，知悉檔案將上傳，並確認有權處理所選檔案。</string>
     <string name="mineru_consent_countdown">請繼續閱讀（%1$d 秒）</string>
@@ -789,11 +789,11 @@
     <string name="external_tts_insecure_endpoint">僅允許 HTTPS 連線，或開啟 HTTP 開關</string>
     <string name="external_tts_invalid_url">服務位址格式無效</string>
     <string name="external_tts_third_party_title">第三方 TTS 服務說明</string>
-    <string name="external_tts_third_party_notice">第三方 TTS 服務由你自行選擇的服務商營運。啟用後，目前朗讀的文字段落及選用的風格提示將傳送至該服務商。LumiBooks 不會將文字傳送至自身伺服器，也不控制第三方服務的品質、可用性、計費或政策變更。上述說明不影響你依法享有的權利。</string>
+    <string name="external_tts_third_party_notice">第三方 TTS 服務由你自行選擇的服務商營運。啟用後，目前朗讀的文字段落及選用的風格提示將傳送至該服務商。ReadFlow 不會將文字傳送至自身伺服器，也不控制第三方服務的品質、可用性、計費或政策變更。上述說明不影響你依法享有的權利。</string>
     <string name="external_tts_consent_title">啟用第三方 TTS 服務</string>
     <string name="external_tts_consent_subtitle">請完整閱讀以下風險說明。確認按鈕將在 30 秒後開放。</string>
     <string name="external_tts_risk_send">目前朗讀的文字段落及風格提示將離開裝置，傳送至你指定的第三方 TTS 服務。</string>
-    <string name="external_tts_risk_key">你的 API Key 僅透過 Android KeyStore 加密儲存在本機，不會傳送給 LumiBooks。</string>
+    <string name="external_tts_risk_key">你的 API Key 僅透過 Android KeyStore 加密儲存在本機，不會傳送給 ReadFlow。</string>
     <string name="external_tts_risk_third_party">所選 TTS 服務由第三方獨立營運，其可用性、費用規則、資料保留及政策變更由該方自行決定。</string>
     <string name="external_tts_risk_costs">使用第三方 TTS 服務可能產生 API 呼叫費用，請先了解服務商的計費規則。</string>
     <string name="external_tts_consent_checkbox">我已閱讀上述說明，知悉文字將傳送至第三方服務，並自行承擔相關費用與風險。</string>
@@ -856,7 +856,7 @@
     <string name="webdav_sync_path_hint">同步目錄（可選，預設為 LumiBooks）</string>
     <string name="webdav_required_fields">請填寫伺服器位址和帳號</string>
     <string name="webdav_third_party_title">關於 WebDAV 同步</string>
-    <string name="webdav_third_party_notice">WebDAV 同步使用您自行設定的 WebDAV 伺服器。您選擇的書籍檔案和閱讀資料將上傳至該伺服器。連接 NAS 或局域網伺服器時，本地網絡權限只用於存取該地址；公網 WebDAV 不需要此權限。LumiBooks 不傳輸資料至自身伺服器，也不管控第三方伺服器的可用性與安全性。</string>
+    <string name="webdav_third_party_notice">WebDAV 同步使用您自行設定的 WebDAV 伺服器。您選擇的書籍檔案和閱讀資料將上傳至該伺服器。連接 NAS 或局域網伺服器時，本地網絡權限只用於存取該地址；公網 WebDAV 不需要此權限。ReadFlow 不傳輸資料至自身伺服器，也不管控第三方伺服器的可用性與安全性。</string>
     <string name="epub_render_mode">EPUB 排版模式</string>
     <string name="epub_book_layout">書籍原排版</string>
     <string name="epub_reader_layout">閱讀器排版</string>
@@ -866,7 +866,7 @@
     <string name="reader_external_link_message">這本 EPUB 想要開啟外部應用程式或網站：\n%1$s</string>
     <string name="reader_external_link_open">開啟</string>
     <string name="preserve_epub_background">保留原書背景</string>
-    <string name="preserve_epub_background_hint">原書自帶圖片背景的頁保留原書背景，其餘頁使用 Lumi 閱讀背景；關閉後所有頁都用 Lumi 閱讀背景</string>
+    <string name="preserve_epub_background_hint">原書自帶圖片背景的頁保留原書背景，其餘頁使用 ReadFlow 閱讀背景；關閉後所有頁都用 ReadFlow 閱讀背景</string>
     <string name="reader_image_page_crop">整頁圖裁切填滿</string>
     <string name="reader_image_page_crop_hint">書籍原排版下整頁圖片按螢幕比例裁切鋪滿；關閉時等比縮放到整頁可見（可能留白）</string>
     <string name="reader_theme_publisher">原排版</string>
@@ -958,7 +958,7 @@
     <string name="txt_toc_rule_symbol_example_regex">章節正規表示式：^[☆★◆]\s*[、：:]\s*.+$</string>
     <string name="txt_toc_rule_help">規則說明</string>
     <string name="txt_toc_help_intro_title">甚麼是 TXT 目錄規則？</string>
-    <string name="txt_toc_help_intro_body">Lumi 會逐行讀取 TXT。目錄規則會判斷哪些行是卷名或章節名並顯示在目錄中，不會改寫正文。</string>
+    <string name="txt_toc_help_intro_body">ReadFlow 會逐行讀取 TXT。目錄規則會判斷哪些行是卷名或章節名並顯示在目錄中，不會改寫正文。</string>
     <string name="txt_toc_help_step_one_title">第一步：先試「自動選擇」</string>
     <string name="txt_toc_help_step_one_body">自動選擇會比較內建規則的符合數量與編號連續性。大多數 TXT 直接使用即可；若結果不理想，再手動嘗試下面四種規則。</string>
     <string name="txt_toc_help_step_two_title">第二步：依標題外觀選擇</string>
@@ -972,7 +972,7 @@
     <string name="txt_toc_help_notes_title">同時有卷和章節時</string>
     <string name="txt_toc_help_notes_body">填寫卷正規表示式後會先判斷卷，再判斷章節。卷正規表示式可寫 ^第\\s*[0-9一二三四五六七八九十百千萬]+卷.*$；沒有卷的 TXT 只填章節即可。套用後目錄和閱讀位置會一起更新。</string>
     <string name="txt_toc_help_compat_title">相容規則是什麼？</string>
-    <string name="txt_toc_help_compat_body">相容規則來自第三方閱讀 App 的目錄規則檔案，Lumi 只使用其中的正規表示式，並以整份檔案比對的方式執行：每一行會連同上一行與下一行一起比對，因此規則中的環視寫法可以使用，但反向參照仍不支援。規則中的指令碼淨化程式碼不會被儲存也不會執行，只作為原始資料保留。Lumi 不提供任何書籍內容，也不提供線上內容取得服務；相容規則只用於解析你自己有權存取的本地 TXT 檔案。</string>
+    <string name="txt_toc_help_compat_body">相容規則來自第三方閱讀 App 的目錄規則檔案，ReadFlow 只使用其中的正規表示式，並以整份檔案比對的方式執行：每一行會連同上一行與下一行一起比對，因此規則中的環視寫法可以使用，但反向參照仍不支援。規則中的指令碼淨化程式碼不會被儲存也不會執行，只作為原始資料保留。ReadFlow 不提供任何書籍內容，也不提供線上內容取得服務；相容規則只用於解析你自己有權存取的本地 TXT 檔案。</string>
     <string name="txt_toc_library_summary">%1$d 條自訂規則，%2$d 條相容規則</string>
     <string name="txt_toc_compat_section_title">相容規則（第三方閱讀 App 格式）</string>
     <string name="txt_toc_compat_description">以整份檔案語意比對，只使用規則中的正規表示式；規則中的指令碼淨化不會執行。</string>
@@ -983,7 +983,7 @@
     <string name="txt_toc_compat_clear">清空相容規則</string>
     <string name="txt_toc_compat_cleared">相容規則已清空</string>
     <string name="txt_toc_compat_notice_title">使用第三方規則前請確認</string>
-    <string name="txt_toc_compat_notice_body">Lumi 不提供任何書籍內容，也不提供線上內容取得服務。相容規則只用於解析你自己有權存取的本地 TXT 檔案，規則中的指令碼淨化程式碼不會被執行。</string>
+    <string name="txt_toc_compat_notice_body">ReadFlow 不提供任何書籍內容，也不提供線上內容取得服務。相容規則只用於解析你自己有權存取的本地 TXT 檔案，規則中的指令碼淨化程式碼不會被執行。</string>
     <string name="txt_toc_compat_notice_confirm">我已知悉</string>
     <string name="txt_toc_rule_compat_prefix">相容：%1$s</string>
     <string name="txt_toc_import_empty">規則檔案為空</string>
@@ -991,7 +991,7 @@
     <string name="txt_toc_import_unknown_format">無法辨識的規則檔案格式，僅支援 TXT 目錄規則</string>
     <string name="txt_toc_import_book_source_unsupported">本應用不支援線上內容設定格式，僅支援 TXT 目錄規則</string>
     <string name="txt_toc_import_builtin_reserved">匯入的規則不能覆寫內建規則</string>
-    <string name="txt_toc_import_result">已匯入 Lumi 規則 %1$d 條、相容規則 %2$d 條，略過 %3$d 條，其中 %4$d 條含未執行的指令碼</string>
+    <string name="txt_toc_import_result">已匯入 ReadFlow 規則 %1$d 條、相容規則 %2$d 條，略過 %3$d 條，其中 %4$d 條含未執行的指令碼</string>
 
     <string name="reader_writing_mode">排版方向</string>
     <string name="reader_writing_horizontal">橫排</string>
@@ -1423,7 +1423,7 @@
     <string name="policy_update_both_title">用戶協議與私隱政策已更新</string>
     <string name="policy_update_terms_title">用戶協議已更新</string>
     <string name="policy_update_privacy_title">私隱政策已更新</string>
-    <string name="policy_update_prompt">請查看本次更新內容後，確認是否繼續使用 Lumi。</string>
+    <string name="policy_update_prompt">請查看本次更新內容後，確認是否繼續使用 ReadFlow。</string>
     <string name="policy_update_terms_subtitle">了解本次服務規則更新</string>
     <string name="policy_update_privacy_subtitle">了解個人資料保障更新</string>
     <string name="policy_update_accept">同意並繼續</string>
@@ -1528,10 +1528,10 @@
     <string name="epub_comic_page_retry">第 %1$d 頁載入失敗，點擊重試</string>
     <string name="epub_comic_switch_failed">無法切換閱讀器，請重試。</string>
     <string name="local_network_permission_title">允許存取本地網絡</string>
-    <string name="local_network_permission_message">連接你設定的 NAS 或局域網 WebDAV 伺服器需要本地網絡權限。Lumi 只會在存取該伺服器時使用此權限，公網 WebDAV 不需要此權限。</string>
+    <string name="local_network_permission_message">連接你設定的 NAS 或局域網 WebDAV 伺服器需要本地網絡權限。ReadFlow 只會在存取該伺服器時使用此權限，公網 WebDAV 不需要此權限。</string>
     <string name="local_network_permission_continue">繼續</string>
     <string name="local_network_permission_not_now">暫不</string>
-    <string name="webdav_error_local_network_permission">缺少本地網絡權限：請允許 Lumi 存取你設定的 NAS 或局域網 WebDAV 伺服器</string>
+    <string name="webdav_error_local_network_permission">缺少本地網絡權限：請允許 ReadFlow 存取你設定的 NAS 或局域網 WebDAV 伺服器</string>
     <string name="activity_duration_breakdown">閱讀 %1$s · 聽書 %2$s</string>
     <string name="activity_includes_listening">時長包含閱讀與聽書</string>
     <string name="activity_duration_seconds">%1$d秒</string>

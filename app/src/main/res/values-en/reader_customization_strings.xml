@@ -68,7 +68,7 @@
     <string name="reader_custom_close">Close</string>
     <string name="reader_custom_taps_hint">The center always opens the menu</string>
     <string name="reader_custom_preview_title">ReadFlow</string>
-    <string name="reader_custom_preview_chapter">Welcome to Lumi</string>
+    <string name="reader_custom_preview_chapter">Welcome to ReadFlow</string>
     <string name="reader_custom_group_recommended">Suggested</string>
     <string name="reader_custom_idle_hint">Tap Edit to add, remove, reorder and resize</string>
     <string name="reader_custom_exit">Done</string>

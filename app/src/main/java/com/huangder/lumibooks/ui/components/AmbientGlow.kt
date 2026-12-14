@@ -82,7 +82,7 @@ internal fun rememberCoverColors(coverPath: String?): List<Color> {
 internal fun AmbientGlow(
     colors: List<Color>,
     modifier: Modifier = Modifier,
-    height: Dp = 540.dp,
+    height: Dp = 460.dp,
     intensity: Float = 1f,
     scrollOffset: () -> Float = { 0f }
 ) {
@@ -91,25 +91,19 @@ internal fun AmbientGlow(
     val c0 by animateColorAsState(colors.getOrElse(0) { AppColors.Accent }, tween(700), label = "glow0")
     val c1 by animateColorAsState(colors.getOrElse(1) { c0 }, tween(700), label = "glow1")
     val c2 by animateColorAsState(colors.getOrElse(2) { c1 }, tween(700), label = "glow2")
-    val baseAlpha = (if (dark) .36f else .44f) * intensity
+    val baseAlpha = (if (dark) .26f else .34f) * intensity
     // Glass backdrop captures reference this layer so palette and scroll updates stay live.
     Canvas(modifier.fillMaxWidth().height(height).graphicsLayer()) {
         val scroll = scrollOffset().coerceAtLeast(0f)
-        val fade = (1f - scroll / 420.dp.toPx()).coerceIn(0.22f, 1f)
+        val fade = (1f - scroll / 300.dp.toPx()).coerceIn(0f, 1f)
+        if (fade <= 0f) return@Canvas
         val w = size.width
         val h = size.height
         val a = baseAlpha * fade
-        drawRect(
-            brush = Brush.verticalGradient(
-                0f to c0.copy(alpha = a * 0.55f),
-                0.42f to c1.copy(alpha = a * 0.22f),
-                1f to Color.Transparent
-            )
-        )
         translate(top = -scroll * .35f) {
-            glowBlob(c0, Offset(w * .19f, h * .185f), w * .82f, a)
-            glowBlob(c1, Offset(w * .84f, h * .15f), w * .72f, a * .92f)
-            glowBlob(c2, Offset(w * .5f, h * .42f), w * .78f, a * .60f)
+            glowBlob(c0, Offset(w * .19f, h * .185f), w * .78f, a)
+            glowBlob(c1, Offset(w * .84f, h * .15f), w * .68f, a * .9f)
+            glowBlob(c2, Offset(w * .5f, h * .4f), w * .74f, a * .55f)
         }
     }
 }

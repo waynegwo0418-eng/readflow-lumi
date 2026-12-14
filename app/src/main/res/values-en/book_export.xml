@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="book_export_action">Export books</string>
-    <string name="book_export_archive_name">LumiBooks-Books</string>
+    <string name="book_export_archive_name">ReadFlow-Books</string>
     <string name="book_export_saving">Exporting books…</string>
     <string name="book_export_success">Books exported</string>
     <string name="book_export_failed">Export failed. Try again.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="book_export_action">导出书籍</string>
-    <string name="book_export_archive_name">LumiBooks-书籍</string>
+    <string name="book_export_archive_name">ReadFlow-书籍</string>
     <string name="book_export_saving">正在导出书籍…</string>
     <string name="book_export_success">书籍已导出</string>
     <string name="book_export_failed">导出失败，请重试。</string>

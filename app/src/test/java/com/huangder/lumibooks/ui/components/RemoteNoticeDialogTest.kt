@@ -97,9 +97,9 @@ class RemoteNoticeDialogTest {
             compose.runOnIdle { imageResId.value = R.drawable.early_donor_claim_code }
             compose.waitUntil(timeoutMillis = 5_000) { scrollExtent() > textExtent }
 
-            val donorMessage = context.getString(R.string.early_donor_notice_message)
-            compose.runOnIdle { message.value = donorMessage }
-            compose.onNodeWithText(donorMessage).assertIsDisplayed()
+            val shortMessage = "这是一条短通知，用来验证内容较少时不需要滚动。"
+            compose.runOnIdle { message.value = shortMessage }
+            compose.onNodeWithText(shortMessage).assertIsDisplayed()
             assertEquals(0f, scrollExtent(), 0.5f)
 
             compose.onNodeWithText(context.getString(R.string.remote_notice_acknowledge)).performClick()

@@ -68,7 +68,7 @@
     <string name="reader_custom_close">닫기</string>
     <string name="reader_custom_taps_hint">가운데는 항상 메뉴를 엽니다</string>
     <string name="reader_custom_preview_title">ReadFlow</string>
-    <string name="reader_custom_preview_chapter">Lumi에 오신 것을 환영합니다</string>
+    <string name="reader_custom_preview_chapter">ReadFlow에 오신 것을 환영합니다</string>
     <string name="reader_custom_group_recommended">추천</string>
     <string name="reader_custom_idle_hint">편집을 눌러 추가, 삭제, 순서 및 크기 변경</string>
     <string name="reader_custom_exit">나가기</string>

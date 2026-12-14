@@ -37,7 +37,7 @@
     <string name="app_accent_color_dialog_title">Set theme color</string>
     <string name="app_accent_color_hex">Color value (#RRGGBB)</string>
     <string name="app_accent_color_invalid">Enter a valid six-digit hex color</string>
-    <string name="app_accent_color_reset">Reset to Lumi Pink</string>
+    <string name="app_accent_color_reset">Reset to ReadFlow Pink</string>
     <string name="liquid_glass_style">Glass style</string>
     <string name="liquid_glass_style_default">Default</string>
     <string name="liquid_glass_style_original">Original</string>
@@ -136,7 +136,7 @@
     <string name="category_backup">Backup &amp; Restore</string>
     <string name="category_about">About</string>
     <string name="category_sponsor">Support Development</string>
-    <string name="settings_sponsor_note">Developing and maintaining LUMI takes significant time and effort. If you enjoy LUMI, you are welcome to support its development. Sponsorship is optional and does not affect any features; the choice is entirely yours~</string>
+    <string name="settings_sponsor_note">Developing and maintaining ReadFlow takes significant time and effort. If you enjoy ReadFlow, you are welcome to support its development. Sponsorship is optional and does not affect any features; the choice is entirely yours~</string>
     <string name="category_feedback">Send Feedback</string>
     <string name="edit_nickname">Change Nickname</string>
     <string name="nickname_label">Nickname</string>
@@ -244,7 +244,7 @@
 
     <!-- Storage Management -->
     <string name="label_total_size">Total Space Used</string>
-    <string name="storage_total_footprint">Lumi uses %1$s</string>
+    <string name="storage_total_footprint">ReadFlow uses %1$s</string>
     <string name="storage_app">App</string>
     <string name="storage_cache">Cache</string>
     <string name="storage_tts_short">TTS audio</string>
@@ -324,7 +324,7 @@
     <string name="feedback_title">Send Feedback</string>
     <string name="feedback_desc">Submit bug reports or feature requests to help us improve</string>
     <string name="feedback_qr_desc">Feedback Form QR Code</string>
-    <string name="feedback_thanks">Thank you for supporting Lumi!</string>
+    <string name="feedback_thanks">Thank you for supporting ReadFlow!</string>
     <string name="feedback_website">Website</string>
     <string name="feedback_github_issues">GitHub Issues</string>
     <string name="feedback_github_issues_desc">Report an issue or suggestion</string>
@@ -347,7 +347,7 @@
     <string name="diagnostic_description_hint">Example: Chapter 3 is blank after opening an EPUB and remains blank after re-entering.</string>
     <string name="diagnostic_missing_description">Logging started, but no symptom description was provided.</string>
     <string name="diagnostic_consent_title">Before logging starts</string>
-    <string name="diagnostic_consent_body">After you choose “Agree and start”, Lumi records structured diagnostic events locally for the most recent 20 minutes, capped at about 2 MB. Events may include timestamps, levels, fixed module/event names, screen names, operation IDs, durations, results, app lifecycle, import/parsing, reader open/render/page turns, text selection, TTS, sync, backup, and conversion states. When an error occurs, the package may include the exception type, error message, and a cleaned stack trace with class names, method names, and source line numbers. The package also includes app version, Android API, device manufacturer/model, CPU ABI, language, theme, screen size, and density.</string>
+    <string name="diagnostic_consent_body">After you choose “Agree and start”, ReadFlow records structured diagnostic events locally for the most recent 20 minutes, capped at about 2 MB. Events may include timestamps, levels, fixed module/event names, screen names, operation IDs, durations, results, app lifecycle, import/parsing, reader open/render/page turns, text selection, TTS, sync, backup, and conversion states. When an error occurs, the package may include the exception type, error message, and a cleaned stack trace with class names, method names, and source line numbers. The package also includes app version, Android API, device manufacturer/model, CPU ABI, language, theme, screen size, and density.</string>
     <string name="diagnostic_consent_body_extra">Book identifiers are hashed with an installation-specific random salt. Local paths, URIs, URL parameters, email addresses, IP addresses, tokens, passwords, cookies, and Authorization values are removed or redacted. Book content, chapter text, note text, annotation text, spoken text, credential files, and Room database snapshots are not recorded. Your description and up to 3 selected screenshots are included in the package; screenshots are compressed before export and may contain personal content. If a previous uncaught-crash marker is still present, the package may also include that crash type and cleaned stack trace. Logs stay in the app-private directory first and leave the device only when you explicitly share or save the package. Logging continues after leaving this page until you finish and generate the package. Choosing “Decline” does not start logging.</string>
     <string name="diagnostic_consent_agree">Agree and start</string>
     <string name="diagnostic_consent_decline">Decline</string>
@@ -701,7 +701,7 @@
     <string name="theme_bundle_export">Export</string>
     <string name="theme_bundle_export_confirm_title">Export current theme</string>
     <string name="theme_bundle_export_confirm_message">Export the “%1$s” theme?</string>
-    <string name="theme_bundle_export_success">LUMI theme bundle exported</string>
+    <string name="theme_bundle_export_success">ReadFlow theme bundle exported</string>
     <string name="theme_bundle_export_failed">Failed to export theme bundle</string>
     <string name="theme_bundle_import_success">Imported %1$d theme suites</string>
     <string name="theme_bundle_missing_background_fallback">Imported successfully, but the ZIP did not include the background image(s) (%1$s). The background was restored to the default day theme.</string>
@@ -801,8 +801,8 @@
 
     <!-- Welcome Page -->
     <string name="welcome_title">Welcome</string>
-    <string name="welcome_update_title">Lumi is now up to date</string>
-    <string name="welcome_desc">Lumi is an open-source, local-first book reader. Reading data stays on your device by default; WebDAV sync, MinerU cloud parsing and third-party TTS are optional network features that may send books, reading data or text to the corresponding service only after you configure or enable them. Lumi does not use analytics or advertising trackers. By tapping Continue, you agree to</string>
+    <string name="welcome_update_title">ReadFlow is now up to date</string>
+    <string name="welcome_desc">ReadFlow is an open-source, local-first book reader. Reading data stays on your device by default; WebDAV sync, MinerU cloud parsing and third-party TTS are optional network features that may send books, reading data or text to the corresponding service only after you configure or enable them. ReadFlow does not use analytics or advertising trackers. By tapping Continue, you agree to</string>
     <string name="welcome_privacy">Privacy Policy</string>
     <string name="welcome_and">and</string>
     <string name="welcome_terms">Terms of Service</string>
@@ -819,9 +819,9 @@
     <string name="welcome_previous">Back</string>
     <string name="welcome_next">Next</string>
     <string name="welcome_switching_theme">Switching</string>
-    <string name="welcome_privacy_summary">Your reading data stays on your device by default, and Lumi has no analytics or ad tracking. By continuing, you agree to the </string>
+    <string name="welcome_privacy_summary">Your reading data stays on your device by default, and ReadFlow has no analytics or ad tracking. By continuing, you agree to the </string>
     <string name="welcome_policy_punctuation">.</string>
-    <string name="welcome_app_icon_description">Lumi app icon</string>
+    <string name="welcome_app_icon_description">ReadFlow app icon</string>
 
     <!-- PDF Reader -->
     <string name="pdf_back">Back</string>
@@ -894,7 +894,7 @@
     <string name="splash_screen_description">Show the branded screen when the app starts</string>
     <string name="splash_setting_next_launch">Takes effect the next time the app starts</string>
     <string name="icon_style_title">Icon style</string>
-    <string name="icon_style_lumi2">Lumi 2</string>
+    <string name="icon_style_lumi2">ReadFlow</string>
     <string name="icon_style_classic">Classic</string>
     <string name="icon_style_appearance_auto">Auto</string>
     <string name="icon_style_appearance_auto_hint">Auto uses Android light and dark resources. Automatic home screen icon updates depend on system and launcher support.</string>
@@ -906,7 +906,7 @@
     <string name="title_mineru">MinerU Cloud Parsing</string>
     <string name="mineru_powered_by">Powered by MinerU</string>
     <string name="mineru_manual_title">Manual parsing (no API required)</string>
-    <string name="mineru_manual_description">Upload and parse the file on the MinerU website, then import the downloaded ZIP or Markdown result into LumiBooks.</string>
+    <string name="mineru_manual_description">Upload and parse the file on the MinerU website, then import the downloaded ZIP or Markdown result into ReadFlow.</string>
     <string name="mineru_manual_open_website">Open MinerU website</string>
     <string name="mineru_manual_import_result">Import MinerU result</string>
     <string name="mineru_manual_importing">Importing result…</string>
@@ -928,14 +928,14 @@
     <string name="mineru_token_placeholder">Enter your personal token</string>
     <string name="mineru_token_saved">Securely saved; leave blank to keep using it</string>
     <string name="mineru_token_required">Enter your personal token first</string>
-    <string name="mineru_token_storage_notice">The token is encrypted on this device and is never sent to LumiBooks.</string>
+    <string name="mineru_token_storage_notice">The token is encrypted on this device and is never sent to ReadFlow.</string>
     <string name="mineru_get_token">Open MinerU API management</string>
     <string name="mineru_enable_agent">Enable lightweight parsing</string>
     <string name="mineru_enable_precise">Save and enable precision parsing</string>
     <string name="mineru_disable">Disable MinerU</string>
     <string name="mineru_clear_token">Clear personal token</string>
     <string name="mineru_third_party_title">Third-party service notice</string>
-    <string name="mineru_third_party_notice">MinerU is independently operated by a third party. Selected PDFs are uploaded to MinerU and its storage services. LumiBooks does not operate or control the service and makes no guarantee about availability, accuracy, processing time, or policy changes. This notice does not affect your statutory rights or exclude responsibilities LumiBooks must bear by law.</string>
+    <string name="mineru_third_party_notice">MinerU is independently operated by a third party. Selected PDFs are uploaded to MinerU and its storage services. ReadFlow does not operate or control the service and makes no guarantee about availability, accuracy, processing time, or policy changes. This notice does not affect your statutory rights or exclude responsibilities ReadFlow must bear by law.</string>
     <string name="mineru_service_terms">OpenDataLab Service Agreement</string>
     <string name="mineru_privacy_policy">OpenDataLab Privacy Policy</string>
     <string name="mineru_api_limits">MinerU API limits</string>
@@ -943,7 +943,7 @@
     <string name="mineru_consent_subtitle">Read the risks and third-party policies in full. Confirmation becomes available after 30 seconds.</string>
     <string name="mineru_risk_upload">The selected PDF text, images, filename, and document information leave this device and are uploaded to MinerU and its OSS/CDN storage.</string>
     <string name="mineru_risk_third_party">MinerU is an independent third-party service. Its operator controls retention, deletion, rate limits, pricing, and service changes.</string>
-    <string name="mineru_risk_accuracy">Cloud results may omit or misrecognize content or alter the layout. LumiBooks does not guarantee accuracy or continued availability.</string>
+    <string name="mineru_risk_accuracy">Cloud results may omit or misrecognize content or alter the layout. ReadFlow does not guarantee accuracy or continued availability.</string>
     <string name="mineru_risk_rights">Do not upload files you cannot legally process, DRM-protected files, sensitive personal data, trade secrets, or strictly confidential material.</string>
     <string name="mineru_consent_checkbox">I have read the third-party policies, understand the file will be uploaded, and confirm I may process it.</string>
     <string name="mineru_consent_countdown">Continue reading (%1$d s)</string>
@@ -1036,11 +1036,11 @@
     <string name="external_tts_insecure_endpoint">Only HTTPS connections are allowed unless HTTP is enabled</string>
     <string name="external_tts_invalid_url">The service address format is invalid</string>
     <string name="external_tts_third_party_title">About third-party TTS services</string>
-    <string name="external_tts_third_party_notice">Your chosen third-party provider operates this TTS service. When enabled, the current text segment and optional reading style instructions are sent to that provider. LumiBooks does not send text to its own servers and does not control the third party’s quality, availability, pricing, or policy changes. This notice does not affect your legal rights.</string>
+    <string name="external_tts_third_party_notice">Your chosen third-party provider operates this TTS service. When enabled, the current text segment and optional reading style instructions are sent to that provider. ReadFlow does not send text to its own servers and does not control the third party’s quality, availability, pricing, or policy changes. This notice does not affect your legal rights.</string>
     <string name="external_tts_consent_title">Enable third-party TTS service</string>
     <string name="external_tts_consent_subtitle">Read the following risk information in full. The confirmation button becomes available after 30 seconds.</string>
     <string name="external_tts_risk_send">The text segment being read and its style instructions leave your device and are sent to the third-party TTS service you specify.</string>
-    <string name="external_tts_risk_key">Your API key is encrypted and stored only in Android KeyStore on this device; it is never sent to LumiBooks.</string>
+    <string name="external_tts_risk_key">Your API key is encrypted and stored only in Android KeyStore on this device; it is never sent to ReadFlow.</string>
     <string name="external_tts_risk_third_party">The selected TTS service is independently operated by a third party. That party determines its availability, prices, data retention, and policy changes.</string>
     <string name="external_tts_risk_costs">Using a third-party TTS service may incur API charges. Review the provider’s pricing first.</string>
     <string name="external_tts_consent_checkbox">I have read the information above, understand that text will be sent to a third-party service, and accept the related costs and risks.</string>
@@ -1103,7 +1103,7 @@
     <string name="webdav_sync_path_hint">Sync directory (optional, defaults to LumiBooks)</string>
     <string name="webdav_required_fields">Enter the server address and username</string>
     <string name="webdav_third_party_title">About WebDAV sync</string>
-    <string name="webdav_third_party_notice">WebDAV sync uses your own WebDAV server. The book files and reading data you select are uploaded to that server. For a NAS or LAN server, local network permission is used only to reach that address; public WebDAV does not require it. LumiBooks does not transfer data to its own servers and does not control the availability or security of third-party servers.</string>
+    <string name="webdav_third_party_notice">WebDAV sync uses your own WebDAV server. The book files and reading data you select are uploaded to that server. For a NAS or LAN server, local network permission is used only to reach that address; public WebDAV does not require it. ReadFlow does not transfer data to its own servers and does not control the availability or security of third-party servers.</string>
     <string name="epub_render_mode">EPUB layout</string>
     <string name="epub_book_layout">Book layout</string>
     <string name="epub_reader_layout">Reader layout</string>
@@ -1113,7 +1113,7 @@
     <string name="reader_external_link_message">This EPUB wants to open an external app or website:\n%1$s</string>
     <string name="reader_external_link_open">Open</string>
     <string name="preserve_epub_background">Keep original book background</string>
-    <string name="preserve_epub_background_hint">Pages that ship their own image background keep the book background; other pages use the Lumi reading background. Turn off to use the Lumi background everywhere</string>
+    <string name="preserve_epub_background_hint">Pages that ship their own image background keep the book background; other pages use the ReadFlow reading background. Turn off to use the ReadFlow background everywhere</string>
     <string name="reader_image_page_crop">Crop full-page images</string>
     <string name="reader_image_page_crop_hint">In the book\'s original layout, full-page images are cropped to fill the screen. Turn off to fit the whole image with letterboxing</string>
     <string name="reader_theme_publisher">Original layout</string>
@@ -1193,7 +1193,7 @@
     <string name="import_sort_time">By time</string>
     <string name="folder_storage_virtual">Bookshelf only</string>
     <string name="folder_storage_section_title">Folder location</string>
-    <string name="folder_storage_virtual_description">Organizes books in LUMI only; no real folder is created.</string>
+    <string name="folder_storage_virtual_description">Organizes books in ReadFlow only; no real folder is created.</string>
     <string name="folder_storage_authorized">Authorized folder: %1$s</string>
     <string name="folder_storage_authorized_description">Creates a real folder there and keeps it synced with the bookshelf.</string>
     <string name="folder_storage_missing">Unavailable</string>
@@ -1269,7 +1269,7 @@
     <string name="txt_toc_rule_symbol_example_regex">Chapter regex: ^[☆★◆]\s*[,：:]\s*.+$</string>
     <string name="txt_toc_rule_help">Rule help</string>
     <string name="txt_toc_help_intro_title">What are TXT TOC rules?</string>
-    <string name="txt_toc_help_intro_body">Lumi reads TXT files line by line. A rule identifies which lines are volume or chapter headings and shows them in the table of contents. It does not rewrite the body text.</string>
+    <string name="txt_toc_help_intro_body">ReadFlow reads TXT files line by line. A rule identifies which lines are volume or chapter headings and shows them in the table of contents. It does not rewrite the body text.</string>
     <string name="txt_toc_help_step_one_title">Step 1: Try automatic selection</string>
     <string name="txt_toc_help_step_one_body">Automatic selection compares built-in rules by match count and numbering continuity. It is the best starting point for most TXT files. If the result is not right, try the four rules below manually.</string>
     <string name="txt_toc_help_step_two_title">Step 2: Choose by heading style</string>
@@ -1281,9 +1281,9 @@
     <string name="txt_toc_help_template_title">What do the title templates and $1 mean?</string>
     <string name="txt_toc_help_template_body">Parentheses in a regex create capture groups. $0 is the whole line, $1 is the first group, and $2 is the second. Leave the template empty to keep the whole line, or write Chapter $1 to format a captured number.</string>
     <string name="txt_toc_help_notes_title">When volumes and chapters are both present</string>
-    <string name="txt_toc_help_notes_body">When a volume regex is provided, Lumi checks it before the chapter regex. A volume example is ^Volume\\s*[0-9IVXLCDM]+.*$. For books without volumes, only fill in the chapter regex. Saving and applying updates the TOC and keeps the reading position together.</string>
+    <string name="txt_toc_help_notes_body">When a volume regex is provided, ReadFlow checks it before the chapter regex. A volume example is ^Volume\\s*[0-9IVXLCDM]+.*$. For books without volumes, only fill in the chapter regex. Saving and applying updates the TOC and keeps the reading position together.</string>
     <string name="txt_toc_help_compat_title">What are compatible rules?</string>
-    <string name="txt_toc_help_compat_body">Compatible rules come from third-party reader apps. Lumi uses only their regular expressions and runs them with whole-file semantics: each line is matched together with the previous and next line, so look-around syntax works while back-references stay unsupported. A rule script replacement is kept as raw data and is never executed. Lumi ships no book content and neither ships nor imports online book sources; compatible rules only parse local TXT files you have the right to access.</string>
+    <string name="txt_toc_help_compat_body">Compatible rules come from third-party reader apps. ReadFlow uses only their regular expressions and runs them with whole-file semantics: each line is matched together with the previous and next line, so look-around syntax works while back-references stay unsupported. A rule script replacement is kept as raw data and is never executed. ReadFlow ships no book content and neither ships nor imports online book sources; compatible rules only parse local TXT files you have the right to access.</string>
     <string name="txt_toc_library_summary">%1$d custom rules, %2$d compatible rules</string>
     <string name="txt_toc_compat_section_title">Compatible rules (third-party reader format)</string>
     <string name="txt_toc_compat_description">Matched with whole-file semantics using only the rule regular expression; script replacements are never executed.</string>
@@ -1294,7 +1294,7 @@
     <string name="txt_toc_compat_clear">Clear compatible rules</string>
     <string name="txt_toc_compat_cleared">Compatible rules cleared</string>
     <string name="txt_toc_compat_notice_title">Before using third-party rules</string>
-    <string name="txt_toc_compat_notice_body">Lumi provides no book content and neither ships nor imports online book sources. Compatible rules only parse local TXT files you have the right to access, and any script inside a rule is never executed.</string>
+    <string name="txt_toc_compat_notice_body">ReadFlow provides no book content and neither ships nor imports online book sources. Compatible rules only parse local TXT files you have the right to access, and any script inside a rule is never executed.</string>
     <string name="txt_toc_compat_notice_confirm">I understand</string>
     <string name="txt_toc_rule_compat_prefix">Compatible: %1$s</string>
     <string name="txt_toc_import_empty">The rule file is empty</string>
@@ -1302,7 +1302,7 @@
     <string name="txt_toc_import_unknown_format">Unrecognized rule file format; only TXT TOC rules are supported</string>
     <string name="txt_toc_import_book_source_unsupported">This app does not support book sources; only TXT TOC rules are supported</string>
     <string name="txt_toc_import_builtin_reserved">Imported rules cannot replace built-in rules</string>
-    <string name="txt_toc_import_result">Imported %1$d Lumi rules and %2$d compatible rules, skipped %3$d, of which %4$d contain a script that is not executed</string>
+    <string name="txt_toc_import_result">Imported %1$d ReadFlow rules and %2$d compatible rules, skipped %3$d, of which %4$d contain a script that is not executed</string>
 
     <string name="reader_writing_mode">Text direction</string>
     <string name="reader_writing_horizontal">Horizontal</string>
@@ -1582,7 +1582,7 @@
     <string name="policy_update_both_title">Terms and privacy policy updated</string>
     <string name="policy_update_terms_title">Terms of service updated</string>
     <string name="policy_update_privacy_title">Privacy policy updated</string>
-    <string name="policy_update_prompt">Review the changes before deciding whether to continue using Lumi.</string>
+    <string name="policy_update_prompt">Review the changes before deciding whether to continue using ReadFlow.</string>
     <string name="policy_update_terms_subtitle">Review the updated service rules</string>
     <string name="policy_update_privacy_subtitle">Review the updated privacy protections</string>
     <string name="policy_update_accept">Agree and continue</string>
@@ -1695,7 +1695,7 @@
     <string name="menu_animation_style_hint">Normal uses a quick scale and fade; Liquid uses elastic morphing. Both work in every theme while keeping its menu material.</string>
     <string name="highlight_rule_copy_name">%1$s copy</string>
     <string name="highlight_rule_imported_name">%1$s (imported)</string>
-    <string name="highlight_rules_title">LUMI Highlight Rules</string>
+    <string name="highlight_rules_title">ReadFlow Highlight Rules</string>
     <string name="highlight_rules_subtitle">Visual styling for local TXT and EPUB text only</string>
     <string name="highlight_rules_note_switch">Include in notes</string>
     <string name="highlight_rules_note_switch_hint">Scan the whole book and create exportable rule notes. Off by default.</string>
@@ -1705,8 +1705,8 @@
     <string name="highlight_rules_export_zip">Export ZIP</string>
     <string name="highlight_rules_empty">No highlight rules yet</string>
     <string name="highlight_rules_count">%1$d rules</string>
-    <string name="highlight_rule_new_title">New LUMI Highlight Rule</string>
-    <string name="highlight_rule_edit_title">Edit LUMI Highlight Rule</string>
+    <string name="highlight_rule_new_title">New ReadFlow Highlight Rule</string>
+    <string name="highlight_rule_edit_title">Edit ReadFlow Highlight Rule</string>
     <string name="highlight_rule_name">Rule name</string>
     <string name="highlight_rule_pattern">RE2 regular expression</string>
     <string name="highlight_rule_sample">Sample text</string>
@@ -1739,7 +1739,7 @@
     <string name="highlight_rule_duplicate">Duplicate rule</string>
     <string name="highlight_rule_delete_title">Delete rule?</string>
     <string name="highlight_rule_delete_message">“%1$s” and its managed notes will be deleted. Notes converted to manual notes are kept.</string>
-    <string name="highlight_rules_import_preview">Import LUMI Highlight Rules</string>
+    <string name="highlight_rules_import_preview">Import ReadFlow Highlight Rules</string>
     <string name="highlight_rules_import_valid">Valid rules: %1$d</string>
     <string name="highlight_rules_import_duplicate">Identical, skipped: %1$d</string>
     <string name="highlight_rules_import_conflict">ID conflicts: %1$d</string>
@@ -1748,7 +1748,7 @@
     <string name="highlight_rules_import_replace">Replace conflicts</string>
     <string name="highlight_rules_import_result">Imported %1$d, skipped %2$d, renamed %3$d conflicts</string>
     <string name="highlight_rules_import_failed">Could not import rules: %1$s</string>
-    <string name="highlight_rules_export_success">LUMI highlight rules exported</string>
+    <string name="highlight_rules_export_success">ReadFlow highlight rules exported</string>
     <string name="highlight_rules_export_failed">Could not export rules</string>
     <string name="highlight_rules_scan_progress">Scanning book: %1$d / %2$d</string>
     <string name="highlight_rules_scan_waiting">Preparing full-book scan</string>
@@ -1778,10 +1778,10 @@
     <string name="epub_comic_page_retry">Page %1$d failed to load. Tap to retry.</string>
     <string name="epub_comic_switch_failed">Could not switch readers. Please try again.</string>
     <string name="local_network_permission_title">Allow local network access</string>
-    <string name="local_network_permission_message">Local network access is required to connect to a NAS or LAN WebDAV server you configure. Lumi uses it only for that server; public WebDAV servers do not require it.</string>
+    <string name="local_network_permission_message">Local network access is required to connect to a NAS or LAN WebDAV server you configure. ReadFlow uses it only for that server; public WebDAV servers do not require it.</string>
     <string name="local_network_permission_continue">Continue</string>
     <string name="local_network_permission_not_now">Not now</string>
-    <string name="webdav_error_local_network_permission">Local network permission is missing. Allow Lumi to access your configured NAS or LAN WebDAV server.</string>
+    <string name="webdav_error_local_network_permission">Local network permission is missing. Allow ReadFlow to access your configured NAS or LAN WebDAV server.</string>
     <string name="activity_duration_breakdown">Reading %1$s · Listening %2$s</string>
     <string name="activity_includes_listening">Includes reading and listening</string>
     <string name="activity_duration_seconds">%1$ds</string>
@@ -1881,24 +1881,4 @@
     <string name="online_fonts_loading_more">Loading more fonts…</string>
     <string name="online_fonts_no_preview">No font preview image</string>
     <string name="online_fonts_moon_count">%1$d fonts available</string>
-    <string name="reading_journal_title">Reading Journal</string>
-    <string name="reading_journal_book_title">Book Reading Journal</string>
-    <string name="reading_journal_disabled_hint">Record exact reading &amp; listening sessions and completion milestones locally, synced optionally via WebDAV.</string>
-    <string name="reading_journal_enable_action">Enable Reading Journal</string>
-    <string name="reading_journal_enabled_label">Record reading journal</string>
-    <string name="reading_journal_view_all">View all (%1$d)</string>
-    <string name="reading_journal_empty">Once enabled, every reading session, listening session, and milestone will appear here.</string>
-    <string name="reading_journal_retention_title">Keep history</string>
-    <string name="reading_journal_retention_3m">3 months</string>
-    <string name="reading_journal_retention_1y">1 year</string>
-    <string name="reading_journal_retention_3y">3 years</string>
-    <string name="reading_journal_retention_forever">Forever</string>
-    <string name="reading_journal_clear_all">Clear history</string>
-    <string name="reading_journal_type_reading">Read</string>
-    <string name="reading_journal_type_listening">Listen</string>
-    <string name="reading_journal_type_finished">Finished</string>
-    <string name="reading_journal_type_want_to_read">Want to read</string>
-    <string name="reading_journal_duration_min">%1$d min</string>
-    <string name="reading_journal_duration_less_than_min">&lt; 1 min</string>
-    <string name="reading_journal_book_summary">%1$d entries · %2$s total</string>
 </resources>

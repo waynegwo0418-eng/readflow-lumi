@@ -1706,11 +1706,8 @@ fun MainNavGraph(
                             startupPagesToDraw = startupTabsToDraw,
                             background = {
                                 AmbientGlow(rememberCoverColors(homeLastReadBook?.coverPath), scrollOffset = {
-                                    when (mainPagerState.currentPage) {
-                                        0 -> if (homeListState.firstVisibleItemIndex > 0) Float.MAX_VALUE
-                                        else homeListState.firstVisibleItemScrollOffset.toFloat()
-                                        else -> 0f
-                                    }
+                                    if (homeListState.firstVisibleItemIndex > 0) Float.MAX_VALUE
+                                    else homeListState.firstVisibleItemScrollOffset.toFloat()
                                 })
                             },
                             userScrollEnabled = !prepareStartupTabs && !showTransition &&

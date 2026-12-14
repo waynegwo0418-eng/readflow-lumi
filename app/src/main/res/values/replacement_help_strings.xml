@@ -6,11 +6,11 @@
     <string name="replacement_help_ai_screenshot_title">第 1 步：截取想要替换的片段</string>
     <string name="replacement_help_ai_screenshot_body">在阅读页截图，保留想要删除或替换的文字，以及前后几行正文。如果同一类内容有不同写法，准备多张截图。\n\n把截图发给你使用的 AI，并补充一句目标，例如：“删除截图中的广告提示，保留其他正文”，或“把小明、小铭都改成阿明”。截图中的文字要清楚；不方便截图时，也可以直接粘贴原文。</string>
     <string name="replacement_help_ai_copy_title">第 2 步：复制提示词，和截图一起发给 AI</string>
-    <string name="replacement_help_ai_copy_body">点击下方按钮复制完整提示词，将它与截图、替换目标一同发送给支持看图的 AI。提示词已包含 Lumi 的正则语法、替换格式和限制，AI 会按截图里的文字样式生成规则。截图自动折行不一定是实际换行；识别不清楚时，让 AI 先确认原文。</string>
+    <string name="replacement_help_ai_copy_body">点击下方按钮复制完整提示词，将它与截图、替换目标一同发送给支持看图的 AI。提示词已包含 ReadFlow 的正则语法、替换格式和限制，AI 会按截图里的文字样式生成规则。截图自动折行不一定是实际换行；识别不清楚时，让 AI 先确认原文。</string>
     <string name="replacement_help_ai_copy">复制完整提示词</string>
     <string name="replacement_help_ai_copied">已复制，可发送给 AI</string>
     <string name="replacement_help_ai_prompt_title">发送给 AI 的提示词</string>
-    <string name="replacement_help_ai_apply_title">拿到结果后，粘贴回 Lumi</string>
+    <string name="replacement_help_ai_apply_title">拿到结果后，粘贴回 ReadFlow</string>
     <string name="replacement_help_ai_apply_body">回到替换净化 → 添加规则 → 选择“正则”。将 AI 输出的查找表达式和替换内容分别复制到“查找”“替换为”，不要复制代码框的围栏和说明。删除规则的“替换为”保持空白。\n\n当前通过这两个输入框粘贴规则，无需导入文件。核对当前章节预览后，点击勾保存，再开启本书和规则开关。如果匹配不对，把原文、错误提示和期望结果补充给 AI，让它调整。</string>
     <string name="replacement_help_intro_title">先理解：查找一类文字，再统一处理</string>
     <string name="replacement_help_intro_body">普通替换适合固定文字，例如把“小明”改成“阿明”。正则替换则用一段“匹配规则”找出相似内容，例如同时找到“小明”和“小铭”，或找到以“本章未完”开头的整行。\n\n普通和正则规则都保存在全书共用的规则库中，换书后无需重新输入。新书和新规则默认关闭，每本书单独选择要开启的规则、设置执行顺序。修改或删除规则内容会影响所有使用它的书。\n\n净化只改变启用它的书在阅读时显示的正文，不会改写原文件。关闭“在本书启用”或某条规则，就可以恢复对应原文。</string>

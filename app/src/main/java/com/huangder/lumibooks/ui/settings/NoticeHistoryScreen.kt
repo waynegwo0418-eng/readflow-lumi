@@ -47,7 +47,8 @@ internal fun NoticeHistoryRoute(dataStoreManager: DataStoreManager, onBack: () -
 @Composable
 internal fun NoticeHistoryScreen(notices: List<ReceivedNotice>?, onBack: () -> Unit) {
     var selectedNoticeId by rememberSaveable { mutableStateOf<String?>(null) }
-    val selectedNotice = notices?.firstOrNull { it.id == selectedNoticeId }
+    val visibleNotices = remember(notices) { notices?.filterNot { it.id == EARLY_DONOR_NOTICE_ID } }
+    val selectedNotice = visibleNotices?.firstOrNull { it.id == selectedNoticeId }
     val locale = LocalConfiguration.current.locales[0]
     val dateFormat = remember(locale) {
         DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
@@ -59,17 +60,17 @@ internal fun NoticeHistoryScreen(notices: List<ReceivedNotice>?, onBack: () -> U
             onBack = onBack,
             lazyListState = rememberLazyListState(),
             lazyContent = {
-                if (notices.isNullOrEmpty()) {
+                if (visibleNotices.isNullOrEmpty()) {
                     item {
                         Text(
-                            text = stringResource(if (notices == null) R.string.loading else R.string.notice_history_empty),
+                            text = stringResource(if (visibleNotices == null) R.string.loading else R.string.notice_history_empty),
                             modifier = Modifier.padding(horizontal = AppSpace.page, vertical = AppSpace.lg),
                             fontSize = AppType.BodySmall,
                             color = AppColors.TextSecondary
                         )
                     }
                 } else {
-                    items(notices, key = { it.id }) { notice ->
+                    items(visibleNotices, key = { it.id }) { notice ->
                         GroupedCard(modifier = Modifier.padding(bottom = AppSpace.sm)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth()
@@ -114,7 +115,6 @@ internal fun NoticeHistoryScreen(notices: List<ReceivedNotice>?, onBack: () -> U
                 title = selectedNotice.title,
                 message = selectedNotice.message,
                 imageUrl = selectedNotice.imageUrl,
-                imageResId = R.drawable.early_donor_claim_code.takeIf { selectedNotice.id == EARLY_DONOR_NOTICE_ID },
                 dismissible = true,
                 onConfirm = { selectedNoticeId = null }
             )

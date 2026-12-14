@@ -7,7 +7,7 @@
     <string name="remote_library_empty">还没有添加书库</string>
     <string name="remote_library_empty_detail_webdav">连接 NAS、坚果云、Nextcloud 等 WebDAV 网盘，浏览文件夹里的书并下载导入。</string>
     <string name="remote_library_empty_detail_opds">连接 Calibre、Kavita、Komga 等提供 OPDS 书目的自建书库，浏览、搜索并下载导入。</string>
-    <string name="remote_library_legal_notice">仅添加你有权访问的书库。Lumi 不提供、不推荐任何书库或书籍内容。</string>
+    <string name="remote_library_legal_notice">仅添加你有权访问的书库。ReadFlow 不提供、不推荐任何书库或书籍内容。</string>
     <string name="remote_library_add">添加书库</string>
     <string name="remote_library_edit">编辑书库</string>
     <string name="remote_library_delete">删除书库</string>
@@ -83,7 +83,7 @@
     <string name="remote_error_opds2">暂不支持 OPDS 2.0（JSON）书目，请改用服务器提供的 OPDS 1.x 地址</string>
     <string name="remote_error_too_large">服务器返回的内容过大</string>
     <string name="remote_error_no_space">存储空间不足</string>
-    <string name="remote_error_local_network">缺少本地网络权限：请允许 Lumi 访问局域网书库</string>
+    <string name="remote_error_local_network">缺少本地网络权限：请允许 ReadFlow 访问局域网书库</string>
     <string name="remote_error_unsupported_format">不支持的书籍格式</string>
     <string name="remote_error_invalid_file">下载的文件无效：可能是登录已过期或文件已损坏</string>
     <string name="remote_error_destination">无法写入所选文件夹，请重新授权该文件夹</string>

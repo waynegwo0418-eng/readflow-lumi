@@ -28,9 +28,9 @@ layout.buildDirectory.set(layout.projectDirectory.dir(
 
 val readflowVersionCode = providers.gradleProperty("readflow.versionCode")
     .map { it.toInt() }
-    .orElse(10000)
+    .orElse(10101)
 val readflowVersionName = providers.gradleProperty("readflow.versionName")
-    .orElse("1.0.0")
+    .orElse("1.1.1")
 
 val releaseKeystoreFilePath = System.getenv("READFLOW_KEYSTORE_PATH")
     ?.takeIf { it.isNotBlank() }
